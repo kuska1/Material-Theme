@@ -1,0 +1,23 @@
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    & ._2GVSg8ucdBQ-[style^="--grid-columns: [plusminus-start]"] {
+        & .P5l1h4VfEfg- {
+            & .JMTVGyCiKUY-[style^="--grid-column: price"] {
+                color: var(--color-red-9);
+                &:before {
+                    content: "-";
+                }
+                & > span {
+                    color: currentColor;
+                }
+            }
+            &:has(.JMTVGyCiKUY->div[style*="color: var(--color-red-9)"]) {
+                & .JMTVGyCiKUY-[style^="--grid-column: price"] {
+                    color: var(--color-green-9);
+                    &:before {
+                        content: "+";
+                    }
+                }
+            }
+        }
+    }
+}

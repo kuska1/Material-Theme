@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.5.21",
+    "version": "1.5.22",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -129,11 +129,6 @@
                 "Bitcount Single": {
                     "TargetCss": {
                         "affects": [".*"], "src": "css/options/style/fonts/bitcountsingle.css"
-                    }
-                },
-                "Line Font": {
-                    "TargetCss": {
-                        "affects": [".*"], "src": "css/options/style/fonts/linefont.css"
                     }
                 },
                 "Custom": {
@@ -642,7 +637,7 @@
             }
         },
         "Store Header Always Visible": {
-            "description": "Make store header always visible.",
+            "description": "Makes store header always visible.",
             "default": "yes",
             "tab": "Web",
             "section": "Store",
@@ -697,6 +692,20 @@
                 }
             }
         },
+        "Market History Balance Indication": {
+            "description": "Makes balance changes more noticeable.",
+            "default": "no",
+            "tab": "Web",
+            "section": "Market",
+            "values": {
+                "no": {},
+                "yes": {
+                    "TargetCss": {
+                        "affects": ["^https?://steamcommunity\\.com/market(?:[/?#].*)?$"], "src": "css/options/web/marketHistoryPrice.css"
+                    }
+                }
+            }
+        },
         "Profile VAC-Ban Visibility": {
             "description": "Show/Hide the VAC-Ban container from profile pages.",
             "default": "Show",
@@ -717,7 +726,7 @@
             }
         },
         "Profile Force Default Theme": {
-            "description": "Make all profiles in default Steam theme.",
+            "description": "Makes all profiles in default Steam theme.",
             "default": "no",
             "tab": "Web",
             "section": "Community",

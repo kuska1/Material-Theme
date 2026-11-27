@@ -7,6 +7,11 @@ body ._10UNx2XXsFmsHb86RCyofu {
     display: none;
     filter: unset;
 }
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    & :is(.BQjnZNox0Ec-, .h9uqqpXMees-, .z9Y6RPEMreQ-, .QS8RG4vbHAI-, .roMraLJYHfY-, .pTPA1n0Spzo-) {
+        display: none;
+    }
+}
 /* Profile Hover */
 html ._1QhpYlQvI1J05uCM2I2e3X,
 html ._1s3b90MDEzWiXAzyEg4vu2:not(._3s-55t0zdXZvIG4VIzVaqE),

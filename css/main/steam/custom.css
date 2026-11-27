@@ -1,0 +1,286 @@
+/* Locales */
+html {
+    --md-localization-broken-theme: "If you see this text - Material Theme is broken! Verify theme settings, something may have changed since the update.\A Feel free to report it via GitHub or Discord Server.";
+    --md-localization-custom-accent-color-info: " !!! This setting is not used by Material Theme. If you need to change custom color go to Theme Settings -> Colors -> Custom Accent Color.";
+    --md-localization-kofi-tooltip: "If you are unable to donate through Ko-fi, please use Patreon";
+    --md-localization-beta: "Beta";
+    --md-localization-new: "New";
+    --md-localization-piracy: "Piracy";
+
+    --md-localization-setting-tooltip-matugen-path: "...\\Steam\\millenium\\themes\\Material-Theme\\matugentemplate.css";
+    --md-localization-setting-tooltip-custom-accent-color: "Theme Settings -> Colors -> Custom Accent Color";
+    --md-localization-setting-tooltip-custom-font: "For \"Custom\" create \"customFont.css\" inside theme folder";
+    &[lang="uk"] {
+        --md-localization-broken-theme: "Якщо ви бачите цей текст - тема працює некоректно! Перевірте налаштування теми, можливо, щось змінилося після оновлення. Не соромтеся повідомити про це через GitHub або Discord сервер.";
+        --md-localization-custom-accent-color-info: " !!! Цей параметр не використовується темою Material. Якщо вам потрібно змінити власний колір, перейдіть до Налаштувань теми -> Кольори -> Custom Accent Color.";
+        --md-localization-kofi-tooltip: "Якщо вам не вдається задонатити через Ko-fi, будь ласка, скористайтеся Patreon";
+        --md-localization-beta: "Бета";
+        --md-localization-new: "Нове";
+        --md-localization-piracy: "Піратство";
+
+        --md-localization-setting-tooltip-custom-accent-color: "Налаштування теми -> Кольори -> Custom Accent Color";
+        --md-localization-setting-tooltip-custom-font: "Для \"Custom\" створіть \"customFont.css\" всередені папки теми";
+    }
+    &[lang="ru"] {
+        --md-localization-broken-theme: "Если вы видите этот текст - тема работает некорректно! Проверьте настройки темы, возможно, что-то изменилось после обновления. Сообщите об этом через GitHub или Discord сервер.";
+        --md-localization-custom-accent-color-info: " !!! Этот параметр не используется темой Material. Если вам нужно изменить пользовательский цвет, перейдите в Настройки темы -> Цвета -> Custom Accent Color.";
+        --md-localization-kofi-tooltip: "Если у вас не получается задонатить через Ko-fi, пожалуйста, воспользуйтесь Patreon";
+        --md-localization-beta: "Бета";
+        --md-localization-new: "Новое";
+        --md-localization-piracy: "Пиратство";
+
+        --md-localization-setting-tooltip-custom-accent-color: "Настройки темы -> Цвета -> Custom Accent Color";
+        --md-localization-setting-tooltip-custom-font: "Для \"Custom\" создайте \"customFont.css\" внутри папки темы";
+    }
+    &[lang="zh-cn"] {
+        --md-localization-broken-theme: "如果您看到此文本，则表示主题已损坏！请检查主题设置，可能是更新后某些设置被更改了。您可以通过 GitHub 或 Discord 服务器报告此问题。";
+        --md-localization-custom-accent-color-info: " ！！！此设置不适用于 Material 主题。如果您需要更改自定义颜色，请转到主题设置 -> 颜色 -> Custom Accent Color.";
+        --md-localization-kofi-tooltip: "如果您无法通过 Ko-fi 进行捐赠，请使用 Patreon。";
+        --md-localization-beta: "测试版";
+        --md-localization-new: "新的";
+        --md-localization-piracy: "海盗行为";
+    }
+    &[lang="ja"] {
+        --md-localization-broken-theme: "このテキストが表示された場合、テーマに不具合が発生しています。テーマの設定を確認してください。アップデート後に何らかの変更が加えられた可能性があります。GitHubまたはDiscordサーバーからお気軽にご報告ください。";
+        --md-localization-custom-accent-color-info: " !!! この設定はテーマ「Material」では使用されていません。カスタムカラーを変更する必要がある場合は、テーマ設定 -> カラー -> Custom Accent Color へ移動してください。";
+        --md-localization-kofi-tooltip: "Ko-fi経由で寄付できない場合は、Patreonをご利用ください。";
+        --md-localization-beta: "ベータ";
+        --md-localization-new: "新しい";
+        --md-localization-piracy: "海賊行為";
+    }
+}
+
+/* Fallback */
+html {
+    & .TitleBar .DragArea::after {
+        content: var(--md-localization-broken-theme);
+        text-align: center;
+        /* color: var(--md-sys-color-primary, red); */
+        color: color-mix(in srgb, var(--md-sys-color-primary), transparent 100%);
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0px;
+        bottom: 0px;
+        margin: auto;
+        /* width: 50%; */
+        max-width: 50%;
+        height: fit-content;
+        white-space: pre-wrap;
+        pointer-events: none;
+        user-select: none;
+        z-index: calc(infinity);
+    }
+    &:has(.BrowserWrapper:not([style*="display: none;"])) .TitleBar .DragArea::after {
+        top: 4px;
+        bottom: unset;
+        font-size: 12px;
+    }
+}
+
+/* Millennium */
+.MillenniumSettings {
+    /* Color Picker Info */
+    & .MillenniumThemes_AccentColorField {
+        & .FieldDescription::after {
+            content: var(--md-localization-custom-accent-color-info);
+            display: -webkit-box;
+        }
+        &:has(.MillenniumColorPicker:hover) {
+            & .FieldDescription::after {
+                color: var(--md-sys-color-error);
+            }
+        }
+    }
+    /* Theme Info */
+    & .MillenniumThemes_ThemeItem[data-theme-name="Material"] {
+        & .MillenniumItem_Version {
+            cursor: help;
+            &::after {
+                content: "(" var(--hook-current-commit-date) " GMT+3)";
+                /* position: absolute; */
+                margin-left: 8px;
+                user-select: none;
+                pointer-events: none;
+            }
+            &::before {
+                content: var(--hook-last-commit-hash);
+                max-width: unset;
+                right: unset;
+                left: unset;
+                transform: translate(-20%, -125%);
+            }
+        }
+        & .MillenniumThemes_Author {
+            &::after {
+                content: "Patreon: Flowird";
+                /* position: absolute;
+                right: 12px;
+                margin-top: 4px; */
+                padding-inline: 5px;
+                margin-left: 6px;
+                border-radius: var(--corner-radius-extra-small);
+                background: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+            }
+        }
+        & .tool-tip-source:first-of-type::before {
+            content: var(--md-localization-kofi-tooltip);
+        }
+    }
+    /* Plugins */
+    & .MillenniumPlugins_PluginField:is([data-plugin-name="luatools"], [data-plugin-name="manilua"], [data-plugin-name="lumea"]) {
+        & .MillenniumItem_Version {
+            &::after {
+                content: var(--md-localization-piracy);
+                padding-inline: 5px;
+                border-radius: var(--corner-radius-extra-small);
+                cursor: not-allowed;
+                background: var(--md-sys-color-error-container);
+                color: var(--md-sys-color-on-error-container);
+            }
+        }
+        & .Toggle[aria-checked="false"] {
+            pointer-events: none;
+            opacity: var(--layer-action-disabled);
+            cursor: not-allowed;
+        }
+    }
+    /* Title */
+    & .PagedSettingsDialog_Title {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 14px;
+        padding-inline-end: unset;
+        padding-inline-start: unset;
+        text-align: center;
+    }
+}
+/* Sidebar Settings */
+/* ! Simplify in the future */
+.MillenniumDesktopSidebar .MillenniumDesktopSidebar_Content .MillenniumDesktopSidebar_Editor .MillenniumDesktopSidebar_EditorContent .DialogBody {
+    & .Field {
+        /* Fix */
+        padding-inline: 0px;
+        padding-block: 8px;
+        background: transparent;
+        &.WithBottomSeparatorStandard {
+            &::after {
+                content: "";
+                position: absolute;
+                height: 1px;
+                width: 100%;
+                margin: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--md-sys-color-outline-variant);
+            }
+        }
+        /* Option Titles */
+        & .FieldLabel {
+            &::after {
+                margin-left: 4px;
+                padding-inline: 4px;
+                border-radius: var(--corner-radius-extra-small);
+                height: fit-content;
+                word-wrap: break-word;
+                word-break: keep-all;
+                text-transform: uppercase;
+            }
+        }
+        & ~ .Field[data-condition^=" - "] {
+            padding-left: 8px;
+            padding-top: 6px;
+        }
+        /* Badges */
+        &:is([data-condition="Ripple Effect"]) .FieldLabel::after {
+            content: "Beta";
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        &:is([data-condition="Market History Balance Indication"]) .FieldLabel::after {
+            content: "New";
+            background: var(--md-sys-color-tertiary-container);
+            color: var(--md-sys-color-on-tertiary-container);
+        }
+        /* Tooltips */
+        &:is([data-condition="Color"]) .FieldDescription .Bold {
+            &:nth-of-type(2) {
+                cursor: help;
+                &::before {
+                    content: var(--md-localization-setting-tooltip-matugen-path);
+                }
+            }
+            &:nth-of-type(4) {
+                cursor: help;
+                &::before {
+                    content: var(--md-localization-setting-tooltip-custom-accent-color);
+                }
+            }
+        }
+        &:is([data-condition="Font"]) .FieldDescription {
+            cursor: help;
+            &::before {
+                content: var(--md-localization-setting-tooltip-custom-font);
+            }
+        }
+        /* Slider Fix */
+        &:has(.SliderControlPanelGroup) .FieldRightColumn {
+            width: 100%;
+        }
+    }
+    /* Disable Some Options */
+    &:has(:is([data-condition="Background Opacity Toggle"]) .Toggle[aria-checked="false"]) .Field:is([data-condition="Background Opacity Slider"]) {
+        opacity: var(--layer-action-disabled);
+        pointer-events: none;
+    }
+}
+/* ToolTips */
+:where(.MillenniumSettings, .MillenniumDesktopSidebar) {
+    & .MillenniumThemes_ThemeItem[data-theme-name="Material"] :is(.MillenniumItem_Version, .tool-tip-source),
+    & .MillenniumDesktopSidebar_EditorContent :is(.FieldLabelRow, .FieldLabel, .FieldDescription, .FieldDescription .Bold) {
+        &::before {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -110%);
+            visibility: hidden;
+            opacity: 0;
+            margin: auto;
+            padding: 5px 8px;
+            font-size: 13px;
+            font-weight: 400;
+            width: fit-content;
+            height: fit-content;
+            max-width: 300px;
+            border-radius: var(--corner-radius-extra-small);
+            z-index: 100;
+            transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+            user-select: none;
+            pointer-events: none;
+            background: var(--md-sys-color-inverse-surface);
+            color: var(--md-sys-color-inverse-on-surface);
+        }
+        &:hover::before {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+    & .MillenniumThemes_ThemeItem[data-theme-name="Material"] :is(.tool-tip-source)::before {
+        right: 0;
+        left: auto;
+        transform: translateY(-110%);
+        width: 13%;
+        text-align: center;
+    }
+    & .MillenniumDesktopSidebar_EditorContent :is(.FieldLabelRow, .FieldLabel, .FieldDescription, .FieldDescription .Bold) {
+        &::before {
+            width: 95%;
+        }
+        /* &::after {
+            position: absolute;
+            margin-top: -10px;
+            font-size: 8px;
+        } */
+    }
+}

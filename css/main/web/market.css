@@ -18,7 +18,173 @@ body #marketBetaNoteCtn .marketBetaNoteText a:hover {
 body.Mp6FkxWGdWs- {
     background: var(--md-sys-color-surface);
 }
-:where(#CommunityTemplate:has(a[href="https://steamcommunity.com/market/"] ~ div span.MhcW6UA5-LA-)) {
+/* Root */
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    --color-text-body-title: var(--md-sys-color-on-surface);
+    --color-text-body-subtitle: var(--md-sys-color-on-surface-variant);
+    --color-text-body-body: var(--md-sys-color-on-surface-variant);
+    --color-text-body-description: var(--md-sys-color-on-surface-variant);
+    --color-text-body-note: var(--md-sys-color-outline);
+    /* Buttons */
+    & .D8IENuW8Q7w- {
+        background: var(--button-background, var(--color-accent-8));
+        color: var(--button-foreground, var(--color-accent-contrast));
+        border-radius: var(--corner-radius-full);
+        &:not([data-accent-color]) {
+            --button-background: var(--md-sys-color-primary);
+            --button-foreground: var(--md-sys-color-on-primary);
+        }
+        &[data-accent-color=dull] {
+            --button-background: var(--md-sys-color-secondary-container);
+            --button-foreground: var(--md-sys-color-on-secondary-container);
+        }
+        &[data-accent-color=green],
+        &[data-accent-color=blue] {
+            --button-background: var(--md-sys-color-primary);
+            --button-foreground: var(--md-sys-color-on-primary);
+        }
+        &:not(:disabled):hover {
+            background: color-mix(in srgb, var(--button-background, var(--color-accent-8)), currentColor var(--layer-action-hover));
+            /* color: var(--button-foreground, var(--color-accent-contrast)); */
+        }
+        &:not(:disabled):active {
+            background: color-mix(in srgb, var(--button-background, var(--color-accent-8)), currentColor var(--layer-action-active));
+            /* color: var(--button-foreground, var(--color-accent-contrast)); */
+        }
+        &[role="combobox"] {
+            border-radius: var(--corner-radius-small);
+        }
+    }
+
+    /* Tabs */
+    & .ejZbBLs0B2E- {
+        --tab-background: transparent;
+        --tab-foreground: var(--md-sys-color-on-surface-variant);
+        background: var(--tab-background);
+        color: var(--tab-foreground);
+        border-radius: var(--corner-radius-full);
+        &.tC2miYG0ZSw- {
+            --tab-background: var(--md-sys-color-secondary-container);
+            --tab-foreground: var(--md-sys-color-secondary);
+        }
+        &:not(:disabled):hover {
+            background: color-mix(in srgb, var(--tab-background), currentColor var(--layer-action-hover));
+        }
+        &:not(:disabled):active {
+            background: color-mix(in srgb, var(--tab-background), currentColor var(--layer-action-active));
+        }
+        & .sumjn2N8CTU-::after {
+            display: none;
+            background: var(--md-sys-color-secondary);
+            border-radius: var(--corner-radius-full);
+        }
+    }
+
+    /* Imgs */
+    /* Grids */
+    & img[src^="https://shared"][src*="/store_item_assets/steam/apps/"] {
+        border-radius: var(--corner-radius-medium);
+    }
+    /* Icons */
+    & img[src^="https://shared"][src*="/community_assets/images/apps/"] {
+        border-radius: var(--md-settings-game-icon-radius, 0);
+    }
+
+    /* Spinner */
+    & .gbiIXSGR7ao- {
+        --spinner-color: var(--md-sys-color-primary);
+        --spinner-track-color: var(--md-sys-color-primary-container);
+    }
+
+    /* Misc */
+    [role="separator"] {
+        background-color: var(--md-sys-color-outline-variant);
+    }
+}
+
+/* Main Page */
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    & :is(.TL-9H7COXIE-, .M2t5cVjg3t0-) {
+        display: none;
+        animation: none;
+    }
+    .MCrEfjh4wsk-:has(._2gvutDCyWnY-) {
+        background: none;
+    }
+
+    /* Containers */
+    & .MPozSm4qVFY- {
+        background-image: none !important; /* pls steam stop using everything in element.styles */
+    }
+    & .P5l1h4VfEfg- {
+        background: var(--md-sys-color-surface-container-low);
+        & span[role="combobox"] {
+            color: var(--md-sys-color-outline);
+            &:hover {
+                color: color-mix(in srgb, var(--md-sys-color-primary), currentColor 50%);
+            }
+        }
+        & a[href="/market/activelistings"],
+        & a[href="/market/buyorders"] {
+            color: var(--md-sys-color-primary);
+            &:hover {
+                color: color-mix(in srgb, var(--md-sys-color-on-surface), var(--md-sys-color-primary) 50%);
+            }
+        }
+        &:is(.fkygYJ-STNo-, ._-1PRvvg35hk-) {
+            border-radius: var(--corner-radius-medium);
+            & .wndUV--fKkc- {
+                filter: none;
+            }
+        }
+
+        &.BPTxiJF58z0-.EnFuoPFRUQw- {
+            background: var(--md-sys-color-surface-container-high);
+            border-radius: var(--corner-radius-medium);
+            & .OgDYXMWZYMY- {
+                background: var(--md-sys-color-surface-container-lowest);
+                border-radius: var(--corner-radius-medium);
+                border-style: none;
+                box-shadow: none;
+                & > .ra3wrgNPAes- {
+                    border-color: var(--md-sys-color-outline-variant);
+                }
+            }
+        }
+
+        &.QkxNxYb5zT0-+.QkxNxYb5zT0- {
+            border-top-color: var(--md-sys-color-outline-variant);
+        }
+
+        & .ra3wrgNPAes-.u9pg7wFmf8I-:not(.JYcrgOODCYo-) {
+            border-radius: var(--corner-radius-extra-small);
+        }
+
+        & > .e9eHQqbgdvE- {
+            &::before {
+                background-image: radial-gradient(circle, var(--md-sys-color-secondary) 14.5px, var(--md-sys-color-surface) 15px);
+            }
+            &::after {
+                background-image: linear-gradient(137deg,var(--md-sys-color-secondary) -4.61%,var(--md-sys-color-primary) 84.3%)
+            }
+        }
+    }
+
+    & .h0EPNbvCrYo- {
+        background: var(--md-sys-color-surface-container-low);
+        border-radius: var(--corner-radius-medium);
+    }
+
+    /* & a[href*="/market/search?"] {
+        color: var(--md-sys-color-outline);
+        &:hover {
+            color: var(--md-sys-color-primary);
+        }
+    } */
+}
+
+
+:where(#CommunityTemplate:has(a[href="https://steamcommunity.com/market/"]):has(span.MhcW6UA5-LA-)) {
     /* Listing Results - Loading Scrim and Progress Indicator */
     & .O6W7VFmW1Gk-:has(.gbiIXSGR7ao-) {
         background: color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
@@ -33,6 +199,7 @@ body.Mp6FkxWGdWs- {
     & a[href*="/market/listings/"] > .BPTxiJF58z0- {
         background-color: var(--md-sys-color-surface-container-low);
         border-radius: var(--corner-radius-medium);
+        box-shadow: none;
     }
     & a[href*="/market/listings/"] > .BPTxiJF58z0-:hover {
         box-shadow: var(--elevated-shadow);
@@ -55,6 +222,109 @@ body.Mp6FkxWGdWs- {
     }
     & a[href*="/market/listings/"] > .BPTxiJF58z0- .AShqAv8lMaM- > span {
         color: var(--md-sys-color-inverse-on-surface);
+    }
+
+    /* Show as List */
+    & .tTW8H6l2CzQ- .iKQ8iZU8-LI- {
+        background: var(--md-sys-color-surface-container-low);
+        /* background: var(--item-color-mixed, var(--md-sys-color-surface-container-low)); */
+        border-radius: var(--corner-radius-medium);
+        border-style: none;
+        z-index: 1;
+        opacity: 0.4;
+        transition: opacity .3s ease-in-out, transform .15s ease-in-out;
+        &::after {
+            content: "";
+            z-index: 1;
+            position: absolute;
+            pointer-events: none;
+            inset: 0;
+            background: var(--item-color);
+            border-radius: var(--corner-radius-medium);
+        }
+    }
+    & .tTW8H6l2CzQ-:hover .iKQ8iZU8-LI-,
+    & .gpfocus>.tTW8H6l2CzQ- .iKQ8iZU8-LI- {
+        background: var(--md-sys-color-surface-container-low);
+        box-shadow: var(--elevated-shadow);
+        border-style: none;
+        opacity: 0.3;
+    }
+
+    & .tTW8H6l2CzQ- {
+        & .NiiZNQWFFJM-,
+        & .-jRzZNDvN4c-,
+        & .iOFry8XK9Bk- {
+            z-index: 2;
+        }
+        & button[type="button"][data-accent-color].D8IENuW8Q7w- {
+            background: var(--md-sys-color-inverse-surface);
+            color: var(--md-sys-color-inverse-on-surface);
+            border-radius: var(--corner-radius-full);
+            & span {
+                color: inherit;
+            }
+            &:enabled:hover {
+                background: color-mix(in srgb, var(--md-sys-color-inverse-surface), currentColor var(--layer-action-hover));
+            }
+            &:enabled:active {
+                background: color-mix(in srgb, var(--md-sys-color-inverse-surface), currentColor var(--layer-action-hover));
+            }
+        }
+        & span[role="button"].lIObVcVDNR8- {
+            color: var(--md-sys-color-on-surface);
+            &:enabled:hover {
+                color: color-mix(in srgb, var(--md-sys-color-primary), currentColor 50%);
+            }
+        }
+        & svg {
+            --color-dull-11: var(--md-sys-color-outline);
+        }
+    }
+
+    /* My Active Sell Listings */
+    & .WGW3ptfm0H4- {
+        & ._2kqXkcIx-zE- {
+            background: var(--md-sys-color-surface-container-low);
+            /* background: var(--item-color-mixed, var(--md-sys-color-surface-container-low)); */
+            border-radius: var(--corner-radius-medium);
+            border-style: none;
+            z-index: 1;
+            opacity: 0.4;
+            transition: opacity .3s ease-in-out, transform .15s ease-in-out;
+            &::after {
+                content: "";
+                z-index: 1;
+                position: absolute;
+                pointer-events: none;
+                inset: 0;
+                background: var(--item-color);
+                border-radius: var(--corner-radius-medium);
+            }
+        }
+        & .no6nkCrDYgo- {
+            &:is(div[style^="--grid-column: modify"]) {
+                z-index: 0;
+                & button[type="button"][data-accent-color].D8IENuW8Q7w- {
+                    background: var(--md-sys-color-inverse-surface);
+                    color: var(--md-sys-color-inverse-on-surface);
+                    border-radius: var(--corner-radius-full);
+                    &:enabled:hover {
+                        background: color-mix(in srgb, var(--md-sys-color-inverse-surface), currentColor var(--layer-action-hover));
+                    }
+                    &:enabled:active {
+                        background: color-mix(in srgb, var(--md-sys-color-inverse-surface), currentColor var(--layer-action-hover));
+                    }
+                }
+            }
+        }
+        & .BrckAnoiLKE- a:not([style*="color: rgb("]) {
+            color: var(--md-sys-color-on-surface);
+        }
+        & .MLQK2SbHPJw-[style*="border-color:"] {
+            border-radius: var(--corner-radius-extra-small);
+            /* border-color: var(--md-sys-color-inverse-on-surface); */
+        }
     }
 
     /* Navigation Progress */
@@ -86,46 +356,46 @@ body.Mp6FkxWGdWs- {
     }
 
     /* Market Header */
-    & .gXydmc2EKLk-,
-    & .gXydmc2EKLk-:has(.f4-Ngdme-HE-:hover) {
-        background: var(--md-sys-color-surface-container);
-        border-radius: var(--corner-radius-small);
-        box-shadow: none;
-
-        /* The visible title already links to the Market home */
-        & > .iNExQPvZ9a4- {
+    & .oezn6J72GJQ- {
+        &::before {
+            background: var(--md-sys-color-surface-container);
+            opacity: 1;
+        }
+        &::after,
+        & .vPhrHDFfH0U-,
+        & .iWbDyHn7DNA- {
             display: none;
         }
-    }
 
-    & .gXydmc2EKLk- .f4-Ngdme-HE-:hover {
-        filter: none;
-    }
+        & .gXydmc2EKLk-,
+        & .gXydmc2EKLk-:has(.f4-Ngdme-HE-:hover) {
+            background: var(--md-sys-color-surface-container);
+            /* border-radius: var(--corner-radius-small); */
+            box-shadow: none;
+            /* The visible title already links to the Market home */
+            & > .iNExQPvZ9a4- {
+                display: none;
+            }
 
-    & .gXydmc2EKLk- > a[href="https://steamcommunity.com/market/"],
-    & .gXydmc2EKLk- span.MhcW6UA5-LA- {
-        color: var(--md-sys-color-on-surface);
-
-        &:hover {
-            color: var(--md-sys-color-primary);
-            & h1 {
-                color: var(--md-sys-color-primary);
+            & a[href="https://steamcommunity.com/market/"],
+            & span.MhcW6UA5-LA- {
+                color: var(--md-sys-color-on-surface);
+                &:hover {
+                    color: var(--md-sys-color-primary);
+                    & > h1 {
+                        color: inherit;
+                        text-shadow: none;
+                    }
+                }
+            }
+            & span.ycVqcJP-LMc- {
+                color: var(--md-sys-color-outline);
             }
         }
     }
 
-    & .gXydmc2EKLk- + div > :is(a, button)[data-accent-color="dull"] {
-        background: var(--md-sys-color-secondary-container);
-        color: var(--md-sys-color-on-secondary-container);
-        border-radius: var(--corner-radius-full);
-
-        &:hover {
-            background: color-mix(in srgb, var(--md-sys-color-secondary-container), currentColor var(--layer-action-hover));
-        }
-    }
-
     /* Give Feedback / Exit Market Beta */
-    & .FXoyqcp7Qdg- .inqz7Zdx9Xg- {
+    & a[href="https://steamcommunity.com/groups/community_market/discussions/"] {
         background: var(--md-sys-color-secondary-container);
         color: var(--md-sys-color-on-secondary-container);
         border-radius: var(--corner-radius-full);
@@ -266,6 +536,12 @@ body.Mp6FkxWGdWs- {
         }
     }
 
+    /* Listing Style */
+    & ._1L8GJofqjzg- {
+        --color-dull-9: var(--md-sys-color-outline-variant);
+        --color-dull-12: var(--md-sys-color-on-surface);
+    }
+
     /* Game, Sort and Exterior Select */
     & [role="combobox"].Fn08FaIrTv4- {
         background: var(--md-sys-color-primary);
@@ -316,41 +592,78 @@ body.Mp6FkxWGdWs- {
         }
 
         & [role="option"] {
-            --market-option-fill: var(--md-sys-color-surface-container);
-            --market-option-ink: var(--md-sys-color-on-surface);
-            --market-option-state: 0%;
+            --list-option-background: var(--md-sys-color-surface-container);
+            --list-option-foreground: var(--md-sys-color-on-surface);
+            --list-option-state: 0%;
             border-radius: 0;
-            color: var(--market-option-ink);
-            background: color-mix(in srgb, var(--market-option-fill), var(--md-sys-color-on-surface) var(--market-option-state));
+            color: var(--list-option-foreground);
+            background: color-mix(in srgb, var(--list-option-background), var(--md-sys-color-on-surface) var(--list-option-state));
 
             & .IokSIloSPlA- {
                 color: inherit;
             }
 
             &[aria-disabled="true"] {
-                opacity: 0.38;
+                opacity: var(--layer-action-disabled);
             }
 
-            &:is([data-selected="true"], [aria-selected="true"]) {
-                --market-option-fill: var(--md-sys-color-secondary-container);
-                --market-option-ink: var(--md-sys-color-on-secondary-container);
+            &[data-selected="true"] {
+                --list-option-background: var(--md-sys-color-secondary-container);
+                --list-option-foreground: var(--md-sys-color-on-secondary-container);
+            }
+
+            &[aria-selected="true"] {
+                --list-option-background: var(--md-sys-color-surface-container);
+                --list-option-foreground: var(--md-sys-color-on-surface);
+                &[data-selected="true"] {
+                    --list-option-background: var(--md-sys-color-secondary-container);
+                    --list-option-foreground: var(--md-sys-color-on-secondary-container);
+                }
             }
 
             &:not([aria-disabled="true"]):hover {
-                --market-option-state: var(--layer-action-hover);
+                --list-option-state: var(--layer-action-hover);
             }
 
             &:not([aria-disabled="true"])[data-focused="true"] {
-                --market-option-state: var(--layer-action-hover);
+                --list-option-state: var(--layer-action-hover);
             }
 
             &:not([aria-disabled="true"]):active {
-                --market-option-state: var(--layer-action-active);
+                --list-option-state: var(--layer-action-active);
             }
 
             &:focus-visible {
                 outline: 3px solid var(--md-sys-color-secondary);
                 outline-offset: -3px;
+            }
+        }
+
+        & .oHZwDfbP4Lo- {
+            --list-option-corner-tl: var(--corner-radius-extra-small);
+            --list-option-corner-tr: var(--corner-radius-extra-small);
+            --list-option-corner-br: var(--corner-radius-extra-small);
+            --list-option-corner-bl: var(--corner-radius-extra-small);
+            &:first-child:not(:last-child) {
+                --list-option-corner-tl: var(--corner-radius-medium);
+                --list-option-corner-tr: var(--corner-radius-medium);
+                --list-option-corner-br: var(--corner-radius-extra-small);
+                --list-option-corner-bl: var(--corner-radius-extra-small);
+            }
+            &:last-child:not(:first-child) {
+                --list-option-corner-tl: var(--corner-radius-extra-small);
+                --list-option-corner-tr: var(--corner-radius-extra-small);
+                --list-option-corner-br: var(--corner-radius-medium);
+                --list-option-corner-bl: var(--corner-radius-medium);
+            }
+            &:first-child:last-child {
+                --list-option-corner-tl: var(--corner-radius-medium);
+                --list-option-corner-tr: var(--corner-radius-medium);
+                --list-option-corner-br: var(--corner-radius-medium);
+                --list-option-corner-bl: var(--corner-radius-medium);
+            }
+            & > [role="option"] {
+                border-radius: var(--list-option-corner-tl) var(--list-option-corner-tr) var( --list-option-corner-br) var( --list-option-corner-bl);
             }
         }
 
@@ -432,12 +745,70 @@ body.Mp6FkxWGdWs- {
         --market-control-ink: var(--md-sys-color-on-secondary-container);
     }
 
-    /* Reset Search - Tonal Button */
-    & .Lv9Zktkdcxg-:has(:is([role="combobox"], input)) button.sFeQogRji0A- {
+    /* Market Category Toggle Buttons */
+    & .HGQJU2trIjI-:has(> button:nth-child(4):last-child) {
+        background: transparent;
+        padding: 0;
+        gap: 2px;
+
+        & > button {
+            --market-category-fill: var(--md-sys-color-secondary-container);
+            --market-category-ink: var(--md-sys-color-on-secondary-container);
+            background: var(--market-category-fill);
+            color: var(--market-category-ink);
+            border-radius: var(--corner-radius-full);
+            box-shadow: none;
+            transition: border-radius var(--market-shape-duration, 0s) var(--animation-expressive-fast-spatial),
+                background-color var(--market-color-duration, 0s) var(--animation-expressive-fast-effects);
+
+            /* &:nth-child(1) {
+                border-top-left-radius: var(--corner-radius-full);
+            }
+            &:nth-child(2) {
+                border-top-right-radius: var(--corner-radius-full);
+            }
+            &:nth-child(3) {
+                border-bottom-left-radius: var(--corner-radius-full);
+            }
+            &:nth-child(4) {
+                border-bottom-right-radius: var(--corner-radius-full);
+            } */
+
+            &[data-accent-color="accent"] {
+                --market-category-fill: var(--md-sys-color-secondary);
+                --market-category-ink: var(--md-sys-color-on-secondary);
+                border-radius: var(--corner-radius-small);
+            }
+
+            &:hover {
+                background: color-mix(in srgb, var(--market-category-fill), currentColor var(--layer-action-hover));
+            }
+
+            &:active {
+                border-radius: var(--corner-radius-extra-small);
+                background: color-mix(in srgb, var(--market-category-fill), currentColor var(--layer-action-active));
+            }
+
+            &:not(:focus-visible, .gpfocus)::after {
+                outline: none;
+            }
+        }
+    }
+
+    /* Save and Reset Search - Tonal Buttons */
+    & .Psv8L3U3Y44-:has(> button.sFeQogRji0A-) > button.sFeQogRji0A- {
         --market-control-fill: var(--md-sys-color-secondary-container);
         --market-control-ink: var(--md-sys-color-on-secondary-container);
         border-radius: var(--corner-radius-full);
         box-shadow: none;
+
+        &:hover {
+            background: color-mix(in srgb, var(--market-control-fill), currentColor var(--layer-action-hover));
+        }
+
+        &:active {
+            background: color-mix(in srgb, var(--market-control-fill), currentColor var(--layer-action-active));
+        }
     }
 
     /* Steam Item Type - Toggle Cards */
@@ -536,7 +907,7 @@ body.Mp6FkxWGdWs- {
         [role="combobox"][data-active] > .h96Rv1M1OcY-,
         .yXbd0191s9A- > button[type="button"],
         .HGQJU2trIjI-:has(> button:nth-child(3):last-child) > button,
-        .Lv9Zktkdcxg-:has(:is([role="combobox"], input)) button.sFeQogRji0A-,
+        .Psv8L3U3Y44-:has(> button.sFeQogRji0A-) > button.sFeQogRji0A-,
         .CDvHbFA-ong-[role="button"]
     ) {
         --market-state-opacity: 0%;
@@ -684,7 +1055,7 @@ body.Mp6FkxWGdWs- {
 }
 
 /* Market Beta Advanced Search. The trigger and dialog are siblings */
-:where(#CommunityTemplate div:has(> a[href="https://steamcommunity.com/market/"])) span.MhcW6UA5-LA- + dialog {
+:where(#CommunityTemplate:has(a[href="https://steamcommunity.com/market/"])) span.MhcW6UA5-LA- + dialog {
     border-radius: var(--corner-radius-medium);
     box-shadow: var(--elevated-shadow);
     & > div {
@@ -885,56 +1256,6 @@ body.Mp6FkxWGdWs- {
         }
     }
 
-    /* Category - four connected toggle buttons */
-    & .HGQJU2trIjI-:has(> button:nth-child(4):last-child) {
-        background: transparent;
-        padding: 0;
-        gap: 2px;
-
-        & > button {
-            --market-category-fill: var(--md-sys-color-secondary-container);
-            --market-category-ink: var(--md-sys-color-on-secondary-container);
-            background: var(--market-category-fill);
-            color: var(--market-category-ink);
-            border-radius: var(--corner-radius-full);
-            box-shadow: none;
-            transition: border-radius var(--market-shape-duration, 0s) var(--animation-expressive-fast-spatial),
-                background-color var(--market-color-duration, 0s) var(--animation-expressive-fast-effects);
-
-            /* &:nth-child(1) {
-                border-top-left-radius: var(--corner-radius-full);
-            }
-            &:nth-child(2) {
-                border-top-right-radius: var(--corner-radius-full);
-            }
-            &:nth-child(3) {
-                border-bottom-left-radius: var(--corner-radius-full);
-            }
-            &:nth-child(4) {
-                border-bottom-right-radius: var(--corner-radius-full);
-            } */
-
-            &[data-accent-color="accent"] {
-                --market-category-fill: var(--md-sys-color-secondary);
-                --market-category-ink: var(--md-sys-color-on-secondary);
-                border-radius: var(--corner-radius-small);
-            }
-
-            &:hover {
-                background: color-mix(in srgb, var(--market-category-fill), currentColor var(--layer-action-hover));
-            }
-
-            &:active {
-                border-radius: var(--corner-radius-extra-small);
-                background: color-mix(in srgb, var(--market-category-fill), currentColor var(--layer-action-active));
-            }
-
-            &:not(:focus-visible, .gpfocus)::after {
-                outline: none;
-            }
-        }
-    }
-
     /* Exterior Toggle Cards - preserve Steam's colored price labels */
     & .j5hLl0uc0ew-[data-selected] {
         --market-exterior-fill: var(--md-sys-color-surface-container);
@@ -1049,10 +1370,12 @@ body.Mp6FkxWGdWs- {
 
         &:enabled:hover {
             background: color-mix(in srgb, var(--md-sys-color-primary), currentColor var(--layer-action-hover));
+            color: var(--md-sys-color-on-primary);
         }
 
         &:enabled:active {
             background: color-mix(in srgb, var(--md-sys-color-primary), currentColor var(--layer-action-active));
+            color: var(--md-sys-color-on-primary);
         }
     }
 
@@ -1161,6 +1484,13 @@ body.Mp6FkxWGdWs- {
     }
 
     /* History Volume and Selection*/
+    & .recharts-wrapper {
+        --color-green-7: var(--md-sys-color-primary);
+        --color-green-8: var(--md-sys-color-primary);
+        --color-blue-7: var(--md-sys-color-tertiary);
+        --color-blue-8: var(--md-sys-color-tertiary);
+    }
+
     & .recharts-bar-rectangle > path:not([fill]) {
         fill: var(--md-sys-color-secondary);
     }
@@ -1190,6 +1520,10 @@ body.Mp6FkxWGdWs- {
 
     & .recharts-layer > path[stroke*="#"] {
         stroke: var(--md-sys-color-primary)
+    }
+
+    & .recharts-cartesian-grid-bg {
+        fill: transparent;
     }
 
     /* & .recharts-cartesian-axis text:not([style*="color:"]).recharts-label[fill="var(--color-green-8)"],
@@ -1361,6 +1695,25 @@ body.Mp6FkxWGdWs- {
     }
 }
 
+/* Add to Watchlist - Tonal on item pages and listing dialogs */
+:where(#CommunityTemplate) .yXbd0191s9A- > button.YAnzAmuUUnI-[data-accent-color="dull"],
+:where(#CommunityTemplate) dialog:has([data-elevation="3"] > .RUtZWmuOvVA-) button.YAnzAmuUUnI-[data-accent-color="dull"] {
+    --market-control-fill: var(--md-sys-color-secondary-container);
+    --market-control-ink: var(--md-sys-color-on-secondary-container);
+    background: var(--market-control-fill);
+    color: var(--market-control-ink);
+    border-radius: var(--corner-radius-full);
+    box-shadow: none;
+
+    &:hover {
+        background: color-mix(in srgb, var(--market-control-fill), currentColor var(--layer-action-hover));
+    }
+
+    &:active {
+        background: color-mix(in srgb, var(--market-control-fill), currentColor var(--layer-action-active));
+    }
+}
+
 /* Inspect in Game - Tonal; Buy - Filled */
 :where(#CommunityTemplate) .yXbd0191s9A- > a:is([href^="steam://run/"], [href^="steam://rungame/"]),
 :where(#CommunityTemplate) dialog:has([data-elevation="3"] > .RUtZWmuOvVA-) :is(a[href^="steam://run/"], button[data-accent-color="green"]) {
@@ -1386,6 +1739,10 @@ body.Mp6FkxWGdWs- {
 }
 
 /* Individual Listing Dialog - Steam's gallery and neighbouring-listing carousel */
+:where(#CommunityTemplate) dialog.rFPyDezD-xE- {
+    border-radius: var(--corner-radius-extra-large);
+    box-shadow: var(--elevated-shadow);
+}
 :where(#CommunityTemplate) dialog:has([data-elevation="3"] > .RUtZWmuOvVA-) {
     /* Item Dialog Surface */
     & [data-elevation="3"]:has(> .RUtZWmuOvVA-) {
@@ -1403,11 +1760,12 @@ body.Mp6FkxWGdWs- {
             background: var(--md-sys-color-surface-container-high);
 
             & > h2 { padding-inline-end: 32px; }
+            & button svg path { fill: var(--md-sys-color-on-surface); }
         }
 
         /* No Images Label */
         & .RZnhXOOlOQo- {
-            /* background: var(--md-sys-color-secondary-container); */
+            background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
             border-radius: var(--corner-radius-small);
             --color-dull-11: var(--md-sys-color-secondary-container);

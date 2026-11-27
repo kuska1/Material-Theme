@@ -1,3 +1,51 @@
+/* Footer */
+html > body {
+    & :is(footer, #footer) {
+        border-top-left-radius: var(--corner-radius-extra-large);
+        border-top-right-radius: var(--corner-radius-extra-large);
+        --color-dull-11: var(--md-sys-color-outline);
+        --color-dull-12: var(--md-sys-color-on-surface-variant);
+        --color-text-body-body: var(--md-sys-color-on-surface-variant);
+        --footer-bg-color: var(--md-sys-color-surface-container-lowest);
+        & a:is(:hover, :focus-visible) {
+            color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface-variant) 50%);
+        }
+        &.compact.compact.compact {
+            & a {
+                color: var(--md-sys-color-primary);
+            }
+            & > .footer_content {
+                & > #footerText {
+                    color: var(--md-sys-color-outline);
+                }
+                @media screen and (max-width: 1400px) {
+                    background: var(--md-sys-color-surface-container-lowest);
+                }
+            }
+        }
+    }
+    &.infinite_scrolling {
+        & :is(footer, #footer) {
+            border-top-left-radius: var(--corner-radius-none);
+            border-top-right-radius: var(--corner-radius-none);
+        }
+    }
+}
+
+/* Look's like Steam is down */
+body .steamdb_downtime {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    & a {
+        color: var(--md-sys-color-on-surface);
+        &:hover {
+            color: var(--md-sys-color-primary);
+        }
+    }
+}
+
+
+/* LEGACY CODE */
 /* Buttons */
 body .krQEbDRNCFg- {
     border-radius: var(--corner-radius-full);
