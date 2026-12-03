@@ -1,0 +1,1267 @@
+/* Experimental Material settings modal (see js/extra/newSettingsVariant.js). */
+
+.MillenniumDesktopSidebar.MaterialThemeSettings {
+    --mts-width: min(1120px, calc(100vw - 48px));
+    --mts-height: min(780px, calc(100vh - 48px));
+    --mts-group-radius: 20px;
+    --mts-item-radius: 4px;
+    --mts-pane-gap: 12px;
+
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: var(--mts-width);
+    height: var(--mts-height);
+    max-width: none;
+    max-height: none;
+    --sidebar-width: var(--mts-width);
+    box-sizing: border-box;
+
+    display: grid !important;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+        "title header"
+        "nav   editor";
+
+    overflow: hidden;
+    border-radius: var(--corner-radius-extra-large);
+    background: var(--md-sys-color-surface-container-lowest) !important;
+    /* Scrim + elevation without extra DOM. */
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), var(--elevated-shadow);
+
+    /* Right pane surface. */
+    &::before {
+        content: "";
+        grid-column: 2;
+        grid-row: 1 / -1;
+        margin: var(--mts-pane-gap) var(--mts-pane-gap) var(--mts-pane-gap) 0;
+        border-radius: calc(var(--corner-radius-extra-large) - 4px);
+        background: var(--md-sys-color-surface-container);
+        pointer-events: none;
+    }
+
+    /* Millennium title (back button + "Material"). */
+    & .MillenniumDesktopSidebar_Title {
+        grid-area: title;
+        padding: 24px 20px 12px 24px;
+        background: transparent;
+
+        & > div:first-child::after {
+            content: "Alt Settings";
+            border-radius: var(--corner-radius-extra-small);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            text-transform: uppercase;
+            padding-inline: 6px;
+            margin-left: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            vertical-align: middle;
+        }
+    }
+
+    /* Let our nav/header and Millennium's editor take grid areas directly. */
+    & .MillenniumDesktopSidebar_Content {
+        display: contents !important;
+    }
+
+    & .MillenniumDesktopSidebar_Editor {
+        grid-area: editor;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        margin: 0 var(--mts-pane-gap) var(--mts-pane-gap) 0;
+    }
+
+    & .MillenniumDesktopSidebar_EditorHeader {
+        display: none !important;
+    }
+
+    & .MillenniumDesktopSidebar_EditorContent {
+        min-width: 0;
+        min-height: 0;
+        overflow: auto;
+        padding: 4px 24px 24px;
+        scrollbar-gutter: stable;
+
+        /* Millennium makes .DialogBody a flex:1 inner scroller. With our previews above it,
+           it shrank into a tiny scroll area and hid the settings, so let this element be the
+           only scroller and keep its children at their natural height. */
+        & > * {
+            flex: none !important;
+        }
+
+        & > .DialogBody {
+            height: auto !important;
+            overflow: visible !important;
+            margin-bottom: 18px !important;
+        }
+    }
+
+    /* ---------- settings rows: grouped cards ---------- */
+
+    & .DialogBody {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+    }
+
+    & .DialogBody > .Field {
+        margin: 0;
+        padding: 16px 20px !important;
+        border: 0;
+        /* !important: css/main/steam/custom.css and library.css style these fields with
+           long selectors (separators, grouped radii). */
+        border-radius: var(--mts-item-radius) !important;
+        background: var(--md-sys-color-surface-container-high) !important;
+        box-shadow: none;
+        transition: background-color 120ms ease, outline-color 200ms ease;
+
+        &::after {
+            display: none !important;
+        }
+
+        /* &:hover {
+            background: color-mix(in srgb, var(--md-sys-color-surface-container-high, #282a2f) 92%, var(--md-sys-color-on-surface, #fff)) !important;
+        } */
+
+        &:is(:first-child, :not(.Field) + .Field) {
+            border-top-left-radius: var(--mts-group-radius) !important;
+            border-top-right-radius: var(--mts-group-radius) !important;
+        }
+
+        &:is(:last-child, :has(+ :not(.Field))) {
+            border-bottom-left-radius: var(--mts-group-radius) !important;
+            border-bottom-right-radius: var(--mts-group-radius) !important;
+        }
+
+        & .FieldLabel {
+            font-size: 16px;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        & .FieldDescription {
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+    }
+
+    /* Dependent options (" - Show … after hover?"). */
+    & .DialogBody > .Field[data-mts-sub] {
+        /* margin-left: 28px; */
+        & .FieldLeftColumn {
+            margin-left: 14px;
+        }
+        & .FieldLabel {
+            font-size: 14px;
+        }
+    }
+
+    /* Highlight a field opened from search. */
+    & .DialogBody > .Field[data-mts-flash] {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: -2px;
+        background: color-mix(in srgb, var(--md-sys-color-primary) 14%, var(--md-sys-color-surface-container-high)) !important;
+    }
+
+    /* Section headers (Toolbar/Web: "Left Side", "Store", …). */
+    & .DialogBody > .SettingsDialogSubHeader {
+        padding: 20px 4px 8px;
+        color: var(--md-sys-color-primary);
+        font-size: var(--font-title-small-size);
+        font-weight: var(--font-title-small-weight);
+        letter-spacing: 0.01em;
+        background: transparent;
+
+        &:first-child {
+            padding-top: 4px;
+        }
+    }
+
+    /* ---------- right pane header ---------- */
+
+    & .MaterialThemeSettings_PaneHeader {
+        grid-area: header;
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        /* justify-content: space-between; */
+        gap: 12px;
+        min-width: 0;
+        margin-right: var(--mts-pane-gap);
+        padding: 32px 36px 16px;
+    }
+
+    & .MaterialThemeSettings_PaneHeader_Title {
+        margin: 0;
+        font-size: var(--font-headline-medium-size);
+        font-weight: var(--font-headline-medium-weight);
+        line-height: 1.2;
+        color: var(--md-sys-color-on-surface);
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    & .MaterialThemeSettings_PaneHeader_Count {
+        font-size: var(--font-label-medium-size);
+        font-weight: var(--font-label-medium-weight);
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ---------- left pane ---------- */
+
+    & .MaterialThemeSettings_Nav {
+        grid-area: nav;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        min-height: 0;
+        padding: 4px 16px 16px 20px;
+        overflow: auto;
+    }
+
+    & .MaterialThemeSettings_Search {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 56px;
+        padding: 0 8px 0 18px;
+        border-radius: var(--corner-radius-full, 50px);
+        background: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        cursor: text;
+        transition: background-color 120ms ease, box-shadow 120ms ease;
+
+        &:focus-within {
+            background: var(--md-sys-color-surface-container-highest);
+            box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+        }
+
+        & > svg {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        & input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--md-sys-color-on-surface);
+            font: inherit;
+            font-size: 16px;
+
+            &::placeholder {
+                color: var(--md-sys-color-on-surface-variant);
+            }
+
+            &::-webkit-search-cancel-button {
+                display: none;
+            }
+        }
+    }
+
+    & .MaterialThemeSettings_Search_Clear {
+        display: none;
+        flex: none;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background: color-mix(in srgb, currentColor 10%, transparent);
+        }
+
+        & svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    }
+
+    & .MaterialThemeSettings_Nav[data-searching] {
+        & .MaterialThemeSettings_Search_Clear {
+            display: grid;
+        }
+
+        & .MaterialThemeSettings_List {
+            display: none;
+        }
+    }
+
+    & .MaterialThemeSettings_Nav:not([data-searching]) .MaterialThemeSettings_Results {
+        display: none;
+    }
+
+    & :is(.MaterialThemeSettings_List, .MaterialThemeSettings_Results) {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    & .MaterialThemeSettings_Item {
+        font: inherit;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        min-height: 72px;
+        padding: 12px 16px;
+        border: 0;
+        border-radius: var(--mts-item-radius);
+        background: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-on-surface);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 120ms ease, border-radius 160ms ease;
+
+        &:first-child {
+            border-top-left-radius: var(--mts-group-radius);
+            border-top-right-radius: var(--mts-group-radius);
+        }
+
+        &:last-child {
+            border-bottom-left-radius: var(--mts-group-radius);
+            border-bottom-right-radius: var(--mts-group-radius);
+        }
+
+        &:hover {
+            background: var(--md-sys-color-surface-container-high);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: -2px;
+        }
+
+        &[aria-selected="true"] {
+            border-radius: var(--mts-group-radius);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+
+            & .MaterialThemeSettings_Item_Summary {
+                color: inherit;
+                opacity: 0.8;
+            }
+        }
+    }
+
+    & .MaterialThemeSettings_Item_Icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--mts-tone, var(--md-sys-color-primary-container));
+        color: #1d1b20;
+
+        & svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+    }
+
+    & .MaterialThemeSettings_Item_Text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    & .MaterialThemeSettings_Item_Title {
+        font-size: var(--font-title-medium-size);
+        font-weight: var(--font-title-medium-weight);
+        line-height: 1.3;
+    }
+
+    & .MaterialThemeSettings_Item_Summary {
+        overflow: hidden;
+        font-size: var(--font-body-medium-size);
+        line-height: 1.35;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    & .MaterialThemeSettings_Item--Result {
+        min-height: 64px;
+
+        & .MaterialThemeSettings_Item_Icon {
+            width: 32px;
+            height: 32px;
+            margin-inline: 4px;
+
+            & svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    }
+
+    & .MaterialThemeSettings_Empty {
+        padding: 24px 16px;
+        text-align: center;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+}
+
+/* ---------- Shapes preview (top of the Shapes tab) ---------- */
+
+.MillenniumDesktopSidebar.MaterialThemeSettings .MaterialThemeSettings_ShapePreview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 24px 12px 16px;
+    border-radius: var(--mts-group-radius);
+    background: var(--md-sys-color-surface-container-lowest);
+
+    & .MaterialThemeSettings_ShapePreview_Tile {
+        font: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        padding: 10px 6px 8px;
+        border: 0;
+        border-radius: var(--corner-radius-large, 16px);
+        background: transparent;
+        color: var(--md-sys-color-on-surface);
+        cursor: pointer;
+        transition: background-color 120ms ease;
+
+        &:hover {
+            background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: -2px;
+        }
+    }
+
+    & .MaterialThemeSettings_ShapePreview_Media {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        border-radius: var(--mts-shape-radius, 0px);
+        background: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        transition: border-radius 280ms cubic-bezier(0.2, 0, 0, 1);
+
+        & svg {
+            width: 36px;
+            height: 36px;
+            fill: currentColor;
+        }
+
+        & img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Shape options style real icons via their own selectors; keep the preview neutral. */
+            border-radius: 0 !important;
+        }
+    }
+
+    & .MaterialThemeSettings_ShapePreview_Name {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    & .MaterialThemeSettings_ShapePreview_Label {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 12px;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ---------- Style preview (top of the Style tab) ---------- */
+
+/* Color / Appearance rows are replaced by the picker (still rendered for Millennium). */
+.MillenniumDesktopSidebar.MaterialThemeSettings .DialogBody > .Field[data-mts-replaced] {
+    display: none !important;
+}
+
+.MillenniumDesktopSidebar.MaterialThemeSettings .DialogBody > .Field[data-mts-replaced] + .Field:not([data-mts-replaced]) {
+    border-top-left-radius: var(--mts-group-radius) !important;
+    border-top-right-radius: var(--mts-group-radius) !important;
+}
+
+.MillenniumDesktopSidebar.MaterialThemeSettings .MaterialThemeSettings_StylePreview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    /* ----- mini Steam ----- */
+
+    & .MaterialThemeSettings_Mock_Window {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        /* Shrinks with the window so short windows keep room for the settings below.
+           ~240px normally, ~130px in Steam's minimum 1010×600 window. */
+        height: clamp(110px, calc(100vh - 468px), 240px);
+        overflow: hidden;
+        border-radius: var(--mts-group-radius);
+        background: var(--md-sys-color-surface-container-low);
+        /* box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); */
+        transition: background-color 300ms ease;
+
+        & * {
+            transition: background-color 300ms ease;
+        }
+    }
+
+    & .MaterialThemeSettings_Mock_Top {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 30px;
+        padding: 0 14px;
+        background: var(--md-sys-color-surface-container-low);
+    }
+
+    & .MaterialThemeSettings_Mock_Arrows {
+        display: flex;
+        gap: 5px;
+        margin-right: 4px;
+    }
+
+    & .MaterialThemeSettings_Mock_Dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--md-sys-color-on-surface-variant);
+        opacity: 0.6;
+    }
+
+    & .MaterialThemeSettings_Mock_Tab {
+        width: 46px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--md-sys-color-on-surface);
+        opacity: 0.75;
+
+        &.is-active {
+            background: var(--md-sys-color-primary);
+            opacity: 1;
+        }
+
+        &.is-short {
+            width: 30px;
+        }
+    }
+
+    & .MaterialThemeSettings_Mock_Spacer {
+        flex: 1;
+    }
+
+    & .MaterialThemeSettings_Mock_Pill {
+        width: 34px;
+        height: 14px;
+        border-radius: 7px;
+        background: var(--md-sys-color-primary-container);
+    }
+
+    & .MaterialThemeSettings_Mock_Avatar {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--md-sys-color-tertiary);
+    }
+
+    & .MaterialThemeSettings_Mock_Body {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 24% minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    & .MaterialThemeSettings_Mock_Side {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 10px 10px 0;
+        overflow: hidden;
+        background: var(--md-sys-color-surface-container-low);
+    }
+
+    & .MaterialThemeSettings_Mock_Home,
+    & .MaterialThemeSettings_Mock_Filter {
+        flex: none;
+        height: 16px;
+        border-radius: 5px;
+        background: var(--md-sys-color-primary);
+    }
+
+    & .MaterialThemeSettings_Mock_Filter {
+        width: 85%;
+        background: var(--md-sys-color-primary-container);
+    }
+
+    & .MaterialThemeSettings_Mock_Search {
+        flex: none;
+        height: 16px;
+        border-radius: 8px;
+        background: var(--md-sys-color-surface-container-highest);
+    }
+
+    & .MaterialThemeSettings_Mock_Group {
+        flex: none;
+        width: 55%;
+        height: 5px;
+        margin-top: 3px;
+        border-radius: 3px;
+        background: var(--md-sys-color-on-surface-variant);
+        opacity: 0.7;
+    }
+
+    & .MaterialThemeSettings_Mock_Row {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 12px;
+        margin-inline: -4px;
+        padding-inline: 4px;
+        border-radius: 3px;
+
+        &.is-active {
+            background: var(--md-sys-color-secondary-container);
+        }
+
+        &:nth-child(3n) .MaterialThemeSettings_Mock_RowText { width: 55%; }
+        &:nth-child(3n + 1) .MaterialThemeSettings_Mock_RowText { width: 70%; }
+    }
+
+    & .MaterialThemeSettings_Mock_RowIcon {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        background: var(--md-sys-color-tertiary-container);
+    }
+
+    & .MaterialThemeSettings_Mock_RowText {
+        width: 80%;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--md-sys-color-on-surface);
+        opacity: 0.55;
+    }
+
+    & .MaterialThemeSettings_Mock_Main {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        padding: 12px 14px;
+        border-top-left-radius: var(--corner-radius-medium);
+        background: var(--md-sys-color-surface);
+    }
+
+    & .MaterialThemeSettings_Mock_Heading {
+        flex: none;
+        width: 22%;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--md-sys-color-on-surface);
+        opacity: 0.8;
+
+        &.is-short {
+            width: 14%;
+            margin-top: 2px;
+        }
+    }
+
+    /* Shelves share the remaining height (82:60) so the sketch scales instead of clipping. */
+    & .MaterialThemeSettings_Mock_Shelf {
+        flex: 82 1 0;
+        display: grid;
+        grid-template-columns: 2.1fr repeat(4, 1fr);
+        gap: 7px;
+        min-height: 0;
+        max-height: 82px;
+
+        &.is-low {
+            flex-grow: 60;
+            grid-template-columns: repeat(5, 1fr);
+            max-height: 60px;
+        }
+    }
+
+    & .MaterialThemeSettings_Mock_Card {
+        border-radius: 5px;
+        background: linear-gradient(160deg,
+            color-mix(in srgb, var(--md-sys-color-primary) 45%, var(--md-sys-color-surface-container-highest)),
+            var(--md-sys-color-surface-container-high));
+
+        &:nth-child(3n) {
+            background: linear-gradient(160deg,
+                color-mix(in srgb, var(--md-sys-color-tertiary) 45%, var(--md-sys-color-surface-container-highest)),
+                var(--md-sys-color-surface-container-high));
+        }
+
+        &:nth-child(4n) {
+            background: linear-gradient(160deg,
+                color-mix(in srgb, var(--md-sys-color-secondary) 40%, var(--md-sys-color-surface-container-highest)),
+                var(--md-sys-color-surface-container-high));
+        }
+    }
+
+    & .MaterialThemeSettings_Mock_Hero {
+        display: grid;
+        grid-template-rows: 1.5fr 1fr;
+        overflow: hidden;
+        border-radius: 5px;
+        background: var(--md-sys-color-surface-container-high);
+    }
+
+    & .MaterialThemeSettings_Mock_HeroArt {
+        background: linear-gradient(120deg,
+            color-mix(in srgb, var(--md-sys-color-tertiary) 55%, var(--md-sys-color-surface-container-highest)),
+            color-mix(in srgb, var(--md-sys-color-primary) 55%, var(--md-sys-color-surface-container-highest)));
+    }
+
+    & .MaterialThemeSettings_Mock_HeroBar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    & .MaterialThemeSettings_Mock_Play {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        background: var(--md-sys-color-primary);
+    }
+
+    & .MaterialThemeSettings_Mock_HeroText {
+        flex: 1;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--md-sys-color-on-surface-variant);
+        opacity: 0.7;
+    }
+
+    & .MaterialThemeSettings_Mock_Dock {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        display: flex;
+        gap: 8px;
+        padding: 5px 10px;
+        border-radius: 10px;
+        background: var(--md-sys-color-surface-container-highest);
+        transform: translateX(-50%);
+        display: none;
+    }
+
+    /* ----- picker ----- */
+
+    & .MaterialThemeSettings_StylePicker {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 16px 16px;
+        border-radius: var(--mts-group-radius);
+        background: var(--md-sys-color-surface-container-high);
+    }
+
+    & .MaterialThemeSettings_SwatchCaption {
+        text-align: center;
+        font-size: 14px;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    & .MaterialThemeSettings_Swatches {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    & .MaterialThemeSettings_Swatch {
+        flex: none;
+        width: 60px;
+        height: 60px;
+        padding: 5px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        outline: 3px solid transparent;
+        outline-offset: -2px;
+        cursor: pointer;
+        transition: border-radius 250ms cubic-bezier(0.2, 0, 0, 1), outline-color 200ms ease;
+
+        &:hover .MaterialThemeSettings_Swatch_Inner {
+            transform: scale(1.05);
+        }
+
+        &:focus-visible {
+            outline-color: var(--md-sys-color-outline);
+        }
+
+        &[aria-checked="true"] {
+            border-radius: 30%;
+            outline-color: var(--md-sys-color-primary);
+
+            & .MaterialThemeSettings_Swatch_Inner {
+                border-radius: 24%;
+            }
+        }
+
+        &[aria-checked="false"]:hover:active {
+            & .MaterialThemeSettings_Swatch_Inner {
+                border-radius: 40%;
+            }
+        }
+    }
+
+    & .MaterialThemeSettings_Swatch_Inner {
+        display: grid;
+        grid-template: 1fr 1fr / 1fr 1fr;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 50%;
+        transition: border-radius 250ms cubic-bezier(0.2, 0, 0, 1), transform 150ms ease;
+    }
+
+    & .MaterialThemeSettings_Swatch_Top {
+        grid-column: 1 / -1;
+        background: var(--md-sys-color-primary);
+    }
+
+    & .MaterialThemeSettings_Swatch_Left {
+        background: var(--md-sys-color-secondary-container);
+    }
+
+    & .MaterialThemeSettings_Swatch_Right {
+        background: var(--md-sys-color-tertiary);
+    }
+
+    & .MaterialThemeSettings_Swatch:is([data-kind="custom"], [data-kind="dynamic"]) .MaterialThemeSettings_Swatch_Inner {
+        grid-template: none;
+        place-items: center;
+        background: var(--mts-accent);
+        color: #fff;
+
+        & svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+            filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+        }
+    }
+
+    & .MaterialThemeSettings_Swatch[data-kind="matugen"] .MaterialThemeSettings_Swatch_Inner {
+        grid-template: none;
+        place-items: center;
+        background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--md-sys-color-tertiary-container));
+        color: var(--md-sys-color-on-primary-container);
+
+        & svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+    }
+
+    /* Accent color editor (Millennium's own Colors field, shown for Custom/Dynamic). */
+    & .MaterialThemeSettings_Accent {
+        overflow: hidden;
+        border-radius: var(--corner-radius-medium);
+        background: var(--md-sys-color-surface-container-highest);
+        background: transparent;
+        border: 2px solid var(--md-sys-color-outline-variant);
+        animation: mts-accent-in 220ms cubic-bezier(0.2, 0, 0, 1);
+
+        &[hidden] {
+            display: none;
+        }
+
+        & .Field {
+            margin: 0;
+            padding: 10px 14px 10px 18px !important;
+            border: 0;
+            background: transparent !important;
+
+            &::after {
+                display: none !important;
+            }
+        }
+
+        & .FieldLabel {
+            font-size: 15px;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        & .FieldDescription {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        & input.MillenniumColorPicker {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 2px solid var(--md-sys-color-outline-variant);
+            border-radius: 50%;
+            background: none;
+            cursor: pointer;
+
+            &::-webkit-color-swatch-wrapper {
+                padding: 0;
+            }
+
+            &::-webkit-color-swatch {
+                border: 0;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    & .MaterialThemeSettings_Accent_Fallback {
+        font: inherit;
+        width: 100%;
+        padding: 12px 18px;
+        border: 0;
+        background: transparent;
+        color: var(--md-sys-color-primary);
+        font-size: 14px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+        }
+    }
+
+    & .MaterialThemeSettings_StyleRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 6px 0;
+    }
+
+    & .MaterialThemeSettings_StyleRowLabel {
+        font-size: 16px;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    /* M3 Expressive connected button group, size S, with toggle buttons:
+       40px high, 2px between buttons, full outer corners, 8px inner corners (4px pressed),
+       selected button fully round. Unselected = tonal, selected = filled toggle colors. */
+    & .MaterialThemeSettings_Segmented {
+        --mts-bg-height: 40px;
+        --mts-bg-inner: 8px;
+        --mts-bg-inner-pressed: 4px;
+        --mts-bg-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+        display: inline-flex;
+        gap: 2px;
+    }
+
+    & .MaterialThemeSettings_Segmented_Item {
+        --mts-start: var(--mts-bg-inner);
+        --mts-end: var(--mts-bg-inner);
+
+        position: relative;
+        overflow: hidden;
+        font: inherit;
+        min-width: 48px;
+        height: var(--mts-bg-height);
+        padding: 0 16px;
+        border: 0;
+        border-radius: var(--mts-start) var(--mts-end) var(--mts-end) var(--mts-start);
+        background: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition:
+            border-radius 350ms var(--mts-bg-spring),
+            background-color 200ms ease,
+            color 200ms ease;
+
+        &:first-child {
+            --mts-start: calc(var(--mts-bg-height) / 2);
+        }
+
+        &:last-child {
+            --mts-end: calc(var(--mts-bg-height) / 2);
+        }
+
+        /* State layer. */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: currentColor;
+            opacity: 0;
+            transition: opacity 150ms ease;
+            pointer-events: none;
+        }
+
+        &:hover::before {
+            opacity: 0.08;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-secondary);
+            outline-offset: 2px;
+        }
+
+        &:active {
+            --mts-start: var(--mts-bg-inner-pressed);
+            --mts-end: var(--mts-bg-inner-pressed);
+
+            &::before {
+                opacity: 0.1;
+            }
+        }
+
+        &:first-child:active {
+            --mts-start: calc(var(--mts-bg-height) / 2);
+        }
+
+        &:last-child:active {
+            --mts-end: calc(var(--mts-bg-height) / 2);
+        }
+
+        &[aria-checked="true"] {
+            --mts-start: calc(var(--mts-bg-height) / 2);
+            --mts-end: calc(var(--mts-bg-height) / 2);
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+        }
+    }
+
+    & .MaterialThemeSettings_StyleNote {
+        padding: 0 6px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+}
+
+/* ---------- Short windows (Steam allows down to 600px high) ---------- */
+
+@media (max-height: 720px) {
+    .MillenniumDesktopSidebar.MaterialThemeSettings {
+        --mts-height: calc(100vh - 24px);
+        --mts-width: min(1120px, calc(100vw - 24px));
+        --mts-pane-gap: 8px;
+
+        & .MillenniumDesktopSidebar_Title {
+            padding: 14px 16px 8px 20px;
+        }
+
+        & .MaterialThemeSettings_PaneHeader {
+            padding: 18px 28px 10px;
+        }
+
+        & .MaterialThemeSettings_PaneHeader_Title {
+            font-size: var(--font-title-large-size);
+            font-weight: var(--font-title-large-weight);
+        }
+
+        & .MillenniumDesktopSidebar_EditorContent {
+            padding: 0 16px 16px;
+        }
+
+        & .MaterialThemeSettings_Nav {
+            gap: 8px;
+            padding: 0 12px 12px 16px;
+        }
+
+        & .MaterialThemeSettings_Search {
+            height: 44px;
+        }
+
+        & .MaterialThemeSettings_Item {
+            min-height: 56px;
+            padding: 8px 14px;
+
+            &.MaterialThemeSettings_Item--Result {
+                min-height: 52px;
+            }
+        }
+
+        & .DialogBody > .Field {
+            padding: 12px 18px !important;
+        }
+
+        /* Shapes preview */
+        & .MaterialThemeSettings_ShapePreview {
+            margin-bottom: 10px;
+            padding: 12px 8px 8px;
+        }
+
+        & .MaterialThemeSettings_ShapePreview_Media {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 4px;
+
+            & svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        /* Style preview */
+        & .MaterialThemeSettings_StylePreview {
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        & .MaterialThemeSettings_StylePicker {
+            gap: 10px;
+            padding: 12px 12px 12px;
+        }
+
+        & .MaterialThemeSettings_Swatches {
+            gap: 6px;
+        }
+
+        & .MaterialThemeSettings_Swatch {
+            width: 48px;
+            height: 48px;
+            padding: 4px;
+        }
+
+
+        & .MaterialThemeSettings_StyleRow {
+            padding-top: 0;
+        }
+    }
+}
+
+@keyframes mts-accent-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* ---------- Toolbar preview (top of the Toolbar tab) ---------- */
+
+.MillenniumDesktopSidebar.MaterialThemeSettings .MaterialThemeSettings_ToolbarPreview {
+    margin-bottom: 16px;
+    padding: 28px 16px;
+    border-radius: var(--mts-group-radius);
+    background: var(--md-sys-color-surface-container-lowest);
+
+    /* The clone keeps the title bar classes: never let it drag the window. */
+    &, & * {
+        -webkit-app-region: no-drag !important;
+    }
+
+    & .MaterialThemeSettings_TB_Bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: auto;
+        height: 40px;
+        min-width: 0;
+        padding: 0 6px 0 8px;
+        overflow: hidden;
+        border-radius: 12px;
+        background: var(--md-sys-color-surface-container);
+        /* box-shadow: 0 0 0 1px var(--md-sys-color-outline-variant); */
+    }
+
+    & .MaterialThemeSettings_TB_Spacer {
+        flex: 1;
+        min-width: 8px;
+    }
+
+    /* The clone sits outside .TopBar: lay it out as a single row. */
+    & .RootMenuBar,
+    & .TitleBarControls,
+    & .WindowControls {
+        flex: none;
+        position: static;
+        margin-top: 0;
+    }
+
+    & .RootMenuBar,
+    & .TitleBarControls {
+        display: flex;
+        align-items: center;
+    }
+
+    & .RootMenuButton,
+    & .tool-tip-source,
+    & .windowControlButton {
+        cursor: pointer;
+    }
+
+    & .WindowControls {
+        margin-left: 6px;
+
+        /* In the real window this layer spans the whole title bar. */
+        & .title-area {
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            background: none !important;
+        }
+
+        & .title-area-highlight,
+        & .title-area-children {
+            display: none !important;
+        }
+
+        & .title-bar-actions {
+            margin: 0 !important;
+        }
+    }
+}

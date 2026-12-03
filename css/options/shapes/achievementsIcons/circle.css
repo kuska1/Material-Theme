@@ -2,21 +2,44 @@
     --md-settings-achievements-icon-radius: var(--corner-radius-full);
 }
 
-/* Library */
-._2V2sHETNfa62yMoDwSF3_t,
-._2aVnDeExEHiUFX0zwr_BTO,
-._1j_gja8bHXjiS-BeSQk8hb ._2gISWIeEzZ9PNuAzVuMaWd,
-._1ABm6sfuqiZZDSL9z8mW1a,
-._2gISWIeEzZ9PNuAzVuMaWd ._1-H7tKj_QcGHLUbx5wVsGg,
-.M5YgSyrfvCXXY_XYhYzcl,
-:where(._2lajVjbyrA4lq9xF0X4NQW),
-/* Store */
-.communitylink_achievement,
-a.communitylink_achievement.communitylink_achivement_plusmore,
-body .lqD2vDqW515szC9Dt3o8c ._1DmdUWkRKPlUYGtbBrrRtx, body .lqD2vDqW515szC9Dt3o8c .M5YgSyrfvCXXY_XYhYzcl, body .lqD2vDqW515szC9Dt3o8c ._1i6AhxSEgz1FAUyiEt1Xsk,
-/* Community */
-.game_info_achievement, .game_info_achievement img,
-.game_info_achievement.plus_more, .showcase_achievement.plus_more,
-.showcase_achievement img {
-    border-radius: var(--corner-radius-full) !important;
+
+body :where(#popup_target, div[popover="manual"]) {
+    & .AchievementIconWrapper {
+        & >:is(.HiddenLabel, .Icon),
+        & ~:is(._1x6gylcu6acqj_bRoqrFHf) {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+    }
+    & .RemainderContainer>.Remainder {
+        border-radius: var(--md-settings-achievements-icon-radius);
+    }
+}
+
+
+body:is(.responsive_page),
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    & :is(.showcase_achievement, .game_info_achievement) {
+        & img {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+        &.plus_more {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+    }
+    & :is(.achievement_tooltip_icon) {
+        & > :is(img[src^="https://shared"][src*="/community_assets/images/apps/"]) {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+    }
+    & :is(.dc7pWlMQLmU-) {
+        & > :is(img.CK7wluN09Eo-[src^="https://shared"], div.gKxbRyrbiIU-),
+        & ~ .GHgOdVtfrgI- {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+    }
+    & :is(._0k9PJY-Glp4-) {
+        & > :is(img[src^="https://shared"][src*="/community_assets/images/apps/"].jy2K6ICwK-c-) {
+            border-radius: var(--md-settings-achievements-icon-radius);
+        }
+    }
 }

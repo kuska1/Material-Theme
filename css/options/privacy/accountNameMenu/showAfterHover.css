@@ -1,5 +1,5 @@
-.HoGkIKTQnkTEFGjqO-GMl ._11phBiBefcVQdzrnrezkKa:hover {
-	filter: unset !important;
+body :where(#popup_target) .AccountMenuPopup .AccountName:hover {
+	filter: none;
 	opacity: 1;
 	transition: 0.15s linear;
 }

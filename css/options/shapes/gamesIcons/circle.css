@@ -1,31 +1,59 @@
-@import url(common.css);
-
 :root {
     --md-settings-game-icon-radius: var(--corner-radius-full);
 }
 
-._1R9r2OBCxAmtuUVrgBEUBw:not(._3Ehhd5MxErV_bXQE4qVhzB):not(.ZsU8nIIpj8MJn0vzMzSp1) ._3d_bT685lnWotXxgzKW6am.yDr03475kalWBTwAE-Rnw:not(._2A3-t5PA7lv9_XsLyn10Zp._2PkdSkPEHTZqCS7c0Tx25X),
-._2kzMb_F7UTOEdecAFftN-l,
-._1GTWEgiW95vRIhUWfk6omo,
-._2pA5CW91XQQDfo6yZEdPd- ._3yfs7fc5WEv6F9tPG4yq4g ._2tSyrRxMCRWK6K09JErgI_ ._2a5oSdTIcFV3c3ymUNsu6l img,
-.DesktopToastContainer .AppLogo,
-._2ssr3-L3TQNdrX6NI1-Gzn ._1PbL3TgQGIsmPs2HZkpCkb .SB4L7nXFrmPc_Px98Y-Tp,
-/* Community */
-.recent_game_discussion .playerAvatar, .recent_game_discussion .playerAvatar img,
-.appHubShortcut_Icon,
-.games_list_tab_icon img,
-.item_desc_game_info .item_desc_game_icon > img,
-.group_associated_game_icon,
-.group_associated_game img,
-.game_button_game_icon > img,
-.item_desc_game_info .item_desc_game_icon > img,
-/* Points Shop */
-.skI5tVFxF4zkY8z56LALc .CcuoOiSs23_Y___I-1Myh ._2_RnvOULQZCa2zLP-wkKt0 ._3OyyiqHIwtrEKKyPTWPTGK ._3RN5Yt4DuIZQ7nREAU7pp3,
-/* Plugins Support */
-.apphub_AppIcon > img,
-.friendlistListContainer .groupName .gameGroupContainer .groupIcon,
-/* Workshop / Market */
-body .HDXo8DVlUxI-.Y0BqhPMsT9c-._9fpFHkyl3os- img,
-body .eg-2ACqKK4I-, body ._1f1sXUeT4ec- {
-    border-radius: var(--corner-radius-full) !important;
+
+body :where(#popup_target) {
+    & :is(.GameIcon, .AppIconDownloading, .FriendInGameIcon) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img:is(.Image, .gameIcon) {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & :is(.AppLogo) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > div > img.Image {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & :is(.AddNonSteamGameDialogContent .GameRow > .IconContainer) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    
+    & .ScrollButton.GameArt > img {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
+}
+
+
+body:is(.responsive_page) {
+    & .apphub_AppIcon > img,
+    & .appHubShortcut_Icon {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
+    & a.recent_game_discussion[href^="https://steamcommunity.com/app/"] > div.playerAvatar {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img[src^="https://shared"][src*="community_assets/images/apps/"],
+        & > img[src^="https://avatars"] {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .group_associated_game_icon {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > a > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .games_list_tab_icon {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .YoOqAvpWYgQ- ._216R8aJbhUM- ._6psFyKVNQmw- ._8LgDijh8MiU- .N3SC-q5zo8w- {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
 }

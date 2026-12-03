@@ -1,44 +1,55 @@
-html:has(._1bGewp3tfzqAF6fVTFFUOz[style*="display: none;"]) ._1_yS5UP7el0aN4vntx3dx {
-    width: fit-content !important;
-    position: absolute;
-    bottom: 0px !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    z-index: 998 !important;
-}
-/* Fixes */
-html:has(._1bGewp3tfzqAF6fVTFFUOz:not([style*="display: none;"])) ._2iJsgdTIX9Tj23rWnB7Q-c {
-    width: auto !important;
-}
-html:has(._1bGewp3tfzqAF6fVTFFUOz:not([style*="display: none;"])) ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu {
-    max-height: 0px !important;
-}
-html:has(._1bGewp3tfzqAF6fVTFFUOz:not([style*="display: none;"])) ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu > div:not(.window_resize_grip) {
-    display: none;
-}
-
-
-._2foCkpRXhqq0UGVE50BWqj ._3OhUxFVlQYr9W5ThxstR8k, .ip-YZhijAMZcuRoXBGiye ._3wJnTtcTLEp0R7eQj_mK8Y, ._1TdaAqMFadi0UTqilrkelR ._3OhUxFVlQYr9W5ThxstR8k {
-    display: none;
-}
-._3vCzSrrXZzZjVJFZNg9SGu {
-    /* padding-right: 50px; */
-    box-shadow: var(--elevated-shadow) !important;
-    border-radius: var(--corner-radius-full);
-    width: fit-content;
-    margin: auto;
-}
-._2iJsgdTIX9Tj23rWnB7Q-c {
-    width: fit-content;
-    margin: auto;
-}
-.window_resize_grip {
-    visibility: hidden;
-    width: 0px !important;
-    height: 0px !important;
-    right: calc(infinity * 100%) !important;
-    top: calc(infinity * 100%) !important;
-}
-._3vCzSrrXZzZjVJFZNg9SGu[flex-direction="row"] {
-    display: none;
+body :where(#popup_target) {
+    & .OuterFrame {
+        & .BottomBarContainer {
+            & .BottomBar {
+                box-shadow: var(--elevated-shadow);
+                border-radius: var(--corner-radius-full);
+                max-height: 0px;
+                width: fit-content;
+                margin: auto;
+                & > :is(.AddGameButton, .DownloadStatus, .FriendsButton) :is(.Text, .Queue) {
+                    display: none;
+                }
+                & > div:not(.window_resize_grip) {
+                    display: none;
+                }
+                & > .window_resize_grip {
+                    visibility: hidden;
+                    width: 0px;
+                    height: 0px;
+                    right: calc(infinity * 100%);
+                    top: calc(infinity * 100%);
+                }
+            }
+            & .Alert {
+                width: auto;
+            }
+        }
+        & .ScrollToTopButton {
+            display: none;
+        }
+        &:has(>.ContentFrame>.BrowserWrapper[style^="display: none"]) {
+            & .BottomBarContainer {
+                width: fit-content;
+                position: absolute;
+                bottom: 0px;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 998;
+                & .BottomBar {
+                    max-height: none;
+                    & > div:not(.window_resize_grip) {
+                        display: revert;
+                    }
+                }
+                & .Alert {
+                    width: fit-content;
+                    margin: auto;
+                }
+            }
+            & .ScrollToTopButton {
+                display: revert;
+            }
+        }
+    }
 }

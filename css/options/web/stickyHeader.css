@@ -1,21 +1,15 @@
-/* deprecated */
-
-/* div#store_header .content {
-    position: fixed !important;
-}
-
-body:not(:has(.home_page_gutter)) div#store_header .content {
-    left: 50%;
-    transform: translate(-50%);
-} */
-
-/* Include beta */
-._16jZ3HEbtaJTl80pQINN2Y.YNdpuNoh9QiKr4kpbAIwZ._234vIwVerIU5MqgZwrEcd8 {
-    height: unset !important;
-}
-
-._16jZ3HEbtaJTl80pQINN2Y.YNdpuNoh9QiKr4kpbAIwZ.QxMlWcMzMZxcogv_rHw2j,
-._16jZ3HEbtaJTl80pQINN2Y.YNdpuNoh9QiKr4kpbAIwZ._22kVz2i2PscI9OSO_WhNry {
-    animation: unset !important;
-    height: unset !important;
+body.widestore,
+body.r0DFA3TwTH8- :where(#StoreTemplate) {
+    & .XLbP8xOkCYw-,
+    & .WCG-2-OYepA- {
+        animation: none;
+        &:not(._6wWLej2RQa4-).MtNYZ-y-npQ-,
+        &:not(.KiTOMiOjYsI-).xTY7OxAXLGQ- {
+            &:is(.vtSIkX3BBeY-, .VOwYXX9gK-0-, .-sgCt82P68M-),
+            &:is(.lKEa5PNEb-4-, .sBy0VbFRfVo-, .HYxlvQJ2-So-) {
+                height: revert;
+                animation: none;
+            }
+        }
+    }
 }

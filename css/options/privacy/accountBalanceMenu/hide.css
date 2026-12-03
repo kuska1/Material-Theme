@@ -1,4 +1,4 @@
-.HoGkIKTQnkTEFGjqO-GMl ._2jphjrSifC6orDT4g_7Wd {
+body :where(#popup_target) .AccountMenuPopup .WalletBalance {
 	opacity: 0;
 	transition: 0.15s linear;
 }

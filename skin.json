@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.5.22",
+    "version": "1.6.0",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -407,7 +407,7 @@
             "values": {
                 "Square": {
                     "TargetCss": {
-                        "affects": [".*"], "src": "css/options/shapes/gamesIcons/common.css"
+                        "affects": [".*"], "src": "css/options/shapes/gamesIcons/square.css"
                     }
                 },
                 "Rounded Square": {
@@ -509,7 +509,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["^Steam$", "^notificationtoasts_"], "src": "css/options/library/rareSourceColor.css"
+                        "affects": [".*"], "src": "css/options/library/rareSourceColor.css"
                     }
                 }
             }
@@ -645,7 +645,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "css/options/web/stickyHeader.css"
+                        "affects": ["https:\/\/store\\.steampowered\\.com(?:[/?#].*)?"], "src": "css/options/web/stickyHeader.css"
                     }
                 }
             }
@@ -659,7 +659,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "css/options/web/cashToPrimary.css"
+                        "affects": ["https:\/\/(store|checkout)\\.steampowered\\.com(?:\/.*)?"], "src": "css/options/web/cashToPrimary.css"
                     }
                 }
             }
@@ -673,7 +673,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "css/options/web/blurMaturedContent.css"
+                        "affects": ["https:\/\/store\\.steampowered\\.com(?:[/?#].*)?"], "src": "css/options/web/blurMaturedContent.css"
                     }
                 }
             }
@@ -687,7 +687,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "css/options/web/hideBroadcastingContainer.css"
+                        "affects": ["https:\/\/store\\.steampowered\\.com\/(app|bundle)\/.*"], "src": "css/options/web/hideBroadcastingContainer.css"
                     }
                 }
             }
@@ -701,7 +701,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["^https?://steamcommunity\\.com/market(?:[/?#].*)?$"], "src": "css/options/web/marketHistoryPrice.css"
+                        "affects": ["https:\/\/steamcommunity\\.com\/market\/history$"], "src": "css/options/web/marketHistoryPrice.css"
                     }
                 }
             }
@@ -715,12 +715,12 @@
                 "Show": {},
                 "Hide for me": {
                     "TargetCss": {
-                        "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "css/options/web/vacVisibility/hideMe.css"
+                        "affects": ["https:\/\/steamcommunity\\.com\/(id|profiles).[^\/]+\/?$"], "src": "css/options/web/vacVisibility/hideMe.css"
                     }
                 },
                 "Hide for all": {
                     "TargetCss": {
-                        "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "css/options/web/vacVisibility/hideAll.css"
+                        "affects": ["https:\/\/steamcommunity\\.com\/(id|profiles).[^\/]+\/?$"], "src": "css/options/web/vacVisibility/hideAll.css"
                     }
                 }
             }
@@ -734,7 +734,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "css/options/web/profileForceDefaultTheme.css"
+                        "affects": ["https:\/\/steamcommunity\\.com\/(id|profiles).[^\/]+\/?$"], "src": "css/options/web/profileForceDefaultTheme.css"
                     }
                 }
             }
@@ -993,10 +993,10 @@
                 "no": {},
                 "yes": {
                     "TargetJs": {
-                        "affects": ["http.*steamcommunity.*(id|profiles).[^\/]+\/?$"], "src": "js/extra/badges.js"
+                        "affects": ["https:\/\/steamcommunity\\.com\/(id|profiles).[^\/]+\/?$"], "src": "js/extra/badges.js"
                     },
                     "TargetCss": {
-                        "affects": ["http.*steamcommunity.*(id|profiles).[^\/]+\/?$"], "src": "css/options/extra/badges.css"
+                        "affects": ["https:\/\/steamcommunity\\.com\/(id|profiles).[^\/]+\/?$"], "src": "css/options/extra/badges.css"
                     }
                 }
             }
@@ -1112,6 +1112,22 @@
                 }
             }
         },
+        "Experimental Settings Variant": {
+            "description": "Experimental Material-Theme Settings Modal.",
+            "default": "yes",
+            "tab": "Extra",
+            "values": {
+                "no": {},
+                "yes": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"], "src": "css/options/extra/newSettingsVariant.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"], "src": "js/extra/newSettingsVariant.js"
+                    }
+                }
+            }
+        },
         "Use Experimental Features": {
             "description": "Enable experimental features. May cause issues. Currently affects community/powered steam pages.\n[url=https://github.com/kuska1/Material-Theme/issues/new?template=bug_report.md]Feel free to report them via GitHub or Discord Server.[/url]",
             "default": "no",
@@ -1132,6 +1148,10 @@
         {
 			"MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
 			"TargetCss": "css/main/steam/signin.css"
+		},
+        {
+			"MatchRegexString": "https:\/\/steamcommunity\\.com\/market(?:[/?#].*)?$",
+			"TargetCss": "css/main/web/market.css"
 		}
     ]
 }

@@ -1,4 +1,4 @@
-.HoGkIKTQnkTEFGjqO-GMl ._11phBiBefcVQdzrnrezkKa {
+body :where(#popup_target) .AccountMenuPopup .AccountName {
 	opacity: 0;
 	transition: 0.15s linear;
 }

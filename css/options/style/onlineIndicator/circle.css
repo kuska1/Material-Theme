@@ -1,72 +1,89 @@
-/* Replace Online Icon */
+body :where(#popup_target, div[popover="manual"]) {
+    --status-indicator-color: rgb(137, 137, 137);
+    --status-indicator-border-width: 1px;
+    --status-indicator-border-style: solid;
+    & :is(.online) {
+        --status-indicator-color: color-mix(in srgb, rgb(87, 203, 222), var(--md-sys-color-primary) var(--md-setting-online-status));
+    }
+    & :is(.ingame, .in-game) {
+        --status-indicator-color: rgb(144, 186, 60);
+    }
+    & :is(.awayOrSnooze) {
+        --status-indicator-border-style: dashed;
+    }
+    & :is(.miniProfile) {
+        --status-indicator-border-width: 2px;
+    }
 
-/* Mini-Profile */
-.miniprofile_playersection .playersection_avatar {
-	border: unset !important;
-}
-.miniprofile_playersection .playersection_avatar img {
-	outline: 2px solid;
-}
-.miniprofile_playersection .playersection_avatar.border_color_offline img {
-	outline-color: var(--indicator-offline);
-}
-.miniprofile_playersection .playersection_avatar.border_color_online img {
-	outline-color: var(--indicator-online);
-}
-.miniprofile_playersection .playersection_avatar.border_color_in-game img {
-	outline-color: var(--indicator-ingame);
+    & :is(.avatarHolder, .AvatarHolder,
+        .friendlistListContainer .friend .avatarHolder,
+        .CompactFriendsList .friend .avatarHolder,
+        .FriendNotificationsDialog .friend .avatarHolder,
+    ) {
+        & > :is(.avatarStatus, .AvatarStatus) {
+            display: none !important;
+        }
+        & > img:not(.Frame) {
+            outline: var(--status-indicator-color) var(--status-indicator-border-width) var(--status-indicator-border-style);
+        }
+    }
+    & :is(.DesktopToastPopup .DesktopToastTemplate) {
+        & > :is(.avatarStatus, .AvatarStatus) {
+            position: absolute;
+            width: 44px;
+            z-index: -1;
+            border-radius: var(--md-settings-profile-icon-radius);
+            background: var(--status-indicator-color);
+            scale: 1.075;
+        }
+    }
 }
 
-/* Library / Community */
-.nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right, 
-._3xUpb5DWXPFNcHHIcv-9pe,
-/* Notifications */
-._1iutOH026zK2dbpsMFDmMm,
-.ChatRoomSpeaker .speaker .speakerStatus, .ChatMsgSlashEmote .speaker .speakerStatus  {
-	visibility: hidden !important;
-}
-.friend_block_link_overlay {
-	border: unset !important;
-}
-.player_avatar img {
-	border: unset !important;
-	outline: 2px solid;
-}
-/* Friends */
-._3h-QRJGxnVOIExtHD1R0f2 {
-	outline: 1px solid;
-}
-/* Notifications */
-._32niVn3s7EKoKY0-pASwDJ {
-	outline: 2px solid;
-}
-/* Offline */
-.friend_block_link_overlay img,
-._3h-QRJGxnVOIExtHD1R0f2,
-._2NdiftmP-B3C4LPWnNGTCB:has(._1iutOH026zK2dbpsMFDmMm) ._32niVn3s7EKoKY0-pASwDJ  {
-	outline-color: var(--indicator-offline);
-}
-/* Online */
-.friend_block_link_overlay.online img,
-.online ._3h-QRJGxnVOIExtHD1R0f2,
-._2NdiftmP-B3C4LPWnNGTCB:has(._1iutOH026zK2dbpsMFDmMm.online) ._32niVn3s7EKoKY0-pASwDJ {
-	outline-color: var(--indicator-online);
-}
-/* Away */
-.friend_block_link_overlay.away img,
-.awayOrSnooze ._3h-QRJGxnVOIExtHD1R0f2,
-._2NdiftmP-B3C4LPWnNGTCB:has(._1iutOH026zK2dbpsMFDmMm.away) ._32niVn3s7EKoKY0-pASwDJ {
-	outline: 1px dashed var(--indicator-away);
-}
-/* Ingame */
-.friend_block_link_overlay.in-game img,
-.ingame ._3h-QRJGxnVOIExtHD1R0f2,
-._2NdiftmP-B3C4LPWnNGTCB:has(._1iutOH026zK2dbpsMFDmMm.ingame) ._32niVn3s7EKoKY0-pASwDJ {
-	outline-color: var(--indicator-ingame);
-}
-/* Ingame Away */
-.ingame.awayOrSnooze ._3h-QRJGxnVOIExtHD1R0f2,
-._2NdiftmP-B3C4LPWnNGTCB:has(._1iutOH026zK2dbpsMFDmMm.ingame-away) ._32niVn3s7EKoKY0-pASwDJ {
-	outline: 1px dashed var(--indicator-ingame-away);
+body:is(.responsive_page),
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    --status-indicator-color: rgb(137, 137, 137);
+    --status-indicator-border-width: 1px;
+    --status-indicator-border-style: solid;
+    & :is(.online, .border_color_online, .friend_status_online, .avatar_block_status_online, .CkLi--sYgjU-, .H3NNmSoIJ0E-) {
+        --status-indicator-color: color-mix(in srgb, rgb(87, 203, 222), var(--md-sys-color-primary) var(--md-setting-online-status));
+    }
+    & :is(.in-game, .border_color_in-game, .friend_status_in-game, .avatar_block_status_in-game, .Lf05iLDlzcc-, .-Ga7mUEOfu4-) {
+        --status-indicator-color: rgb(144, 186, 60);
+    }
+    & :is(.golden, .border_color_golden, .friend_status_golden, .avatar_block_status_golden) {
+        --status-indicator-color: rgb(228, 202, 99);
+    }
+    & :is(.Y-FJgE1Y2dM-, .sPCbtRPGIR4-) {
+        --status-indicator-color: rgb(156, 143, 212);
+    }
+    & :is(
+        .playerAvatar,
+        .playersection_avatar,
+        .player_avatar,
+        .friend_block_avatar,
+        .avatar,
+        .HnrHdXpIj-8-
+    ) {
+        /* background: var(--status-indicator-color); */
+        background: none !important;
+        border-style: none;
+        outline: var(--status-indicator-color) var(--status-indicator-border-width) var(--status-indicator-border-style);
+        & :is(img, picture),
+        & .tB4PMZSfdbY- {
+            background: none !important;
+        }
+        &:is(.profile_header_size) {
+            --status-indicator-border-width: 2px;
+        }
+    }
+    & :is(.jaUFLgHnJNs-) {
+        background: none !important;
+        & > :is(.mpKocPQdcN4-) {
+            display: none !important;
+        }
+        & > img:is(.cFn3BDbAK-g-) {
+            border-style: none;
+            outline: var(--status-indicator-color) var(--status-indicator-border-width) var(--status-indicator-border-style);
+        }
+    }
 }

@@ -1,7 +1,9 @@
-._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g {
-    visibility: hidden;
-    width: 0px;
-}
-._3yD46y5pd3zOGR7CzKs0mC div:nth-child(2) {
-    margin-left: 6px;
+body :where(#popup_target .TopBar) .AccountMenu {
+    & > .avatarHolder {
+        visibility: hidden;
+        width: 0px;
+        & + div:not([class]) {
+            margin-left: 6px;
+        }
+    }
 }

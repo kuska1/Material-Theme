@@ -194,7 +194,7 @@ html {
             padding-top: 6px;
         }
         /* Badges */
-        &:is([data-condition="Ripple Effect"]) .FieldLabel::after {
+        &:is([data-condition="Ripple Effect"], [data-condition="Experimental Settings Variant"]) .FieldLabel::after {
             content: "Beta";
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);

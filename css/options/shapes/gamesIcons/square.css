@@ -1,0 +1,59 @@
+:root {
+    --md-settings-game-icon-radius: var(--corner-radius-none);
+}
+
+
+body :where(#popup_target) {
+    & :is(.GameIcon, .AppIconDownloading, .FriendInGameIcon) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img:is(.Image, .gameIcon) {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & :is(.AppLogo) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > div > img.Image {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & :is(.AddNonSteamGameDialogContent .GameRow > .IconContainer) {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    
+    & .ScrollButton.GameArt > img {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
+}
+
+
+body:is(.responsive_page) {
+    & .apphub_AppIcon > img,
+    & .appHubShortcut_Icon {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
+    & a.recent_game_discussion[href^="https://steamcommunity.com/app/"] > div.playerAvatar {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img[src^="https://shared"][src*="community_assets/images/apps/"],
+        & > img[src^="https://avatars"] {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .group_associated_game_icon {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > a > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .games_list_tab_icon {
+        border-radius: var(--md-settings-game-icon-radius);
+        & > img {
+            border-radius: var(--md-settings-game-icon-radius);
+        }
+    }
+    & .YoOqAvpWYgQ- ._216R8aJbhUM- ._6psFyKVNQmw- ._8LgDijh8MiU- .N3SC-q5zo8w- {
+        border-radius: var(--md-settings-game-icon-radius);
+    }
+}

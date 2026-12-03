@@ -1,4 +1,4 @@
-._1448SH49Bc8Zr5Bzzc5qkt {
+body :where(#popup_target) .User > .Account {
 	opacity: 0;
 	transition: 0.15s linear;
 }

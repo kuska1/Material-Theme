@@ -1,220 +1,121 @@
-/* Original code by NEVKO-UI */
-
-/* Library */
-.nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right, 
-._3xUpb5DWXPFNcHHIcv-9pe {
-	visibility: visible;
+body :where(#popup_target, div[popover="manual"]) {
+    & :is(.avatarHolder, .AvatarHolder,
+        .friendlistListContainer .friend .avatarHolder,
+        .CompactFriendsList .friend .avatarHolder,
+        .FriendNotificationsDialog .friend .avatarHolder,
+    ) {
+        --status-indicator-margin: 1px;
+        --status-indicator-size: 25%;
+        & > :is(.avatarStatus, .AvatarStatus) {
+            display: block;
+            position: absolute;
+            -webkit-mask: none;
+            mask: none;
+            top: unset;
+            left: unset;
+            bottom: 0;
+            right: 0;
+            margin-bottom: var(--status-indicator-margin);
+            margin-right: var(--status-indicator-margin);
+            width: var(--status-indicator-size);
+            height: var(--status-indicator-size);
+            border-radius: 50%;
+            z-index: 3;
+        }
+    }
+    & :is(.DesktopToastPopup .DesktopToastTemplate) {
+        --status-indicator-margin: 4px;
+        --status-indicator-size: 8px;
+        & > :is(.avatarStatus, .AvatarStatus) {
+            margin-bottom: var(--status-indicator-margin);
+            margin-left: calc(var(--status-indicator-margin) * -2);
+            width: var(--status-indicator-size);
+            height: var(--status-indicator-size);
+            border-radius: 50%;
+            align-self: end;
+            z-index: 3;
+        }
+    }
+    & :is(.speakerStatus) {
+        display: none;
+    }
 }
 
-._3h-QRJGxnVOIExtHD1R0f2 {
-	outline: unset;
-}
-._3h-QRJGxnVOIExtHD1R0f2 {
-	outline-color: unset;
-}
-.online ._3h-QRJGxnVOIExtHD1R0f2 {
-	outline-color: unset;
-}
-.awayOrSnooze ._3h-QRJGxnVOIExtHD1R0f2 {
-	outline: unset;
-}
-.ingame ._3h-QRJGxnVOIExtHD1R0f2 {
-	outline-color: unset;
-}
-.ingame.awayOrSnooze ._3h-QRJGxnVOIExtHD1R0f2 {
-	outline: unset;
-}
+body:is(.responsive_page),
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
+    --status-indicator-color: rgb(137, 137, 137);
+    & :is(.online, .border_color_online, .friend_status_online, .avatar_block_status_online, .CkLi--sYgjU-, .H3NNmSoIJ0E-) {
+        --status-indicator-color: color-mix(in srgb, rgb(87, 203, 222), var(--md-sys-color-primary) var(--md-setting-online-status));
+    }
+    & :is(.in-game, .border_color_in-game, .friend_status_in-game, .avatar_block_status_in-game, .Lf05iLDlzcc-, .-Ga7mUEOfu4-) {
+        --status-indicator-color: rgb(144, 186, 60);
+    }
+    & :is(.golden, .border_color_golden, .friend_status_golden, .avatar_block_status_golden) {
+        --status-indicator-color: rgb(228, 202, 99);
+    }
+    & :is(.Y-FJgE1Y2dM-, .sPCbtRPGIR4-) {
+        --status-indicator-color: rgb(156, 143, 212);
+    }
+    & :is(
+        .playerAvatar,
+        .playersection_avatar,
+        .player_avatar,
+        .friend_block_avatar,
+        .avatar,
+        .HnrHdXpIj-8-
+    ) {
+        /* position: relative; */
+        --status-indicator-margin: 2px;
+        --status-indicator-size: 20%;
+        background: none !important;
+        border-style: none;
+        &::before {
+            content: "";
+            position: absolute;
+            right: var(--status-indicator-margin);
+            bottom: var(--status-indicator-margin);
+            width: var(--status-indicator-size);
+            height: var(--status-indicator-size);
+            background: var(--status-indicator-color);
+            border-radius: 50%;
+            z-index: 3;
+        }
+        & :is(img, picture),
+        & .tB4PMZSfdbY- {
+            background: none !important;
+        }
+        &:is(.profile_header_size) {
+            --status-indicator-size: 15%;
+        }
+        &:is(.playersection_avatar, .avatar) {
+            position: relative;
+        }
+    }
+    & :is(.jaUFLgHnJNs-) {
+        --status-indicator-margin: 1px;
+        --status-indicator-size: 25%;
+        background: none !important;
+        & > :is(.mpKocPQdcN4-) {
+            display: block;
+            position: absolute;
+            top: unset;
+            left: unset;
+            bottom: 0;
+            right: 0;
+            margin-bottom: var(--status-indicator-margin);
+            margin-right: var(--status-indicator-margin);
+            width: var(--status-indicator-size);
+            height: var(--status-indicator-size);
+            border-radius: 50%;
+            z-index: 3;
+        }
+        & > img:is(.cFn3BDbAK-g-) {
+            border-style: none;
+        }
+    }
 
-/* Remove SVG Icon */
-.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe {
-    -webkit-mask: unset;
-    -webkit-mask-size: unset;
-    mask: unset;
-    mask-size: unset;
-    opacity: 1;
-}
-.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe.bottom {
-    -webkit-mask: unset;
-    mask: unset;
-}
-
-/* Replace to Alt Online icon */
-._3xUpb5DWXPFNcHHIcv-9pe {
-	border-radius: 9999px !important;
-	outline: solid 2px transparent;
-}
-._3xUpb5DWXPFNcHHIcv-9pe.right.GamepadMode, .GamepadMode ._3xUpb5DWXPFNcHHIcv-9pe.right,
-body ._3xUpb5DWXPFNcHHIcv-9pe.right {
-    top: unset;
-	left: unset;
-    width: 20%;
-    height: 20%;
-	margin-bottom: 1px;
-	margin-right: 1px;
-	z-index: 2;
-	
-    /* outline: solid 2px #272d37; */
-}
-body ._3xUpb5DWXPFNcHHIcv-9pe.bottom {
-    top: unset;
-	left: unset;
-    width: 20%;
-    height: 20%;
-	margin-bottom: 1px;
-	margin-right: 1px;
-	z-index: 2;
-	
-    /* outline: solid 2px #272d37; */
-}
-._3yD46y5pd3zOGR7CzKs0mC .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe.right {
-    width: 28%;
-    height: 28%;
-}
-
-/* Friends */
-.currentUserAvatar .nibodjvvrm86uCfnnAn4g ._3xUpb5DWXPFNcHHIcv-9pe {
-	position: absolute;
-	right: 0px;
-    bottom: 0px;
-    width: 8px;
-    height: 8px;
-	z-index: 99;
-	border-radius: 9999px;
-}
-.currentUserAvatar .nibodjvvrm86uCfnnAn4g.Medium ._3xUpb5DWXPFNcHHIcv-9pe {
-	width: 12px;
-    height: 12px;
-}
-
-/* Chat */
-.OneOnOneVoiceMembers .friend .avatarStatus {
-	top: unset !important;
-	width: 8px !important;
-	height: 8px !important;
-}
-
-/* Chat */
-.friendlistListContainer .friend .avatarHolder .avatarStatus,
-.MemberListColumn .friend .avatarHolder .avatarStatus,
-._21I8pyEfvklCsrYIcsBtYY .avatarHolder .avatarStatus {
-    top: unset !important;
-    bottom: 0px !important;
-    width: 8px !important;
-    height: 8px !important;
-	z-index: 99 !important;
-	border-radius: 9999px !important;
-}
-.ChatRoomSpeaker .speaker .speakerStatus, .ChatMsgSlashEmote .speaker .speakerStatus {
-    width: 6px !important;
-    height: 6px !important;
-    align-self: end !important;
-    margin-left: -6px !important;
-    z-index: 99 !important;
-	border-radius: 9999px !important;
-}
-
-/* Notifications */
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm {
-	align-self: end;
-	width: 8px;
-    height: 8px;
-    margin-left: -8px;
-    margin-bottom: 4px;
-    border-radius: 9999px;
-}
-
-/* Community */
-body:not(.DesktopUI) .playerAvatar,
-body:not(.DesktopUI) .playerAvatar img {
-	background: unset !important;
-}
-body:not(.DesktopUI) div:not(.member_block) > .playerAvatar {
-	position: relative;
-}
-body:not(.DesktopUI) .playerAvatar:not(:has(.avatarStatus))::before {
-	content: "";
-	position: absolute;
-	width: 8px;
-	height: 8px;
-	right: 2px;
-	bottom: 2px;
-	border-radius: 9999px;
-	z-index: 99;
-}
-body:not(.DesktopUI) .profile_header_content:has(:not(.profile_avatar_frame)) .playerAvatar::before {
-	right: 4px;
-	bottom: 4px;
-}
-body:not(.DesktopUI) .profile_header_content .playerAvatar::before {
-	width: 24px;
-	height: 24px;
-}
-
-body:not(.DesktopUI) .miniprofile_playersection .playersection_avatar {
-	border: unset !important;
-	position: relative;
-}
-body:not(.DesktopUI) .miniprofile_playersection .playersection_avatar::before {
-	content: "";
-	position: absolute;
-	width: 16px;
-	height: 16px;
-	right: 4px;
-	bottom: 4px;
-	border-radius: 9999px;
-	z-index: 99;
-}
-body:not(.DesktopUI) .miniprofile_playersection:has(.playersection_avatar_frame) .playersection_avatar::before {
-	right: 0px;
-	bottom: 0px;
-}
-
-/* Friend Indicator Fix */
-.commentthread_comment_friendindicator {
-	left: 0px !important;
-}
-
-/* Color Online Icons */
-/* Offline */
-._3xUpb5DWXPFNcHHIcv-9pe.right,
-._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm,
-.playerAvatar::before,
-.miniprofile_playersection .playersection_avatar::before,
-.MemberListColumn .friend .avatarHolder .avatarStatus  {
-	background: var(--indicator-offline);
-}
-/* Online */
-.online ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.online ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm.online,
-.playerAvatar.online::before,
-.miniprofile_playersection .playersection_avatar.border_color_online::before,
-.MemberListColumn .friend.online .avatarHolder .avatarStatus {
-	background: var(--indicator-online);
-}
-/* Away */
-.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm.away,
-.playerAvatar.away::before,
-.miniprofile_playersection .playersection_avatar.border_color_away::before,
-.MemberListColumn .friend.away .avatarHolder .avatarStatus {
-	background: var(--indicator-away);
-}
-/* Ingame */
-.ingame ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.ingame ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm.ingame,
-.playerAvatar.in-game::before,
-.miniprofile_playersection .playersection_avatar.border_color_in-game::before,
-.MemberListColumn .friend.ingame .avatarHolder .avatarStatus {
-	background: var(--indicator-ingame);
-}
-/* Ingame Away */
-.ingame.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.ingame.awayOrSnooze ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-.zXrpABNQHpWKgSzqnGlL ._1iutOH026zK2dbpsMFDmMm.ingame.away {
-	background: var(--indicator-ingame-away);
+    & .commentthread_comment_friendindicator {
+        top: 28px;
+        left: 6px;
+    }
 }

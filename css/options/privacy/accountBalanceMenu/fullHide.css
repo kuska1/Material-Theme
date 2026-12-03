@@ -1,5 +1,3 @@
-.HoGkIKTQnkTEFGjqO-GMl ._2jphjrSifC6orDT4g_7Wd {
-	all: unset;
-	size: 0;
-	font-size: 0;
+body :where(#popup_target) .AccountMenuPopup .WalletBalance {
+	display: none !important;
 }

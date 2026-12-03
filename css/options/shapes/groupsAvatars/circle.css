@@ -2,41 +2,42 @@
     --md-settings-groups-icon-radius: var(--corner-radius-full);
 }
 
-/* Store */
-.search_suggest .match_creator .match_img img,
-.recommended_creators_container .avatars a img,
-.curator_giant_capsule .curator_block img,
-body .curator_giant_capsule .curator_block,
-.creatorhome .curator_avatar,
-.steam_curator_icon img,
-.steam_curator_for_app img,
-.friend_block_holder.creator img, .friend_block_holder.curator img,
-.XIDYByW4BEOm-YiOiwGmO .PO1KWbUEvLt8ZVYRTAvMt,
-._3JepbxeEa0I4l8TnG9DeT5, ._2EspjUGvVbAC5UqXtS_G8F,
-body .cZUpBJfM-G4-.rBOu3e6RgCI-,
-body .rBOu3e6RgCI- img.kclDvQhb2Zg-,
-/* Community */
-.profile_group_avatar,
-.profile_group_avatar img,
-.group_block_medium img,
-.search_group_avatar_holder img,
-.grouppage_logo img,
-.referring_curator .avatar,
-.referring_curator .avatar img,
-/* .favoritegroup_showcase_group .favoritegroup_avatar img */
-body ._1yHxtA_qbj9xWiLkUiovpE ._1C_n640PvrV_-DCXwOeCZY,
-body ._2XPIpbEqZoXb_YHkEZm_hP img._1fWW6CwAeZNAqI9Fp0Mvpr,
-body ._2tdhUFMMsjGr_BI7uMcoWy:has(img._1fWW6CwAeZNAqI9Fp0Mvpr),
-body .IhnxCUx8YpE- img.x4GRbYkhX14-,
-body .IhnxCUx8YpE-:has(img.x4GRbYkhX14-),
-body .sale_capsule .sale_capsule_curator,
-body .carousel_container.maincap .reason .avatar > img,
-body ._24bEdzyRcz_FKDUqulljpX .PO1KWbUEvLt8ZVYRTAvMt,
-body .curator_capsule_avatar,
-body ._1JrUubE3c7FdJsMxYYxbt ._3Krfug3wchu0qwGYQbbsHL {
-    border-radius: var(--corner-radius-full) !important;
+
+body :where(#popup_target) {
+    & :is(.ChatRoomGroupAvatar, .ChatRoomMultiFriendAvatar) {
+        border-radius: var(--md-settings-groups-icon-radius);
+        & > :is(img.ChatRoomGroupAvatar_Avatar, div.ChatRoomGroupAvatar_initials) {
+            border-radius: var(--md-settings-groups-icon-radius);
+        }
+    }
 }
 
-.favoritegroup_showcase_group .favoritegroup_avatar img {
-    border-radius: 9999px;
+
+body:is(.responsive_page) {
+    & :is(.grouppage_logo, .profile_group_avatar, .favoritegroup_avatar,
+        .group_block, .group_block_medium .avatarMedium, .search_group_avatar_holder,
+        a.recent_game_discussion[href^="https://steamcommunity.com/groups/"] > div.playerAvatar
+    ) {
+        border-radius: var(--md-settings-groups-icon-radius);
+        & > img[src^="https://avatars"],
+        & > a[href^="https://steamcommunity.com/groups/"] > img[src^="https://avatars"] {
+            border-radius: var(--md-settings-groups-icon-radius);
+        }
+    }
+    & :is(img.curator_capsule_avatar[src^="https://avatars"], img.jkeKAkBr8lA-[src^="https://avatars"],
+        img.curator_avatar[src^="https://avatars"], .QIgkV8p2ReQ- img._3w9iIyazVV4-[src^="https://avatars"],
+        .friend_block_holder.creator img[src^="https://avatars"], .friend_block_holder.curator img[src^="https://avatars"],
+        .steam_curator_icon > a > img[src^="https://avatars"]
+    ) {
+        border-radius: var(--md-settings-groups-icon-radius);
+    }
+    & :is(.steam_curator_icon.medium) {
+        --md-settings-groups-icon-radius: calc(var(--corner-radius-extra-small) * 2);
+    }
+    & :is(.curator_header_ctn #curator_avatar_image) {
+        --md-settings-groups-icon-radius: calc(var(--corner-radius-extra-small) * 4);
+    }
+    & :is(.-eDTNUE7eD0- img._0lb1WNpEm4w-, .gxh8RxFKhr8- .oztjxXYIBAk-.CDF-2WDX3lg- img) {
+        border-radius: var(--md-settings-groups-icon-radius);
+    }
 }

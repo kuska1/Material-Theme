@@ -77,12 +77,6 @@ body .persona.online, body a.persona.online, body .persona.online a, body .frien
 ._37hLxvdcAXgmMgHdTwlz3b {
     color: color-mix(in srgb, var(--color-online-rgb), var(--md-sys-color-primary) calc(var(--md-setting-online-status) + 20%));
 }
-.online ._3xUpb5DWXPFNcHHIcv-9pe.right,
-.online ._3xUpb5DWXPFNcHHIcv-9pe.bottom,
-body .playerAvatar.online img, body .friend_status_online .friend_block_avatar img, body .appHubIconHolder.online img, body .avatar_block_status_online img,
-body .playerAvatar.online, body .friend_block_holder.friend_status_online .friend_block_avatar, body .friend_activity.friend_status_online .friend_block_avatar, body .appHubIconHolder.online, body .avatar_block_status_online {
-    background: color-mix(in srgb, var(--color-online-rgb), var(--md-sys-color-primary) var(--md-setting-online-status));
-}
 
 :root {
     --color-online-rgb: rgb(87, 203, 222);

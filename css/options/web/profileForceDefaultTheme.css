@@ -1,4 +1,4 @@
-html body.profile_page {
+body.profile_page.GameProfileTheme {
     --gradient-right: rgba(109, 38, 44, 0.301);
     --gradient-left: rgba(50, 255, 193, 0.103);
     --gradient-background: rgba(34, 35, 48, 0.93);

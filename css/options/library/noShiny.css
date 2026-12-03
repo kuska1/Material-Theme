@@ -1,4 +1,3 @@
-.MyNb5dG3FsBnKdp8j_ntk,
-.bVeILhAuoqoK5KgK97c0w {
+body :where(#popup_target) .LibraryItemBoxShine {
     display: none !important;
 }

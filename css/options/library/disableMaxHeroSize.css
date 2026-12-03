@@ -1,4 +1,3 @@
-.NZMJ6g2iVnFsOOp-lDmIP.NZMJ6g2iVnFsOOp-lDmIP,
-._1IX7FPSY9Jb82KhBVBSkZa {
+body :where(#popup_target) :is(.TopCapsule, .HeaderBackgroundImage) {
     max-height: none;
 }
