@@ -3,15 +3,13 @@ import {
   SchemeTonalSpot,
   argbFromHex
 } from './material-color-utils.js';
-
-const logText = '%c Material '
-const logCss = 'background: #256ab8; color: #ffffff'
+import { logText, logCss, COLOR_PREFIX, schemeDeclarations } from './scheme.js';
 
 const PRIMARY_URL = "https://steamloopback.host/skins/Material-Theme/css/main/colors/matugen.css";
 const FALLBACK_URL = "https://millennium.host/v1/themes/Material-Theme/css/main/colors/matugen.css";
 const SOURCES = [PRIMARY_URL, FALLBACK_URL];
 const REFRESH_MS = 1500;
-const PREFIX = '--md-sys-color-';
+const PREFIX = COLOR_PREFIX;
 
 /**
  * Matugen setups differ: some write `rgb(r, g, b)`, some only `r, g, b`,
@@ -47,39 +45,12 @@ export function accentFromGtkCss(text) {
 }
 
 /**
- * Independent ARGB to HEX conversion.
- * The standard hexFromArgb function is broken in the Steam Community, so we're using our own.
- */
-const argbToHex = (argb) => '#' + (argb >>> 0).toString(16).padStart(8, '0').substring(2).toLowerCase();
-
-const toKebabCase = (str) => str.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
-
-const COLOR_ROLES = [
-  'primary', 'onPrimary', 'primaryContainer', 'onPrimaryContainer',
-  'secondary', 'onSecondary', 'secondaryContainer', 'onSecondaryContainer',
-  'tertiary', 'onTertiary', 'tertiaryContainer', 'onTertiaryContainer',
-  'error', 'onError', 'errorContainer', 'onErrorContainer',
-  'background', 'onBackground',
-  'surface', 'onSurface', 'surfaceVariant', 'onSurfaceVariant',
-  'surfaceDim', 'surfaceBright',
-  'surfaceContainerLowest', 'surfaceContainerLow', 'surfaceContainer', 'surfaceContainerHigh', 'surfaceContainerHighest',
-  'outline', 'outlineVariant', 'shadow', 'scrim', 'surfaceTint',
-  'inverseSurface', 'inverseOnSurface', 'inversePrimary',
-  'primaryFixed', 'primaryFixedDim', 'onPrimaryFixed', 'onPrimaryFixedVariant',
-  'secondaryFixed', 'secondaryFixedDim', 'onSecondaryFixed', 'onSecondaryFixedVariant',
-  'tertiaryFixed', 'tertiaryFixedDim', 'onTertiaryFixed', 'onTertiaryFixedVariant'
-];
-
-/**
  * Builds a full Material color set from one accent color,
  * using the same scheme matugen uses by default (Tonal Spot).
  */
 export function schemeCssFromAccent(hex, isDark) {
   const scheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(hex)), isDark, 0.0);
-  const lines = COLOR_ROLES
-    .map(role => [role, scheme[role]])
-    .filter(([, argb]) => argb !== undefined && argb !== null)
-    .map(([role, argb]) => `  ${PREFIX}${toKebabCase(role)}: ${argbToHex(argb)};`);
+  const lines = schemeDeclarations(scheme);
   return `:root {\n  --theme-color: "Matugen";\n  --hue-rotate: 220deg;\n${lines.join('\n')}\n}`;
 }
 

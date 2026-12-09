@@ -398,6 +398,9 @@ body.Mp6FkxWGdWs- :where(#CommunityTemplate) ._2GVSg8ucdBQ-[style^="--grid-colum
         --color-text-body-body: var(--md-sys-color-on-surface-variant);
         --color-text-body-description: var(--md-sys-color-on-surface-variant);
         --color-text-body-note: var(--md-sys-color-outline-variant);
+        &:has(.USJRJRk8bXM-) {
+            background: transparent;
+        }
     }
 
     & .FNhAUA3fabk- {

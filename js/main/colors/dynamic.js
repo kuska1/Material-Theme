@@ -1,18 +1,10 @@
 import {
   Hct,
-  SchemeFidelity,
-  SchemeTonalSpot,
-  SchemeVibrant,
-  SchemeExpressive,
-  SchemeNeutral,
-  SchemeMonochrome,
   argbFromHex,
   argbFromRgb,
   Score
 } from './material-color-utils.js';
-
-const logText = '%c Material '
-const logCss = 'background: #256ab8; color: #ffffff'
+import { logText, logCss, createScheme, schemeToCss, applyMaterialColors, readThemeVariables } from './scheme.js';
 
 console.debug(logText, logCss, `dynamic.js is running in ${window.location.href}.`);
 
@@ -57,24 +49,6 @@ function disableDynamicTransitions() {
     }
     clearTimeout(transitionRemovalTimeout);
 }
-
-const prefix = '--md-sys-color-';
-
-/**
-  * Independent ARGB to HEX conversion.
-  * The standard hexFromArgb function is broken in the Steam Community, so we're using our own.
-  */
-const argbToHexCustom = (argb) => {
-  const hex = (argb >>> 0).toString(16).padStart(8, '0');
-  return '#' + hex.substring(2).toLowerCase();
-};
-
-
-/**
- * Converts camelCase strings to kebab-case.
- * Example: primaryContainer -> primary-container
- */
-const toKebabCase = (str) => str.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
 
 function selectAccentColor(data) {
   const histogram = new Map();
@@ -151,134 +125,83 @@ async function getAccentColorFromImage(img) {
 }
 
 /**
- * Maps the --md-color-generation-style CSS variable to the corresponding Scheme class.
- * Falls back to SchemeFidelity if the value is unknown or not set.
- */
-function createScheme(sourceHct, isDark) {
-  const style = getComputedStyle(document.documentElement)
-    .getPropertyValue('--md-color-generation-style').trim().toLowerCase();
-
-  switch (style) {
-    case 'tonal-spot':   return new SchemeTonalSpot(sourceHct, isDark, 0.0);
-    case 'vibrant':      return new SchemeVibrant(sourceHct, isDark, 0.0);
-    case 'expressive':   return new SchemeExpressive(sourceHct, isDark, 0.0);
-    case 'neutral':      return new SchemeNeutral(sourceHct, isDark, 0.0);
-    case 'monochrome':   return new SchemeMonochrome(sourceHct, isDark, 0.0);
-    case 'fidelity':
-    default:             return new SchemeFidelity(sourceHct, isDark, 0.0);
-  }
-}
-
-/**
  * Generates and applies a Material 3 color scheme to the document.
  * The scheme type is determined by the --md-color-generation-style CSS variable.
  */
-async function generateAndApplyTheme(sourceArgb) {
+async function generateAndApplyTheme(sourceArgb, { animate = true } = {}) {
   if (!sourceArgb) {
     console.error(logText, logCss, `sourceArgb (${sourceArgb ?? null}) is not exists.`);
     return;
   }
 
-  const computedStyle = getComputedStyle(document.documentElement);
-  const schemeMode = computedStyle.getPropertyValue('--scheme').trim() || 'dark';
+  // Read every theme variable in one style pass, before the transition stylesheet is inserted.
+  // Reading after the insert would force a recalculation of the whole document with transitions attached.
+  const vars = readThemeVariables();
+  const isDark = (vars.scheme || 'dark') === 'dark';
+  const styleName = vars.style || 'fidelity';
 
-  if (!schemeMode) {
-    console.warn(logText, logCss, `scheme (${schemeMode ?? null}) is not defined in CSS.`);
-    // return;
-  }
-
-  // Create HCT and apply the user-selected scheme
   let finalArgb = sourceArgb;
   if (typeof sourceArgb === 'string') {
       const cleanHex = sourceArgb.split(';')[0].trim().replace(/['"]/g, '').substring(0, 7);
       finalArgb = argbFromHex(cleanHex);
   }
 
-  const sourceHct = Hct.fromInt(finalArgb);
-  const isDark = schemeMode === 'dark';
-  const m3Scheme = createScheme(sourceHct, isDark);
-  const styleName = computedStyle.getPropertyValue('--md-color-generation-style').trim() || 'fidelity';
-
-  // Comprehensive list of all Material 3 color roles
-  const colorRoles = [
-    'primary', 'onPrimary', 'primaryContainer', 'onPrimaryContainer',
-    'secondary', 'onSecondary', 'secondaryContainer', 'onSecondaryContainer',
-    'tertiary', 'onTertiary', 'tertiaryContainer', 'onTertiaryContainer',
-    'error', 'onError', 'errorContainer', 'onErrorContainer',
-    'background', 'onBackground', 
-    'surface', 'onSurface', 'surfaceVariant', 'onSurfaceVariant',
-    'surfaceDim', 'surfaceBright',
-    'surfaceContainerLowest', 'surfaceContainerLow', 'surfaceContainer', 'surfaceContainerHigh', 'surfaceContainerHighest',
-    'outline', 'outlineVariant', 'shadow', 'scrim', 'surfaceTint',
-    'inverseSurface', 'inverseOnSurface', 'inversePrimary',
-    'primaryFixed', 'primaryFixedDim', 'onPrimaryFixed', 'onPrimaryFixedVariant',
-    'secondaryFixed', 'secondaryFixedDim', 'onSecondaryFixed', 'onSecondaryFixedVariant',
-    'tertiaryFixed', 'tertiaryFixedDim', 'onTertiaryFixed', 'onTertiaryFixedVariant'
-  ];
-
-  // Apply colors via <style id="material-colors"> in <head>
-  const lines = [];
-  colorRoles.forEach(role => {
-    try {
-      let argb = m3Scheme[role];
-      if (argb !== undefined && argb !== null) {
-        lines.push(`  ${prefix}${toKebabCase(role)}: ${argbToHexCustom(argb)};`);
-      }
-    } catch (err) {
-      console.error(logText, logCss, `Error: ${err}`)
-    }
+  const css = schemeToCss(createScheme(Hct.fromInt(finalArgb), isDark, styleName));
+  // Same palette (e.g. two games with one source color): skip the restyle and the transition.
+  // Hidden windows and menus that are just being shown get the final colors without an animation.
+  const changed = applyMaterialColors(css, () => {
+    if (animate && !document.hidden) enableDynamicTransitions();
   });
-
-  let styleEl = document.getElementById('material-colors');
-  if (!styleEl) {
-    styleEl = document.createElement('style');
-    styleEl.id = 'material-colors';
-    document.head.appendChild(styleEl);
-  }
-  styleEl.textContent = `:root {${lines.join('\n')}}`;
-
-  console.info(logText, logCss, `${styleName} Scheme applied successfully using ${sourceArgb}.`);
+  if (changed) console.info(logText, logCss, `${styleName} Scheme applied successfully using ${sourceArgb}.`);
 }
 
 /**
  * Main update logic: checks for a game cover image first, then falls back to system color.
  */
-const blurredArtworkSelector = 'img.HNbe3eZf6H7dtJ042x1vM.HSQWw9HUAP6jtA2OZjS-u';
-const originalArtworkSelector = '.QlR9EFwTdUNm_J5vx54_Z img.HNbe3eZf6H7dtJ042x1vM';
+// Steam's readable class names survive client updates, unlike the hashed ones.
+const blurredArtworkSelector = '.HeaderBackgroundImage > .ImgSrc.ImgBlur';
+const originalArtworkSelector = '.HeaderBackgroundImage > .ImgContainer > .ImgSrc';
 const artworkSelector = `${blurredArtworkSelector}, ${originalArtworkSelector}`;
 const getArtworkImage = () => document.querySelector(blurredArtworkSelector)
                           ?? document.querySelector(originalArtworkSelector);
+// The blurred hero first, then the original one: neutral blurred artwork can still have a usable accent in the original.
+const getArtworkCandidates = () => {
+  const blurred = document.querySelector(blurredArtworkSelector);
+  const original = document.querySelector(originalArtworkSelector);
+  return [blurred, original].filter((img, i, all) => img && img.src && !img.src.includes('clear.png') && all.indexOf(img) === i);
+};
 let themeUpdateId = 0;
 
 async function updateTheme() {
   const updateId = ++themeUpdateId;
-  const img = getArtworkImage();
-  const imageSrc = img?.src;
-  try {
-    if (img && img.src && !img.src.includes('clear.png')) {
-      console.debug(logText, logCss, `Found image ${img.src}.`);
+  const primaryImg = getArtworkImage();
+  const primarySrc = primaryImg?.src;
+  const isStale = () => updateId !== themeUpdateId || primaryImg !== getArtworkImage() || primaryImg?.src !== primarySrc;
+
+  for (const img of getArtworkCandidates()) {
+    const imageSrc = img.src;
+    try {
+      console.debug(logText, logCss, `Found image ${imageSrc}.`);
       const color = await getAccentColorFromImage(img);
-      if (updateId !== themeUpdateId || img !== getArtworkImage() || img.src !== imageSrc) return;
-      enableDynamicTransitions();
+      if (isStale() || img.src !== imageSrc) return;
       localStorage.setItem('material-dynamic-color', color.toString());
       await generateAndApplyTheme(color);
       return;
+    } catch (e) {
+      if (isStale() || img.src !== imageSrc) return;
+      console.warn(logText, logCss, 'Image-based color failed, falling back:', e);
     }
-  } catch (e) {
-    if (updateId !== themeUpdateId || img !== getArtworkImage() || img?.src !== imageSrc) return;
-    console.warn(logText, logCss, 'Image-based color failed, falling back:', e);
   }
 
+  // No artwork (e.g. library home right after Steam starts) or no usable color: keep the last game color.
   const storedDynamicColor = localStorage.getItem('material-dynamic-color');
   if (storedDynamicColor) {
-    enableDynamicTransitions();
     await generateAndApplyTheme(parseInt(storedDynamicColor, 10));
     return;
   }
 
-  const systemColor = getComputedStyle(document.documentElement).getPropertyValue('--custom-accent-color').trim();
+  const systemColor = readThemeVariables().accent;
   if (systemColor) {
-    enableDynamicTransitions();
     await generateAndApplyTheme(argbFromHex(systemColor));
   } else {
     disableDynamicTransitions();
@@ -291,7 +214,7 @@ function debounceUpdateTheme() {
   // Invalidate pending image loads as soon as navigation is observed.
   ++themeUpdateId;
   clearTimeout(updateTimeout);
-  updateTimeout = setTimeout(updateTheme, 200);
+  updateTimeout = setTimeout(updateTheme, 100);
 }
 
 // Check if current page is a game library page
@@ -340,9 +263,21 @@ if (isLibraryPage) {
 
 // Sync dynamic color across windows (e.g. popups, friends list)
 // Always active regardless of page type
+// Steam keeps about a dozen hidden windows (menus, supernavs) in the same renderer thread as the library.
+// Recoloring all of them on every game switch cost 130-210 ms of main-thread work, so hidden windows
+// only remember the newest color and apply it when they are shown.
+let pendingSyncedColor = null;
 window.addEventListener('storage', (event) => {
-  if (event.key === 'material-dynamic-color' && event.newValue) {
-    enableDynamicTransitions();
-    generateAndApplyTheme(parseInt(event.newValue, 10));
+  if (event.key !== 'material-dynamic-color' || !event.newValue) return;
+  if (document.hidden) {
+    pendingSyncedColor = event.newValue;
+    return;
   }
+  generateAndApplyTheme(parseInt(event.newValue, 10));
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || pendingSyncedColor === null) return;
+  const color = pendingSyncedColor;
+  pendingSyncedColor = null;
+  generateAndApplyTheme(parseInt(color, 10), { animate: false });
 });

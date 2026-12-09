@@ -140,12 +140,37 @@
 
     const findMaterialSidebar = () => document.querySelector(SEL.editor)?.closest(SEL.sidebar) || null;
 
-    const isShown = (el) => {
-        if (!el?.isConnected || el.getAttribute('aria-hidden') === 'true') return false;
-        if (typeof el.checkVisibility === 'function') {
-            return el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    // checkVisibility() forces a synchronous style recalculation of the whole window (~40 ms while
+    // the library is busy), so its result is cached per sidebar element. The cache is invalidated
+    // only by what can change visibility: a new element, an attribute change on the sidebar or one
+    // of its ancestors (see onMutations), or the IntersectionObserver reporting a geometry change.
+    const visibility = { el: null, shown: false, dirty: true, io: null };
+
+    const trackVisibility = (el) => {
+        if (visibility.el === el) return;
+        visibility.io?.disconnect();
+        visibility.io = null;
+        visibility.el = el;
+        visibility.dirty = true;
+        if (el && typeof IntersectionObserver === 'function') {
+            visibility.io = new IntersectionObserver(() => {
+                visibility.dirty = true;
+                scheduleUpdate();
+            });
+            visibility.io.observe(el);
         }
-        return el.getClientRects().length > 0;
+    };
+
+    const isShown = (el) => {
+        trackVisibility(el);
+        if (!el?.isConnected || el.getAttribute('aria-hidden') === 'true') return false;
+        if (visibility.dirty) {
+            visibility.dirty = false;
+            visibility.shown = typeof el.checkVisibility === 'function'
+                ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+                : el.getClientRects().length > 0;
+        }
+        return visibility.shown;
     };
 
     // The category dropdown is Steam's DialogDropDown; its React props hold the tab list
@@ -771,26 +796,12 @@
         'https://steamloopback.host/skins/Material-Theme/css/main/colors/matugen.css',
         'css/main/colors/matugen.css',
     ];
-    const SCHEME_ROLES = [
-        'primary', 'onPrimary', 'primaryContainer', 'onPrimaryContainer',
-        'secondary', 'onSecondary', 'secondaryContainer', 'onSecondaryContainer',
-        'tertiary', 'onTertiary', 'tertiaryContainer', 'onTertiaryContainer',
-        'error', 'onError', 'errorContainer', 'onErrorContainer',
-        'background', 'onBackground',
-        'surface', 'onSurface', 'surfaceVariant', 'onSurfaceVariant',
-        'surfaceDim', 'surfaceBright',
-        'surfaceContainerLowest', 'surfaceContainerLow', 'surfaceContainer', 'surfaceContainerHigh', 'surfaceContainerHighest',
-        'outline', 'outlineVariant', 'shadow', 'scrim', 'surfaceTint',
-        'inverseSurface', 'inverseOnSurface', 'inversePrimary',
-    ];
     const SWATCH_GLYPHS = {
         Matugen: 'M15 23h-4q-.425 0-.712-.288T10 22v-6q0-.425.288-.712T11 15h1v-3H4q-.825 0-1.412-.587T2 10V6q0-.825.588-1.412T4 4h2V3q0-.425.288-.712T7 2h12q.425 0 .713.288T20 3v4q0 .425-.288.713T19 8H7q-.425 0-.712-.288T6 7V6H4v4h8q.825 0 1.413.588T14 12v3h1q.425 0 .713.288T16 16v6q0 .425-.288.713T15 23',
         Custom: 'M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z',
         Dynamic: 'm19 9l-1.25-2.75L15 5l2.75-1.25L19 1l1.25 2.75L23 5l-2.75 1.25zm0 14l-1.25-2.75L15 19l2.75-1.25L19 15l1.25 2.75L23 19l-2.75 1.25zM9 20l-2.5-5.5L1 12l5.5-2.5L9 4l2.5 5.5L17 12l-5.5 2.5z',
     };
 
-    const kebab = (text) => text.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-    const argbToHex = (argb) => `#${(argb >>> 0).toString(16).padStart(8, '0').slice(2)}`;
     const cssString = (text) => `"${String(text).replace(/["\\]/g, '\\$&')}"`;
 
     // Rewrites a theme CSS file's :root rules onto `selector`, inlining relative @imports
@@ -808,32 +819,29 @@
         return text.replace(/:root\b/g, selector);
     };
 
-    let colorUtilsPromise = null;
-    const loadColorUtils = () => {
+    // The same modules the color scripts use, so the preview palette matches the applied one.
+    let colorModulesPromise = null;
+    const loadColorModules = () => {
         const base = themeBaseUrl();
         if (!base) return Promise.reject(new Error('Theme URL not found'));
-        colorUtilsPromise ??= import(`${base}js/main/colors/material-color-utils.js`)
-            .catch((error) => { colorUtilsPromise = null; throw error; });
-        return colorUtilsPromise;
+        colorModulesPromise ??= Promise.all([
+            import(`${base}js/main/colors/material-color-utils.js`),
+            import(`${base}js/main/colors/scheme.js`),
+        ]).then(([utils, scheme]) => ({ utils, scheme }))
+            .catch((error) => { colorModulesPromise = null; throw error; });
+        return colorModulesPromise;
     };
 
     // Same generation as js/main/colors/custom.js, but both schemes at once so the result
     // follows the --scheme-light / --scheme-dark switches like the static palettes do.
     const generatedPaletteCss = async (selector, sourceHex, style) => {
-        const utils = await loadColorUtils();
-        const Scheme = {
-            'tonal-spot': utils.SchemeTonalSpot,
-            vibrant: utils.SchemeVibrant,
-            expressive: utils.SchemeExpressive,
-            neutral: utils.SchemeNeutral,
-            monochrome: utils.SchemeMonochrome,
-        }[style] || utils.SchemeFidelity;
+        const { utils, scheme } = await loadColorModules();
         const hct = utils.Hct.fromInt(utils.argbFromHex(sourceHex));
-        const light = new Scheme(hct, false, 0);
-        const dark = new Scheme(hct, true, 0);
-        const lines = SCHEME_ROLES.flatMap((role) => {
+        const light = scheme.createScheme(hct, false, style);
+        const dark = scheme.createScheme(hct, true, style);
+        const lines = scheme.COLOR_ROLES.flatMap((role) => {
             try {
-                return [`--md-sys-color-${kebab(role)}: var(--scheme-light, ${argbToHex(light[role])}) var(--scheme-dark, ${argbToHex(dark[role])});`];
+                return [`${scheme.COLOR_PREFIX}${scheme.toKebabCase(role)}: var(--scheme-light, ${scheme.argbToHex(light[role])}) var(--scheme-dark, ${scheme.argbToHex(dark[role])});`];
             } catch {
                 return [];
             }
@@ -856,7 +864,18 @@
         return '';
     };
 
-    const readRootVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    // Root variables only change with the theme CSS in <head> or attributes on <html>, so they are
+    // cached and re-read (with one getComputedStyle, which forces a recalculation) only after such a
+    // change. Switching categories then costs no forced style recalculation.
+    const rootVars = { values: new Map(), dirty: true };
+    const readRootVars = (...names) => {
+        if (rootVars.dirty || names.some((name) => !rootVars.values.has(name))) {
+            const computed = getComputedStyle(document.documentElement);
+            for (const name of names) rootVars.values.set(name, computed.getPropertyValue(name).trim());
+            rootVars.dirty = false;
+        }
+        return names.map((name) => rootVars.values.get(name));
+    };
 
     const paletteKind = (definition, choice) => {
         const option = definition?.values?.[choice] || {};
@@ -1105,8 +1124,9 @@
         // cached (ensureStyleRule skips them), so put the node back when reopening.
         if (styleRules.map.size && !styleRules.node?.isConnected) flushStyleRules();
 
-        const accent = readRootVar('--custom-accent-color').toLowerCase();
-        const generationStyle = readRootVar('--md-color-generation-style').toLowerCase() || 'fidelity';
+        const [rawAccent, rawStyle] = readRootVars('--custom-accent-color', '--md-color-generation-style');
+        const accent = rawAccent.toLowerCase();
+        const generationStyle = rawStyle.toLowerCase() || 'fidelity';
         ensurePalettes(colorDef, accent, generationStyle);
         if (appearanceDef) ensureAppearances(appearanceDef);
         renderSwatches(ui, colorDef);
@@ -1211,7 +1231,8 @@
         for (const button of list.children) {
             const selected = button.dataset.category === active;
             setAttr(button, 'aria-selected', String(selected));
-            if (button.tabIndex !== (selected ? 0 : -1)) button.tabIndex = selected ? 0 : -1;
+            // Compare the attribute, not the tabIndex property: reading tabIndex forces a style recalculation.
+            setAttr(button, 'tabindex', selected ? '0' : '-1');
         }
         setText(title, active);
         const fields = sidebar.querySelectorAll(`${SEL.body} > ${SEL.field}`).length;
@@ -1230,10 +1251,37 @@
         }, 50);
     };
 
+    // dynamic.js adds and removes its short-lived transition style on every color change; that alone
+    // changes nothing the dialog shows.
+    const TRANSIENT_HEAD_IDS = new Set(['material-dynamic-transitions']);
+    const isHeadStyleChange = (record) => {
+        if (!document.head?.contains(record.target)) return false;
+        if (record.type !== 'childList') return true;
+        const nodes = [...record.addedNodes, ...record.removedNodes];
+        return !nodes.length || nodes.some((n) => !TRANSIENT_HEAD_IDS.has(n.id));
+    };
+
     const onMutations = (records) => {
-        // Ignore changes that happen only inside our own nodes.
-        const external = records.some((r) => !(r.target instanceof Element && r.target.closest(`.${CLS.owned}`)));
-        if (external) scheduleUpdate();
+        const sidebar = state.sidebar;
+        let relevant = false;
+        for (const record of records) {
+            const target = record.target instanceof Element ? record.target : record.target.parentElement;
+            // Ignore changes that happen only inside our own nodes.
+            if (!target || target.closest(`.${CLS.owned}`)) continue;
+            if (target === document.documentElement || isHeadStyleChange(record)) rootVars.dirty = true;
+            // A class/style/aria-hidden change on the sidebar or an ancestor can show or hide it.
+            if (record.type === 'attributes' && visibility.el && target.contains(visibility.el)) {
+                visibility.dirty = true;
+                relevant = true;
+                continue;
+            }
+            // Closed: keep watching the whole window for the editor to appear (update() is cheap then).
+            // Open: only the dialog itself and <head> (theme CSS, accent and palette styles) matter,
+            // so game switches or scrolling behind the dialog are ignored.
+            if (!sidebar || !sidebar.isConnected || sidebar.contains(target) || isHeadStyleChange(record)) relevant = true;
+            if (relevant) break;
+        }
+        if (relevant) scheduleUpdate();
     };
 
     function onListKeyDown(event) {
@@ -1273,6 +1321,7 @@
 
     const stop = () => {
         observer.disconnect();
+        trackVisibility(null);
         document.removeEventListener('keydown', onKeyDown, true);
         clearTimeout(state.updateTimer);
         clearTimeout(state.flashTimer);

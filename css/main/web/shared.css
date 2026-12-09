@@ -1,5 +1,7 @@
-/* Footer */
 html > body {
+    /* Body */
+    background: var(--md-sys-color-surface);
+    /* Footer */
     & :is(footer, #footer) {
         border-top-left-radius: var(--corner-radius-extra-large);
         border-top-right-radius: var(--corner-radius-extra-large);
@@ -32,6 +34,40 @@ html > body {
     }
 }
 
+/* Error Ctn */
+body .error_ctn {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    border-radius: var(--corner-radius-medium);
+    box-shadow: none;
+    & #BG_top {
+        border-top-left-radius: var(--corner-radius-medium);
+        border-top-right-radius: var(--corner-radius-medium);
+        & #mainContents h2 {
+            color: currentColor;
+        }
+    }
+    & #BG_bottom {
+        & #message {
+            & :is(h1, p.sectionText) {
+                color: currentColor;
+            }
+            & :is(h3) {
+                color: var(--md-sys-color-error);
+            }
+            & :is(p.returnLink) {
+                color: currentColor;
+                & a {
+                    color: var(--md-sys-color-primary);
+                    &:hover {
+                        color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                    }
+                }
+            }
+        }
+    }
+}
+
 /* Look's like Steam is down */
 body .steamdb_downtime {
     background: var(--md-sys-color-error-container);
@@ -40,6 +76,70 @@ body .steamdb_downtime {
         color: var(--md-sys-color-on-surface);
         &:hover {
             color: var(--md-sys-color-primary);
+        }
+    }
+}
+
+/* Tooltips */
+body.responsive_page {
+    & .community_tooltip {
+        background: var(--md-sys-color-inverse-surface);
+        color: var(--md-sys-color-inverse-on-surface);
+        padding: 8px 12px;
+        border-style: none;
+        border-radius: var(--corner-radius-extra-small);
+        box-shadow: none;
+        font-size: var(--font-body-small-size);
+        font-weight: var(--font-body-small-weight);
+        &.achievement_tooltip {
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface-variant);
+            box-shadow: var(--elevation-level2);
+            border-radius: var(--corner-radius-medium);
+            & :is(.achievement_tooltip_body, .achievement_tooltip_bg) {
+                background: transparent;
+            }
+            & .achievement_tooltip_header .achievement_tooltip_text {
+                & .achievement_tooltip_name {
+                    color: var(--md-sys-color-on-surface);
+                }
+                & .achievement_tooltip_desc {
+                    color: var(--md-sys-color-on-surface-variant);
+                }
+            }
+            & .achievement_tooltip_info {
+                background: var(--md-sys-color-surface-container-high);
+                border-radius: var(--corner-radius-small);
+                & .achievement_tooltip_capsule {
+                    border-radius: var(--corner-radius-small);
+                    box-shadow: none;
+                }
+                & .achievement_tooltip_percent {
+                    color: var(--md-sys-color-on-surface-variant);
+                }
+            }
+        }
+    }
+    & .emoticon_hover,
+    & ._4XPgNWVf7Kk- {
+        & .emoticon_hover_content,
+        & ._4q--1VsTk5U- {
+            background: var(--md-sys-color-inverse-surface);
+            color: var(--md-sys-color-inverse-on-surface);
+            border-style: none;
+            border-radius: var(--corner-radius-extra-small);
+            box-shadow: none;
+            & .emoticon_hover_title,
+            & .dohGHt1ixUc- {
+                color: var(--md-sys-color-inverse-on-surface);
+            }
+            & .emoticon_hover_desc,
+            & .C9qi0C7EUeo- {
+                color: var(--md-sys-color-outline-variant);
+            }
+        }
+        & .emoticon_hover_arrow {
+            display: none !important;
         }
     }
 }

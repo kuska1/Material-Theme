@@ -284,3 +284,15 @@ html {
         } */
     }
 }
+
+/* About Steam */
+div[role="dialog"].AboutSteamDialog {
+    & .DialogBodyText {
+        &::after {
+            content: "Stable Branch recommended for Material-Theme";
+            display: -webkit-box;
+            position: absolute;
+            /* white-space: pre; */
+        }
+    }
+}

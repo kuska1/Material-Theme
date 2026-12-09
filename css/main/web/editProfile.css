@@ -1,0 +1,547 @@
+body.profile_edit_page.profile_edit_page {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface-variant);
+    & #responsive_page_template_content {
+        /* Header */
+        & .profile_small_header_bg {
+            background-image: none;
+            & .profile_small_header_texture {
+                border-bottom-left-radius: var(--corner-radius-medium);
+                border-bottom-right-radius: var(--corner-radius-medium);
+                background: var(--md-sys-color-surface-container-highest);
+                & .profile_small_header_text {
+                    color: var(--md-sys-color-on-surface-variant);
+                    & a {
+                        color: var(--md-sys-color-on-surface);
+                        &:hover {
+                            color: color-mix(in srgb, var(--md-sys-color-on-surface), var(--md-sys-color-primary) 50%);
+                        }
+                    }
+                    & .profile_small_header_arrow {
+                        color: var(--md-sys-color-outline);
+                    }
+                }
+            }
+        }
+        /* Main */
+        & .maincontent .J4WPFftrUDc- {
+            --color-text-body-title: var(--md-sys-color-on-surface);
+            --color-text-body-subtitle: var(--md-sys-color-on-surface-variant);
+            --color-text-body-body: var(--md-sys-color-on-surface-variant);
+            --color-text-body-description: var(--md-sys-color-on-surface-variant);
+            --color-text-body-note: var(--md-sys-color-outline);
+            /* Left */
+            & > .zP-WPH7p35M- {
+                /* Back */
+                & .mayzuiN-AE4- a {
+                    color: var(--md-sys-color-on-surface-variant);
+                    &:hover {
+                        color: color-mix(in srgb, var(--md-sys-color-on-surface), var(--md-sys-color-primary) 50%);
+                    }
+                }
+                /* Divider */
+                & .yew8ZahHGxM- {
+                    border-color: var(--md-sys-color-outline-variant);
+                }
+                /* Navigation */
+                & .vTcFSSwtmjE- {
+                    --rail-background-color: transparent;
+                    --rail-foreground-color: var(--md-sys-color-on-surface-variant);
+                    border-radius: var(--corner-radius-full);
+                    background: var(--rail-background-color);
+                    color: var(--rail-foreground-color);
+                    &:hover {
+                        background: color-mix(in srgb, var(--rail-background-color), var(--rail-foreground-color) var(--layer-action-hover));
+                        color: var(--rail-foreground-color);
+                    }
+                    &:active {
+                        background: color-mix(in srgb, var(--rail-background-color), var(--rail-foreground-color) var(--layer-action-active));
+                        color: var(--rail-foreground-color);
+                    }
+                    &.h48mSlphF-g- {
+                        --rail-background-color: var(--md-sys-color-secondary-container);
+                        --rail-foreground-color: var(--md-sys-color-on-secondary-container);
+                    }
+                }
+                /* Points Shop */
+                & .yClg36QuOdA- .mLQTg1nAnzM- {
+                    --button-background-color: var(--md-sys-color-primary);
+                    --button-foreground-color: var(--md-sys-color-on-primary);
+                    --button-corner-radius: var(--corner-radius-full);
+                    background: var(--button-background-color);
+                    color: var(--button-foreground-color);
+                    border-style: none;
+                    border-radius: var(--button-corner-radius);
+                    &:is(:hover) {
+                        background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                        color: var(--button-foreground-color);
+                    }
+                    &:is(:active, :focus-visible) {
+                        background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                        color: var(--button-foreground-color);
+                    };
+                }
+            }
+            /* Right */
+            & > .c43-A-W1A-c- {
+                & .DialogHeader {
+                    color: var(--md-sys-color-on-surface);
+                }
+                & .DialogBodyText {
+                    color: var(--md-sys-color-on-surface-variant);
+                    & a {
+                        color: var(--md-sys-color-primary);
+                        &:hover {
+                            color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                        }
+                    }
+                }
+                /* Info Page */
+                & .gt-96Wh0foQ- {
+                    & .lUi7liv2ag8- {
+                        color: var(--md-sys-color-on-surface);
+                        border-color: var(--md-sys-color-outline-variant);
+                    }
+                    & .UEFI3rDhOkY- {
+                        color: var(--md-sys-color-on-surface-variant);
+                        /* Inputs */
+                        /* Summary */
+                        & .SMZU--YCUFM- {
+                            & textarea.QtUPaJi8HDw- {
+                                --input-border-color: var(--md-sys-color-on-surface-variant);
+                                --input-border-size: 1px;
+                                background: var(--md-sys-color-surface-container-high);
+                                color: var(--md-sys-color-on-surface-variant);
+                                border-radius: var(--corner-radius-none);
+                                border-top-left-radius: var(--corner-radius-extra-small);
+                                border-top-right-radius: var(--corner-radius-extra-small);
+                                border-bottom: var(--input-border-size) solid var(--input-border-color);
+                                box-shadow: none;
+                                &:is(:active, :focus-within) {
+                                    --input-border-color: var(--md-sys-color-primary);
+                                    --input-border-size: 2px;
+                                }
+                            }
+                            /* Emoji */
+                            & .oK53QBwGoIY- {
+                                &:hover .trjttlcEZl4- {
+                                    filter: none;
+                                    transform: none;
+                                }
+                                & > button[role="button"] {
+                                    --button-background-color: var(--md-sys-color-secondary-container);
+                                    --button-foreground-color: var(--md-sys-color-on-secondary-container);
+                                    padding-inline: 8px;
+                                    /* Notification */
+                                    & .EYdF9T-t7r0- {
+                                        background: transparent;
+                                        & > .GlOJIpYSKE4- {
+                                            background: var(--md-sys-color-error);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                /* Containers */
+                & :is(.BKFlxpkJD9Y-, .vcw-WFNW6A0- .fMGkOTaVXBM-, .profile_showcase_selector) {
+                    background: var(--md-sys-color-surface-container-low);
+                    border-radius: var(--corner-radius-small);
+                }
+                /* Avatar */
+                & .X1rC-yWVtvw- {
+                    & .-I-g6uoCik0- .inRjWa-7gLI- {
+                        color: var(--md-sys-color-outline);
+                    }
+                }
+                /* Badges */
+                & .GhpgMs4LuzQ- {
+                    &:hover img {
+                        filter: var(--elevation-level2-filter) brightness(125%);
+                    }
+                    & .uAxgcoAsxCo- {
+                        color: var(--md-sys-color-on-surface-variant);
+                        & ._5PAQ8Ex2u08- {
+                            color: var(--md-sys-color-outline);
+                        }
+                    }
+                }
+                /* Groups */
+                & .-eDTNUE7eD0- {
+                    &:hover img {
+                        filter: var(--elevation-level2-filter) brightness(125%);
+                    }
+                    & ._0QDGl6xh9r0- {
+                        color: var(--md-sys-color-on-surface-variant);
+                    }
+                }
+                /* Shared */
+                /* Profile Background / Mini Profile / Game Profile */
+                & :is(.QSRYwDyRJpA-, .H3rXlZmoLOw-, .aA-d0b9NLbU-) {
+                    & :is(.Kl4yLVAlSK4-, .pPe3pevh0N0-, .E1gp-BIM-P0-) {
+                        background: var(--md-sys-color-surface-container-lowest);
+                        &,
+                        & > img {
+                            border-radius: var(--corner-radius-small);
+                        }
+                    }
+                    &:hover > div:first-child {
+                        filter: var(--elevation-level2-filter) brightness(125%);
+                    }
+                    & :is(.FLabDw-GIVg-, ._8kigsBPtEnA-, .mgtdvbuRSRY-) {
+                        color: var(--md-sys-color-on-surface-variant);
+                    }
+                    & :is(.RAj32F9TtcA-, .NJ-UhbLtvH0-, .mQr0QbokC74-) {
+                        color: var(--md-sys-color-outline);
+                    }
+                    &:is(._0xpO9duoOyE-, .zEk-OP0Mu08-, .YGzcD6kqN6Q-) {
+                        &:is(.FLabDw-GIVg-, .RAj32F9TtcA-,
+                            ._8kigsBPtEnA-, .NJ-UhbLtvH0-,
+                            .mgtdvbuRSRY-, .mQr0QbokC74-
+                            ) {
+                            color: var(--md-sys-color-primary);
+                        }
+                    }
+                }
+                & .iy0RD2xatU0- .WWhf4MDzOEc- {
+                    /* Profile Background */
+                    & .HxxypIoo01A- {
+                        background: var(--md-sys-color-surface-container-lowest);
+                        border-radius: var(--corner-radius-small);
+                    }
+                    /* Mini Profile */
+                    & .CHixAKCJVI4- {
+                        filter: none;
+                        border-radius: var(--corner-radius-medium);
+                        box-shadow: var(--elevation-level2);
+                    }
+                    /* Game Profile */
+                    & div > img[src^="https://shared"][src*="/community_assets/images/items/"] {
+                        border-radius: var(--corner-radius-small);
+                    }
+                    /* Theme */
+                    & .W0IKlgfOaV0- {
+                        & .vyS-ctsmzyY- .aDpnBOMtY4E- {
+                            border-color: var(--md-sys-color-outline-variant);
+                            border-style: none;
+                            outline: 3px solid transparent;
+                            outline-offset: 4px;
+                            transition: border-radius 250ms var(--animation-standart-fast-spatial), outline-color 250ms var(--animation-standart-fast-spatial), transform 250ms var(--animation-standart-fast-spatial), filter 250ms var(--animation-standart-fast-spatial);
+                        }
+                        &:hover .aDpnBOMtY4E- {
+                            filter: var(--elevation-level2-filter) brightness(125%);
+                        }
+                        & ._1cp-Jw42ztI- {
+                            transition: color 250ms var(--animation-standart-fast-spatial);
+                        }
+                        &.r9N13F0lLg0- {
+                            & .vyS-ctsmzyY- .aDpnBOMtY4E- {
+                                outline-color: var(--edit-background);
+                                border-radius: 24%;
+                            }
+                            & ._1cp-Jw42ztI- {
+                                color: color-mix(in srgb, rgb(from var(--edit-background) r g b / 1), #fff 25%);
+                            }
+                        }
+                    }
+                }
+                /* Privacy */
+                & .ProfilePrivacyRoot {
+                    color: var(--md-sys-color-on-surface-variant);
+                    & .ProfilePrivacyHeader {
+                        color: var(--md-sys-color-on-surface);
+                    }
+                    & .ProfilePrivacyDesc {
+                        color: var(--md-sys-color-on-surface-variant);
+                        & a {
+                            color: var(--md-sys-color-primary);
+                            &:hover {
+                                color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                            }
+                        }
+                    }
+                    & .PrivacySaveNotice {
+                        color: var(--md-sys-color-outline);
+                    }
+                    & .ProfilePrivacyDropDown.readonly {
+                        color: var(--md-sys-color-primary);
+                    }
+                    & .ProfilePrivacyDropDown {
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
+/*! Move Later To Shared */
+body.profile_edit_page.profile_edit_page {
+    /* Buttons */
+    button:is([type="button"], [type="submit"]):is(:not([role="option"])) {
+        --button-background-color: var(--md-sys-color-primary);
+        --button-foreground-color: var(--md-sys-color-on-primary);
+        --button-corner-radius: var(--corner-radius-full);
+        background: var(--button-background-color);
+        color: var(--button-foreground-color);
+        border-radius: var(--button-corner-radius);
+        &::before {
+            display: none;
+        }
+        & :is(svg) {
+            color: currentColor;
+        }
+        &:is(:hover) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+            color: var(--button-foreground-color);
+        }
+        &:is(:active, :focus-visible) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+            color: var(--button-foreground-color);
+        };
+        &.Primary {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+        }
+        &.Secondary {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+        }
+        &:is([role="combobox"]) {
+            --button-corner-radius: var(--corner-radius-small);
+            & :is(.DialogDropDown_CurrentDisplay) {
+                color: currentColor;
+                font-size: var(--font-body-medium-size);
+                font-weight: var(--font-body-medium-weight);
+            }
+            & :is(.DialogDropDown_Arrow) > :is(svg) {
+                fill: currentColor;
+                color: currentColor;
+                transition: rotate 350ms var(--animation-expressive-fast-spatial);
+            }
+            &[aria-expanded="true"] {
+                & :is(.DialogDropDown_Arrow) > :is(svg) {
+                    rotate: 180deg;
+                }
+            }
+        }
+    }
+    /* Context Menu */
+    & .DialogMenuPosition ._DialogInputContainer {
+        background: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-on-surface);
+        border-radius: var(--corner-radius-extra-small);
+        box-shadow: var(--elevation-level2);
+        padding: 8px 0;
+        & > button[type="button"][role="option"] {
+            --option-background-color: transparent;
+            --option-foreground-color: var(--md-sys-color-on-surface);
+            background: var(--option-background-color);
+            color: var(--option-foreground-color);
+            padding: 6px 12px;
+            &:hover {
+                background: color-mix(in srgb, var(--option-background-color), var(--option-foreground-color) var(--layer-action-hover));
+            }
+            &:active {
+                background: color-mix(in srgb, var(--option-background-color), var(--option-foreground-color) var(--layer-action-active));
+            }
+            &[aria-selected="true"] {
+                --option-background-color: var(--md-sys-color-surface-container);
+                --option-foreground-color: var(--md-sys-color-on-surface);
+                background: color-mix(in srgb, var(--option-background-color), var(--option-foreground-color) var(--layer-action-hover));
+            }
+        }
+    }
+    /* Input */
+    & .DialogInputLabelGroup {
+        margin-top: 10px;
+        &.DialogRequirementLabel {
+            color: var(--md-sys-color-error);
+            & > label {
+                --input-border-color: var(--md-sys-color-outline);
+                & .DialogLabel {
+                    position: absolute;
+                    margin-top: -8px;
+                    margin-left: 10px;
+                    padding-inline: 6px;
+                    /* transform: translate(10%, -50%); */
+                    font-size: var(--font-label-medium-size);
+                    color: var(--input-border-color);
+                    background: var(--md-sys-color-surface);
+                    z-index: 2;
+                    pointer-events: none;
+                    transition: transform 300ms var(--animation-easing-emphasized), color 150ms var(--animation-expressive-fast-effects), background 150ms var(--animation-expressive-fast-effects);
+                    & .DialogInputRequirementLabel {
+                        pointer-events: all;
+                        cursor: help;
+                    }
+                    & svg {
+                        color: currentColor;
+                    }
+                }
+                & .DialogInput_Wrapper input.DialogInput {
+                    background: transparent;
+                    color: var(--md-sys-color-on-surface-variant);
+                    box-shadow: none;
+                    border: 1px solid var(--input-border-color);
+                    border-radius: var(--corner-radius-extra-small);
+                    transition: border-color 150ms var(--animation-expressive-fast-effects), color 150ms var(--animation-expressive-fast-effects), background 150ms var(--animation-expressive-fast-effects);
+                    &:is(:not(:disabled):hover, :disabled:hover, :focus) {
+                        box-shadow: none;
+                    }
+                }
+                & .DialogLabelExplainer {
+                    color: var(--md-sys-color-outline);
+                }
+                &:has(.DialogInput_Wrapper input:is(:active, :focus-within)) {
+                    --input-border-color: var(--md-sys-color-primary);
+                }
+                &:has(.DialogInput_Wrapper input[value=""]:not(:focus)) {
+                    & .DialogLabel {
+                        margin-top: 12px;
+                        /* transform: translate(10%, 60%); */
+                        font-size: var(--font-label-large-size);
+                        background: transparent;
+                    }
+                }
+            }
+        }
+    }
+    & .DialogInputLabelGroup .DialogLabel {
+        color: var(--md-sys-color-on-surface-variant);
+        & svg {
+            color: currentColor;
+        }
+    }
+}
+
+body.profile_edit_page .customization_edit_area#showcases {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    & .profile_showcase_selector {
+        border-style: none;
+        & .profile_showcase_selection_options_ctn {
+            & .showcase_selection_pre {
+                border-top-left-radius: var(--corner-radius-full);
+                border-color: var(--md-sys-color-outline-variant);
+            }
+            & .showcase_selection_post {
+                border-top-right-radius: var(--corner-radius-full);
+                border-color: var(--md-sys-color-outline-variant);
+            }
+            & .customization_controls_nextprev .btnv6_white_transparent {
+                --button-background-color: var(--md-sys-color-secondary-container);
+                --button-foreground-color: var(--md-sys-color-on-secondary-container);
+                --button-corner-radius: var(--corner-radius-full);
+                background: var(--button-background-color);
+                color: var(--button-foreground-color) !important;
+                border-radius: var(--button-corner-radius);
+                & > span {
+                    color: currentColor;
+                    border-style: none;
+                }
+                &:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
+                    background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                    color: var(--button-foreground-color);
+                }
+                &:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active {
+                    background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                    color: var(--button-foreground-color);
+                };
+            }
+        }
+        & .profile_showcase_sort_controls {
+            & .profile_showcase_sort_up {
+                border-bottom-color: var(--md-sys-color-outline);
+            }
+            & .profile_showcase_sort_down {
+                border-top-color: var(--md-sys-color-outline);
+            }
+        }
+        & .showcase_preview_ctn {
+            & .profile_customization_edit_icon {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                --button-corner-radius: var(--corner-radius-full);
+                background: var(--button-background-color);
+                color: var(--button-foreground-color) !important;
+                border-radius: var(--button-corner-radius);
+                &:hover {
+                    background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                    color: var(--button-foreground-color);
+                }
+                &:active {
+                    background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                    color: var(--button-foreground-color);
+                };
+                .bluebox {
+                    --button-background-color: var(--md-sys-color-primary);
+                    --button-foreground-color: var(--md-sys-color-on-primary);
+                }
+            }
+            & .screenshot_showcase .showcase_slot:not(.openslot) .profile_customization_edit_icon {
+                margin-top: 8px;
+            }
+            & .showcase_slot.openslot {
+                border-color: var(--md-sys-color-primary);
+                &:hover {
+                    border-color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                }
+            }
+        }
+        & .profile_customization {
+            border-radius: var(--corner-radius-small);
+        }
+    }
+    /* Part from profile.css */
+    & .profile_customization .profile_customization_block {
+        & :is(.showcase_content_bg, .showcase_slot, .screenshot_showcase_screenshot, .screenshot_count, .recent_game, .game_info_stats, .game_capsule, .game_info_badge_border, .showcase_achievementscompletionist_game_bar, .workshop_showcase_item_image, .replay, .replay_showcase_block img) {
+            border-radius: var(--corner-radius-small);
+            box-shadow: unset;
+        }
+        & :is(.screenshot_showcase_screenshot):hover {
+            border-color: var(--md-sys-color-primary);
+        }
+        & :is(.screenshot_count) > .screenshot_showcase_screenshot {
+            background: rgba(0, 0, 0, .2);
+        }
+        & .achievement_segmented_bar .segment {
+            border-radius: var(--corner-radius-full);
+            background:  var(--md-sys-color-primary);
+        }
+    }
+}
+
+body.profile_edit_page div.JFSzUCtMXFw- {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    box-shadow: var(--elevation-level2);
+    border-radius: var(--corner-radius-medium);
+    /* Main */
+    & .a1l1nhz8GFU- {
+        /* Title */
+        & .Mw7bdt52AuY- {
+            color: var(--md-sys-color-on-surface);
+        }
+        /* Emojis */
+        & .wfpm6FahiQY- .G30RxXBSXck- {
+            background: transparent;
+            border-radius: var(--corner-radius-small);
+            &:hover {
+                background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-hover));
+            }
+            &:active {
+                background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-active));
+            }
+        }
+    }
+    /* Search */
+    & .DialogInput_Wrapper > input {
+        border-radius: var(--corner-radius-full);
+        background: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        box-shadow: none;
+    }
+}

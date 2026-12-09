@@ -10,6 +10,9 @@ body :where(#popup_target, div[popover="manual"]) {
             border-radius: var(--md-settings-achievements-icon-radius);
         }
     }
+    & .AchievementHoverContainer > .Hidden {
+        border-radius: var(--md-settings-achievements-icon-radius);
+    }
     & .RemainderContainer>.Remainder {
         border-radius: var(--md-settings-achievements-icon-radius);
     }
