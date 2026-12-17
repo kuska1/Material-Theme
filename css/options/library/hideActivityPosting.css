@@ -1,4 +1,4 @@
-body :where(#popup_target) .AppDetailsSectionContainer .InnerContainer {
+body #popup_target .AppDetailsSectionContainer .InnerContainer {
     & .PostTextEntry.AddToFeed {
         display: none;
     }

@@ -1,0 +1,153 @@
+/* Alternative App Page Styling (Google Play like) */
+body:is(.app) {
+    & #game_highlights {
+        flex-direction: column;
+        gap: 24px;
+        & :is(.rightcol, .leftcol) {
+            float: none;
+            width: 100%;
+            max-width: none;
+        }
+
+        /* Header: capsule | description + stats */
+        & .rightcol .glance_ctn {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-rows: auto 1fr;
+            column-gap: 24px;
+            row-gap: 16px;
+            height: auto;
+            & :is(#gameHeaderCtn, .game_header_ctn) {
+                display: contents;
+            }
+            & :is(#gameHeaderImageCtn, .game_header_image_ctn) {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                align-self: start;
+                height: auto;
+                border-radius: var(--corner-radius-large);
+                & img.game_header_image_full {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                    border-radius: var(--corner-radius-large);
+                }
+            }
+            & .game_description_snippet {
+                grid-column: 2;
+                grid-row: 1;
+                width: auto;
+                height: auto;
+                max-height: none;
+                padding: 0;
+                display: block;
+                overflow: visible;
+                line-clamp: unset;
+                -webkit-line-clamp: unset;
+                font-size: 15px;
+                line-height: 1.45;
+                color: var(--md-sys-color-on-surface);
+            }
+
+            /* Stats */
+            & :is(#glanceMidCtn, .glance_mid_ctn) {
+                grid-column: 2;
+                grid-row: 2;
+                width: auto;
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                & .glance_ctn_responsive_left {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: stretch;
+                    row-gap: 12px;
+                    width: auto;
+                    /* Hide the divider of the first block on every line */
+                    margin: 0 0 0 -17px;
+                    clip-path: inset(0 0 0 17px);
+                    /* Each stat row becomes its own block */
+                    & :is(#userReviews, .user_reviews),
+                    & :is(#userReviews, .user_reviews) > div:not([class]) {
+                        display: contents;
+                    }
+                    & :is(.user_reviews_summary_row, .release_date, .dev_row) {
+                        display: flex;
+                        flex-direction: column-reverse;
+                        justify-content: flex-end;
+                        gap: 2px;
+                        width: auto;
+                        height: auto;
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0 16px;
+                        border-left: 1px solid var(--md-sys-color-outline-variant);
+                        line-height: 1.3;
+                        & .subtitle {
+                            width: auto;
+                            min-width: 0;
+                            padding: 0;
+                            font-size: 11px;
+                            white-space: nowrap;
+                            overflow: visible;
+                            text-transform: none;
+                            /* color: var(--md-sys-color-outline); */
+                        }
+                        & :is(.summary, .date) {
+                            width: auto;
+                            max-width: none;
+                            overflow: visible;
+                            white-space: nowrap;
+                            text-overflow: clip;
+                            font-size: 14px;
+                            /* color: var(--md-sys-color-on-surface); */
+                        }
+                        & .summary {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+                        }
+                        & .more_btn {
+                            display: none;
+                        }
+                    }
+                    & .dev_row.steamdb_last_update a.date span {
+                        color: var(--md-sys-color-outline);
+                    }
+                }
+                /* Tags */
+                & .glance_ctn_responsive_right {
+                    width: auto;
+                    height: auto;
+                    & .glance_tags_ctn {
+                        margin: 0;
+                    }
+                    & .glance_tags_label {
+                        display: none;
+                    }
+                    & .glance_tags {
+                        height: auto;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                        & .app_tag {
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Media: default Steam carousel, just a bit smaller */
+        & .leftcol {
+            max-width: 100%;
+            margin-inline: auto;
+            & .highlight_ctn,
+            & .highlight_overflow {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    }
+}

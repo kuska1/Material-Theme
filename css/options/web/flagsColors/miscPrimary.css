@@ -1,0 +1,5 @@
+body.v7menu, 
+body #StoreTemplate {
+    --md-settings-flag-color-misc: var(--md-sys-color-primary-container);
+    --md-settings-flag-color-on-misc: var(--md-sys-color-on-primary-container);
+}

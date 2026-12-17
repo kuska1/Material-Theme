@@ -1,0 +1,13 @@
+body.v7menu {
+    --md-settings-review-color-negative: var(--md-sys-color-error);
+    --md-settings-review-color-mixed: var(--md-sys-color-secondary);
+    --md-settings-review-color-positive: var(--md-sys-color-primary);
+    &.app [data-featuretarget="appreviews"] {
+        --md-settings-review-color-negative-container: var(--md-sys-color-error-container);
+        --md-settings-review-color-on-negative-container: var(--md-sys-color-on-error-container);
+        --md-settings-review-color-mixed-container: var(--md-sys-color-secondary-container);
+        --md-settings-review-color-on-mixed-container: var(--md-sys-color-on-secondary-container);
+        --md-settings-review-color-positive-container: var(--md-sys-color-primary-container);
+        --md-settings-review-color-on-positive-container: var(--md-sys-color-on-primary-container);
+    }
+}

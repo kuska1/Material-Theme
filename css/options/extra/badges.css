@@ -1,10 +1,11 @@
 #nevko-tooltip {
     position: fixed;
     padding: 8px 12px;
+    color: var(--md-sys-color-inverse-on-surface);
+    background: var(--md-sys-color-inverse-surface);
     border-radius: var(--corner-radius-extra-small);
     font-size: var(--font-body-small-size);
     font-weight: var(--font-body-small-weight);
-    box-shadow: var(--elevated-shadow);
     max-width: 200px;
     z-index: 9999;
     pointer-events: none;

@@ -1,0 +1,515 @@
+@keyframes md3-checkout-mask-scroll {
+    0% {
+        mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+    }
+    5%,
+    95% {
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    }
+    100% {
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 100%);
+    }
+}
+
+body:is(.checkout) {
+    --md-page-containers-background-color: var(--md-sys-color-surface-container-low);
+    --md-page-containers-border-radius: var(--corner-radius-medium);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface-variant);
+    & :is(h2, h3, h4),
+    & .checkout_content_box h2,
+    & h2:not(.BB_Header2),
+    & h3.tab_header {
+        color: var(--md-sys-color-on-surface);
+    }
+    & a {
+        color: var(--md-sys-color-primary);
+        &:hover {
+            color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+        }
+    }
+    & #checkout_steam_logo img {
+        filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0));
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+    & #checkout_pipeline {
+        & .cart_tab {
+            color: var(--md-sys-color-outline);
+            & .cart_tab_left_on {
+                display: none;
+            }
+            & .cart_tab_on {
+                border-radius: var(--corner-radius-small);
+                background: var(--md-sys-color-secondary);
+                color: var(--md-sys-color-on-secondary);
+                text-shadow: none;
+            }
+            & .cart_tab_off {
+                border-radius: var(--corner-radius-full);
+                background: var(--md-sys-color-surface-container-high);
+                color: var(--md-sys-color-outline);
+            }
+            & .cart_tab_inactive {
+                border-radius: var(--corner-radius-full);
+                background: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+                &:hover {
+                    background: color-mix(in srgb, var(--md-sys-color-secondary-container), currentColor var(--layer-action-hover));
+                }
+                &:active {
+                    background: color-mix(in srgb, var(--md-sys-color-secondary-container), currentColor var(--layer-action-active));
+                }
+            }
+        }
+    }
+    & #cancel_pending_verification #cancel_pending_notes a {
+        color: var(--md-sys-color-primary);
+        &:hover {
+            color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+        }
+    }
+    & #payment_info_tab {
+        & .checkout_content  {
+            /* background: var(--md-page-containers-background-color); */
+            border-radius: var(--md-page-containers-border-radius);
+        }
+        & .checkout_content .payment_info_form_area {
+            background: var(--md-page-containers-background-color);
+            border-radius: var(--md-page-containers-border-radius);
+        }
+        & #payment_row_step2 #payment_row_step2_header {
+            color: var(--md-sys-color-on-surface);
+            &:has( > img[src$="icon_alert.png"]) {
+                color: var(--md-sys-color-error);
+            }
+        }
+    }
+    & #payment_method_notes {
+        & .payment_method_notes_bubble {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border-radius: var(--md-page-containers-border-radius);
+            &::after {
+                border-bottom-color: var(--md-sys-color-secondary-container);
+            }
+            & li#payment_method_delays_in_processing {
+                color: var(--md-sys-color-error);
+            }
+            & li a {
+                color: var(--md-sys-color-primary);
+                &:hover {
+                    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                }
+            }
+        }
+    }
+    & #review_tab {
+        & .checkout_review_cart_item {
+            background: var(--md-page-containers-background-color);
+            border-radius: var(--md-page-containers-border-radius);
+            & .checkout_review_item_img {
+                &, & > img {
+                    border-radius: var(--corner-radius-small);
+                }
+            }
+            & .checkout_review_item_price {
+                color: var(--md-sys-color-on-surface);
+                & .price {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+            & .checkout_review_item_desc {
+                color: var(--md-sys-color-on-surface);
+                & .checkout_review_item_desc_ext {
+                    color: var(--md-sys-color-outline);
+                    & b {
+                        color: var(--md-sys-color-error);
+                    }
+                }
+            }
+        }
+        & .checkout_review_item_restriction_notice {
+            text-align: center;
+        }
+        & .cart_totals_area {
+            & .cart_total_row {
+                color: var(--md-sys-color-on-surface-variant);
+                & .price {
+                    color: var(--md-sys-color-on-surface);
+                }
+                & a {
+                    color: var(--md-sys-color-outline);
+                    &:hover {
+                        color: var(--md-sys-color-on-surface);
+                    }
+                }
+            }
+            & .cart_total_rule {
+                border-color: var(--md-sys-color-outline-variant);
+            }
+        }
+        & .checkout_steam_rewards_banner {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-style: none;
+            &:hover {
+                box-shadow: none;
+            }
+            & div.left {
+                color: inherit;
+            }
+            & div.right div.points div {
+                background-clip: none;
+                -webkit-background-clip: unset;
+                -webkit-text-fill-color: unset;
+                background: none;
+                color: var(--md-sys-color-primary);
+            }
+        }
+        & .checkout_content {
+            background: var(--md-page-containers-background-color);
+            border-radius: var(--md-page-containers-border-radius);
+            & .review_notice {
+                &,
+                & b {
+                    color: var(--md-sys-color-error);
+                }
+            }
+            & .review_row {
+                & .review_row_label {
+                    color: var(--md-sys-color-on-surface-variant);
+                }
+                & .review_row_value {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+            & .checkout_review_hit_min_provider_amount {
+                color: var(--md-sys-color-on-surface);
+            }
+            & .payment_method_review_method_label {
+                color: var(--md-settings-price-color, #8BC53F);
+            }
+        }
+        & #purchase_bottom {
+            & #purchase_bottom_note_paypalgc {
+                background: var(--md-sys-color-surface-container-high);
+                border-radius: var(--md-page-containers-border-radius);
+            }
+        }
+    }
+    & #receipt_area {
+        & .checkout_content {
+            background: var(--md-page-containers-background-color);
+            border-radius: var(--md-page-containers-border-radius);
+            padding: 8px 12px;
+        }
+        & .purchase_summary_area {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface);
+        }
+        & #install_button a {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+            text-decoration: none;
+            & > h3 {
+                background: var(--button-background-color);
+                color: var(--button-foreground-color);
+                border-radius: var(--corner-radius-full);
+                width: fit-content;
+                margin-left: auto;
+                padding: 6px 12px;
+                text-decoration: none;
+            }
+            &:hover > h3 {
+                background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-hover));
+            }
+            &:active > h3 {
+                background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-active));
+            }
+        }
+        & .checkout_steam_rewards_banner {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-style: none;
+            &:hover {
+                box-shadow: none;
+            }
+            & div div.congratulations {
+                background-clip: none;
+                -webkit-background-clip: unset;
+                -webkit-text-fill-color: unset;
+                background: none;
+                color: var(--md-sys-color-on-primary-container);
+                text-align: center;
+            }
+            & div div.link {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                margin-top: 4px;
+                & a {
+                    background: var(--button-background-color);
+                    color: var(--button-foreground-color);
+                    border-radius: var(--corner-radius-full);
+                    width: fit-content;
+                    margin: auto;
+                    padding: 4px 12px;
+                    text-decoration: none;
+                    &:hover {
+                        background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-hover));
+                    }
+                    &:active {
+                        background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-active));
+                    }
+                }
+            }
+            & div.right div.points div {
+                background-clip: none;
+                -webkit-background-clip: unset;
+                -webkit-text-fill-color: unset;
+                background: none;
+                color: var(--md-sys-color-primary);
+            }
+            & .balance {
+                color: var(--md-sys-color-on-primary-container);
+            }
+        }
+        & .receipt_body {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface);
+            & .receipt_confirmation_row {
+                & .receipt_confirmation_label {
+                    color: var(--md-sys-color-outline);
+                }
+                & .receipt_confirmation_data {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+        }
+        & .checkout_receipt_gift_detail {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface);
+        }
+    }
+    & #pending_receipt_area {
+        & .purchase_summary_area {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-page-containers-background-color);
+            color: var(--md-sys-color-on-surface);
+            & .checkout_pending_purchase_subtitle {
+                color: var(--md-sys-color-error);
+            }
+        }
+        & #pending_purchase_summary_retry {
+            & .pending_purchase_summary_retry_note {
+                color: var(--md-sys-color-secondary);
+            }
+        }
+        & .receipt_body {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-page-containers-background-color);
+            color: var(--md-sys-color-on-surface);
+            & .receipt_confirmation_row {
+                & .receipt_confirmation_label {
+                    color: var(--md-sys-color-outline);
+                }
+                & .receipt_confirmation_data {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+        }
+    }
+    & #gift_recipient_tab {
+        & .checkout_content.cart_send_choice {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-page-containers-background-color);
+            color: var(--md-sys-color-on-surface);
+        }
+        & label.send_choice_txt {
+            color: var(--md-sys-color-on-surface);
+        }
+        & .checkout_content.cart_send_choice p em {
+            color: var(--md-sys-color-outline);
+        }
+        & #friends_chooser {
+            /* border: 1px solid var(--md-sys-color-outline-variant); */
+            border-style: none;
+            border-radius: var(--md-page-containers-border-radius);
+            /* padding: 8px; */
+            animation: md3-checkout-mask-scroll forwards;
+            animation-timeline: scroll(self);
+            & .friend_block:is(.odd, .even) {
+                --card-background-color: var(--md-sys-color-surface-variant);
+                background: var(--card-background-color);
+                color: var(--md-sys-color-on-surface);
+                border-style: none;
+                border-radius: var(--corner-radius-extra-small);
+                &:hover {
+                    background: color-mix(in srgb, var(--card-background-color), currentColor var(--layer-action-hover));
+                }
+                &:active {
+                    background: color-mix(in srgb, var(--card-background-color), currentColor var(--layer-action-active));
+                }
+                & ~ .friend_block {
+                    margin-top: 4px;
+                }
+                &:first-child,
+                &:nth-child(1 of .friend_block:not([style*="display: none"])) {
+                    border-top-left-radius: var(--corner-radius-medium);
+                    border-top-right-radius: var(--corner-radius-medium);
+                }
+                &:last-child,
+                &:nth-last-child(1 of .friend_block:not([style*="display: none"])) {
+                    border-bottom-left-radius: var(--corner-radius-medium);
+                    border-bottom-right-radius: var(--corner-radius-medium);
+                }
+                &.active {
+                    --card-background-color: var(--md-sys-color-secondary-container);
+                    color: var(--md-sys-color-on-secondary-container);
+                    border-radius: var(--corner-radius-medium);
+                }
+                & .friend_name {
+                    color: inherit;
+                }
+            }
+        }
+    }
+    & #gift_note_tab {
+        & .gift_note_form_area {
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-page-containers-background-color);
+        }
+    }
+    & #credit_card_authentication_area .purchase_summary_area {
+        border-radius: var(--md-page-containers-border-radius);
+        background: var(--md-page-containers-background-color);
+        color: var(--md-sys-color-on-surface);
+    }
+    & .checkout_error {
+        border-radius: var(--md-page-containers-border-radius);
+        background: var(--md-sys-color-error-container);
+        color: var(--md-sys-color-on-error-container);
+        & a {
+            color: var(--md-sys-color-on-surface);
+            &:hover {
+                color: color-mix(in srgb, var(--md-sys-color-on-surface), var(--md-sys-color-on-error-container) 50%);
+            }
+        }
+        & .cart_pricechanged_tag {
+            color: var(--md-sys-color-on-error-container);
+        }
+    }
+    & .checkout_footer_notes {
+        color: var(--md-sys-color-outline);
+        text-align: center;
+    }
+    & .rule {
+        border-color: var(--md-sys-color-outline-variant);
+    }
+    & :is(.block) {
+        background: var(--md-page-containers-background-color);
+        border-radius: var(--md-page-containers-border-radius);
+        & .block_header {
+            color: var(--md-sys-color-on-surface);
+            & > :is(h2, h3, h4) {
+                color: inherit;
+            }
+        }
+    }
+    & input[type="text"],
+    & textarea {
+        background: none;
+        color: var(--md-sys-color-on-surface);
+        border: 1px solid var(--md-sys-color-outline);
+        border-radius: var(--corner-radius-extra-small);
+        box-shadow: none;
+        &::placeholder {
+            color: var(--md-sys-color-outline);
+        }
+        &:not(:is(:disabled)) {
+            &:hover:not(:focus-visible) {
+                border-color: var(--md-sys-color-on-surface);
+            }
+            /* &:active:not(:focus-visible) {
+                border-width: 2px;
+            } */
+            &:focus-visible {
+                border-color: var(--md-sys-color-primary);
+                /* border-width: 2px; */
+                outline: none;
+            }
+        }
+        &[style*="border-color: rgb(255, 153, 0)"] {
+            border-color: var(--md-sys-color-error) !important;
+        }
+    }
+    & .checkout_main .dselect_container {
+        & > button.trigger {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            border-radius: var(--corner-radius-small);
+            border-style: none;
+            box-shadow: none;
+            &:is(:hover) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                color: var(--button-foreground-color);
+            }
+            &:is(:active, :focus-visible) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                color: var(--button-foreground-color);
+                outline: none;
+            }
+        }
+        & > .dropcontainer ul {
+            padding-block: 8px;
+            border-radius: var(--corner-radius-extra-small);
+            box-shadow: var(--elevation-level2);
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface-variant);
+            & > li a {
+                --list-item-background-color: transparent;
+                --list-item-foreground-color: var(--md-sys-color-on-surface);
+                background: var(--list-item-background-color);
+                color: var(--list-item-foreground-color);
+                &:is(:hover, .highlighted_selection) {
+                    background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-hover));
+                    color: var(--list-item-foreground-color);
+                }
+                &:is(:active) {
+                    background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-active));
+                    color: var(--list-item-foreground-color);
+                }
+            }
+        }
+    }
+    & .btn_checkout_working {
+        background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-disabled));
+        color: var(--md-sys-color-on-surface);
+        border-radius: var(--corner-radius-full);
+        opacity: 0.4;
+    }
+    & #what_is_this a {
+        color: var(--md-sys-color-outline);
+        &:hover {
+            color: var(--md-sys-color-on-surface);
+        }
+    }
+    & .button_row {
+        & .btnv6_blue_hoverfade {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+        }
+        & .btnv6_green_white_innerfade {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+        }
+    }
+}

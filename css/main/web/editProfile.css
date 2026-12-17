@@ -131,7 +131,22 @@ body.profile_edit_page.profile_edit_page {
                                 & > button[role="button"] {
                                     --button-background-color: var(--md-sys-color-secondary-container);
                                     --button-foreground-color: var(--md-sys-color-on-secondary-container);
+                                    --button-corner-radius: var(--corner-radius-full);
+                                    background: var(--button-background-color);
+                                    color: var(--button-foreground-color);
+                                    border-radius: var(--button-corner-radius);
                                     padding-inline: 8px;
+                                    & svg {
+                                        color: inherit;
+                                    }
+                                    &:is(:hover) {
+                                        background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                                        color: var(--button-foreground-color);
+                                    }
+                                    &:is(:active, :focus-visible) {
+                                        background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                                        color: var(--button-foreground-color);
+                                    };
                                     /* Notification */
                                     & .EYdF9T-t7r0- {
                                         background: transparent;
@@ -270,6 +285,9 @@ body.profile_edit_page.profile_edit_page {
                     & .ProfilePrivacyDropDown {
                         text-decoration: none;
                     }
+                    & .ProfilePrivacyHR {
+                        background: var(--md-sys-color-outline-variant);
+                    }
                 }
             }
         }
@@ -277,55 +295,6 @@ body.profile_edit_page.profile_edit_page {
 }
 /*! Move Later To Shared */
 body.profile_edit_page.profile_edit_page {
-    /* Buttons */
-    button:is([type="button"], [type="submit"]):is(:not([role="option"])) {
-        --button-background-color: var(--md-sys-color-primary);
-        --button-foreground-color: var(--md-sys-color-on-primary);
-        --button-corner-radius: var(--corner-radius-full);
-        background: var(--button-background-color);
-        color: var(--button-foreground-color);
-        border-radius: var(--button-corner-radius);
-        &::before {
-            display: none;
-        }
-        & :is(svg) {
-            color: currentColor;
-        }
-        &:is(:hover) {
-            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
-            color: var(--button-foreground-color);
-        }
-        &:is(:active, :focus-visible) {
-            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
-            color: var(--button-foreground-color);
-        };
-        &.Primary {
-            --button-background-color: var(--md-sys-color-primary);
-            --button-foreground-color: var(--md-sys-color-on-primary);
-        }
-        &.Secondary {
-            --button-background-color: var(--md-sys-color-secondary-container);
-            --button-foreground-color: var(--md-sys-color-on-secondary-container);
-        }
-        &:is([role="combobox"]) {
-            --button-corner-radius: var(--corner-radius-small);
-            & :is(.DialogDropDown_CurrentDisplay) {
-                color: currentColor;
-                font-size: var(--font-body-medium-size);
-                font-weight: var(--font-body-medium-weight);
-            }
-            & :is(.DialogDropDown_Arrow) > :is(svg) {
-                fill: currentColor;
-                color: currentColor;
-                transition: rotate 350ms var(--animation-expressive-fast-spatial);
-            }
-            &[aria-expanded="true"] {
-                & :is(.DialogDropDown_Arrow) > :is(svg) {
-                    rotate: 180deg;
-                }
-            }
-        }
-    }
     /* Context Menu */
     & .DialogMenuPosition ._DialogInputContainer {
         background: var(--md-sys-color-surface-container);

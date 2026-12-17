@@ -1,18 +1,3 @@
-/* Scrollbar */
-::-webkit-scrollbar-thumb:vertical {
-    background: var(--md-sys-color-surface-container-highest);
-}
-::-webkit-scrollbar-thumb:vertical:hover {
-    background: var(--md-sys-color-outline-variant);
-}
-
-/* Selection */
-::selection {
-    color: var(--md-sys-color-on-primary) !important;
-    background-color: var(--md-sys-color-primary) !important;
-    text-shadow: unset !important;
-}
-
 /* ONLINE STATUSES */
 /* Offline */
 .offline .nOdcT-MoOaXGePXLyPe0H {
@@ -634,34 +619,6 @@ body .DialogRoundCheckboxField_Control .DialogRoundCheckboxField_InnerCircle {
 svg.SVGIcon_DialogCheck defs linearGradient stop {
     stop-color: var(--md-sys-color-primary);
 }
-/* Outline Buttons */
-body .btnv6_white_transparent,
-body .btnv6_white_transparent > span,
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active),
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span,
-body .ocGJeG5PHmw- h2 .uHCxF9X9JUk- {
-    color: var(--md-sys-color-on-surface-variant);
-    border-color: var(--md-sys-color-outline);
-    background: transparent;
-}
-body .btnv6_white_transparent:hover,
-body .btnv6_white_transparent:hover > span,
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span,
-.ocGJeG5PHmw- h2 .uHCxF9X9JUk-:hover {
-    color: var(--md-sys-color-on-surface-variant);
-    border-color: var(--md-sys-color-outline);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
-}
-body .btnv6_white_transparent:active,
-body .btnv6_white_transparent:active > span,
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active,
-body .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active > span ,
-.ocGJeG5PHmw- h2 .uHCxF9X9JUk-:active {
-    color: var(--md-sys-color-on-surface-variant);
-    border-color: var(--md-sys-color-outline);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
-}
 
 /* --- CARDS --- */
 
@@ -919,7 +876,6 @@ body  .browse_content .recommendation {
 .WUOrULWKkGLl3ZUQdDXg8.WUOrULWKkGLl3ZUQdDXg8+._1n7Wloe5jZ6fSuvV18NNWI, /* Root */
 ._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody .r3hOLjghfVd2FkvKjlsrO,
 body ._2kqKZFxhF8XvzaoAekjV7m ._58Mghr8vhm_-IZP3Mkcb_,
-body .game_info_stats_rule,
 body .rule, body .inner_rule,
 body .RJuzsEBZ8kM-.BmkyU9JH47M-,
 body #review_create h2, body .reviewDate,
@@ -1605,7 +1561,6 @@ body .millennium-custom-buttons:active {
 ._2iiN7AYnLFTRFRiuipiYJz, /* Friends */
 ._2E5LHvnVEF3dSVV3wrDflm, /* Date */
 ._36iQ4zr5AiMWVmmiHee0mN, .W_hPU2JmhTx3oUqDN9ADo, /* Emoji */
-body .community_tooltip, /* Community */
 body ._2FxbHJzYoH024ko7zqcJOf /* Edit Profile */ {
     color: var(--md-sys-color-inverse-on-surface);
     background: var(--md-sys-color-inverse-surface);
@@ -5123,18 +5078,15 @@ body ._1xTATKELHR-lRS_s3A4yzd ._39Jef4sV4jnGy6XES6JdVs, body ._1xTATKELHR-lRS_s3
 /* --- POWERED / COMMUNITY --- */
 /* -- COMMON -- */
 /* Backgrounds */
-html body.profile_edit_page,
 html body.account,
 html body.account_preferences,
 body.ynjIKwxhHiw-, /* Workshop */
-body .jnQtMvSIi5I-, /* Market */
 body .i0jZqaPzWXM- /* Workshop */ {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface);
 }
 /* Header */
-body .VsQBaHlz-3M-, /* Workshop */
-body .FSFHMPmlpAk- /* Market */ {
+body .VsQBaHlz-3M- /* Workshop */ {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container-highest);
 }
@@ -5154,31 +5106,23 @@ body.profile_edit_page .DialogHeader,
 body .uwqwoAlIVWyJ8l71i77-i ._2CGYg9che0ONznDOoGhp9Y,
 body ._3GOAIB03esypNEP7awK6mV ._2fpuQBcIAw_0cP_FLqJqBR,
 body ._2ODUBJas15JwSZWN9fWb07 ._3Y40HABkqaQQVn7lIX0Rm9 div,
-body ._1yHxtA_qbj9xWiLkUiovpE .aUFBJvbETNq6EL-n8KopY div,
-body .ProfilePrivacyHeader,
-body.profile_edit_page .profile_customization_header {
+body ._1yHxtA_qbj9xWiLkUiovpE .aUFBJvbETNq6EL-n8KopY div {
     color: var(--md-sys-color-on-surface);
 }
-body.profile_edit_page .DialogBodyText,
-body.profile_edit_page .DialogLabel, body.profile_edit_page .DialogLabelStrong,
 body ._27Q-8T7of0bKkwA3zlx1kz ._2pum1YNak3hPxNcovBkHLM,
 body ._1kB6_rUcA_VRp7MER6E0Vi ._3-aXJM9nyOBORZvUQyQ3ap ._2l5zy4BaLwvaZNuUvyQnU6,
-body ._20HXbZxc7PM5Cr1hOzK2SC ._2sArlom6cS_SfcD2RzzHW2>div>div>div,
-body .ProfilePrivacyRoot {
+body ._20HXbZxc7PM5Cr1hOzK2SC ._2sArlom6cS_SfcD2RzzHW2>div>div>div {
     color: var(--md-sys-color-on-surface-variant);
 }
-body.profile_edit_page .DialogLabelExplainer,
 body .aCrGPGVeH6HvzyPW8PaAj ._22EnaYFQb5I0kYtH2UHEhV,
 body ._27tBXgfdEAfkIIkBVcHcz7 ._2jOhbF8XC1faroHD7ujZfC,
 body ._1kB6_rUcA_VRp7MER6E0Vi ._3-aXJM9nyOBORZvUQyQ3ap .xmRMR8QAsdIDgZA0PoBxy,
 body ._2kbA6NLESf88_j1ERdI8Gv ._2Gy0LT9CY0HBBCjrM9Ffs7,
-body .PrivacySaveNotice,
 body ._2ODUBJas15JwSZWN9fWb07 ._3Y40HABkqaQQVn7lIX0Rm9 .k5TyflBXF_FmpbYNKfggk {
     color: var(--md-sys-color-outline);
 }
 body ._3NIiYdehUu4wAz6rNXR_OB._3nePJyNcthWMTkF4NSI7aI .v3WjrE9N9goFIJQPWYt2y,
-body ._1kB6_rUcA_VRp7MER6E0Vi.B-qJhQJWkxUckMndLyqeR ._3-aXJM9nyOBORZvUQyQ3ap .xmRMR8QAsdIDgZA0PoBxy,
-body .ProfilePrivacyHeader .ProfilePrivacyDropDown {
+body ._1kB6_rUcA_VRp7MER6E0Vi.B-qJhQJWkxUckMndLyqeR ._3-aXJM9nyOBORZvUQyQ3ap .xmRMR8QAsdIDgZA0PoBxy {
     color: var(--md-sys-color-primary);
 }
 /* For Betas */
@@ -5239,18 +5183,9 @@ body .j8rmU9XfNoI-:hover {
 /* body:not(.profile_page) a {
     color: var(--md-sys-color-on-surface);
 } */
-body.profile_edit_page .DialogBodyText a,
 body ._1YOt2792y012GM8bOQs0kh a {
     color: var(--md-sys-color-primary);
 }
-body.profile_edit_page a, body.profile_edit_page .whiteLink {
-    color: var(--md-sys-color-primary);
-}
-body.profile_edit_page  .profile_small_header_texture a {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body.profile_edit_page a:hover, body.profile_edit_page a.whiteLink:hover,body  .whiteLink:hover, body a.linkStandard:hover, body a.linkTitle:hover, body a.underlinedLink:hover, body span.underlinedLink:hover,
-    body.profile_edit_page .DialogBodyText a:hover,
 body ._1YOt2792y012GM8bOQs0kh a:hover {
     color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 60%);
 }
@@ -5706,7 +5641,6 @@ body a._175B12uOwmeGBNcSaQFe-Z,
 body button._175B12uOwmeGBNcSaQFe-Z,
 body a._-4fVuiRLPho-,
 body button._-4fVuiRLPho-,
-body a.EYF1OQwj3TE-,
 body button.EYF1OQwj3TE- {
     color: var(--md-sys-color-on-surface-variant);
 }
@@ -5714,7 +5648,6 @@ body a._175B12uOwmeGBNcSaQFe-Z:hover,
 body button._175B12uOwmeGBNcSaQFe-Z:hover,
 body a._-4fVuiRLPho-:hover,
 body button._-4fVuiRLPho-:hover,
-body a.EYF1OQwj3TE-:hover,
 body button.EYF1OQwj3TE-:hover {
     color: var(--md-sys-color-on-surface);
 }
@@ -5745,8 +5678,7 @@ body :where(.wcV7eyn83wM-) .hwk3XNCq9Fo- {
     color: var(--md-sys-color-on-surface-variant);
 }
 body ._16jZ3HEbtaJTl80pQINN2Y a:hover,
-body .qxuaSNtrNvE- a:hover,
-body .WCG-2-OYepA- a:hover {
+body .qxuaSNtrNvE- a:hover {
     color: var(--md-sys-color-primary);
 }
 body ._1IkX8ZzZ1M29wQNN_NlGIh {
@@ -5777,7 +5709,6 @@ body ._1KU9eASfov1GnFQRbyLIdR._1u5lJbV7kBEJq4lH6V2RzL,
 body .B6Smo5P5blM-,
 body .B6Smo5P5blM-.ljhXHoxtTZY-,
 body .B6Smo5P5blM-._1u5lJbV7kBEJq4lH6V2RzL,
-body ._5fxF1NcznNc-,
 body ._5fxF1NcznNc-.VJip-I7fHp0- {
     background: var(--md-sys-color-surface-container-high);
 }
@@ -5792,8 +5723,7 @@ body .B6Smo5P5blM-:has(.khWjubQ0dGo-:focus-visible) {
     background: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-sys-color-on-surface-variant) var(--layer-action-active));
 }
 body ._2tlUAG6WNyYFlk9caIiLj5,
-body .khWjubQ0dGo-,
-body .S-0LcpbLAf8- {
+body .khWjubQ0dGo- {
     color: var(--md-sys-color-on-surface-variant);
 }
 body ._2tlUAG6WNyYFlk9caIiLj5::placeholder,
@@ -5820,27 +5750,23 @@ body .s96bjJe-F5w-:hover svg {
     color: var(--md-sys-color-on-surface);
 }
 body ._1Yo-ZsBr-KbVMyAMXEYszd,
-body ._5f3k46d-01g-,
-body .et-RRc3JMu8- {
+body ._5f3k46d-01g- {
     color: var(--md-sys-color-on-surface-variant);
     background: transparent;
 }
 body ._1Yo-ZsBr-KbVMyAMXEYszd:hover,
-body ._5f3k46d-01g-:hover,
-body .et-RRc3JMu8-:hover {
+body ._5f3k46d-01g-:hover {
     color: var(--md-sys-color-on-surface-variant);
     background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
 }
 body ._1Yo-ZsBr-KbVMyAMXEYszd:active,
-body ._5f3k46d-01g-:active,
-body .et-RRc3JMu8-:active {
+body ._5f3k46d-01g-:active {
     color: var(--md-sys-color-on-surface-variant);
     background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface-variant) var(--layer-action-active));
 }
 /* Search Container */
 body ._2GxMhpm7OC2WWXN_wjgA78,
-body .ZaHNigq8DMs-,
-body .SdFPqnbn0yI- {
+body .ZaHNigq8DMs- {
     background: var(--md-sys-color-surface-container);
 }
 body ._2GxMhpm7OC2WWXN_wjgA78 ._1XK1v4pD2FgxJn9Nxovpup ._2V9568XIc6vv9aEQ3EIVlG,
@@ -6236,52 +6162,22 @@ body .SdFPqnbn0yI- ._7gYaw-JAHLI- .OEygWxUcrLo- a.S7h-nmAfrEM-:active {
 }
 /* Advanced Search */
 body a._2Cp17yynz2h_StEQZcNnqB,
-body a.S4kluVkVsFI-,
-body a.S-0da5Ll-j0- {
+body a.S4kluVkVsFI- {
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
 }
 body a._2Cp17yynz2h_StEQZcNnqB:hover,
-body a.S4kluVkVsFI-:hover,
-body a.S-0da5Ll-j0-:hover {
+body a.S4kluVkVsFI-:hover {
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
 }
 body a._2Cp17yynz2h_StEQZcNnqB:active,
-body a.S4kluVkVsFI-:active,
-body a.S-0da5Ll-j0-:active {
+body a.S4kluVkVsFI-:active {
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
 }
 /* Main */
 /* Titles */
-body .home_title_ctn .home_title,
-body .home_section_title {
-    color: var(--md-sys-color-on-surface);
-}
-body .home_section_subtitle {
-    color: var(--md-sys-color-outline);
-}
-body .title_grid .see_more_link a.btnv6_white_transparent,
-body .title_grid .see_more_link a.btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) {
-    color: var(--md-sys-color-primary);
-    background: transparent;
-}
-body .title_grid .see_more_link a.btnv6_white_transparent:hover,
-body .title_grid .see_more_link a.btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
-    color: var(--md-sys-color-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
-}
-body .title_grid .see_more_link a.btnv6_white_transparent:active
-body .title_grid .see_more_link a.btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active {
-    color: var(--md-sys-color-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-active));
-}
-body .title_grid .see_more_link a.btnv6_white_transparent > span,
-body .title_grid .see_more_link a.btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
-    color: var(--md-sys-color-primary);
-    background: transparent;
-}
 body.v7.widestore .btn_green_steamui > span,
 body.v7.widestore .btn_green_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
     color: var(--md-sys-color-on-primary);
@@ -6331,31 +6227,18 @@ body ._3Byg6Wc4TX36gkUptUIk72.carousel__dot--selected > svg > rect {
     fill: var(--md-sys-color-primary);
 }
 /* Main Capsule */
-body .store_main_capsule,
-body .store_main_capsule .info {
+body .store_main_capsule {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container-low);
 }
 body .store_main_capsule .info .review_count {
     color: var(--md-sys-color-outline);
 }
-body .store_main_capsule .reason {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .game_review_summary {
-    color: var(--md-sys-color-error)
-}
 body .game_review_summary.mixed {
     color: var(--md-sys-color-secondary);
 }   
-body .game_review_summary.positive {
-    color: var(--md-sys-color-primary);
-}
 body .game_review_summary.no_reviews {
     color: var(--md-sys-color-on-surface-variant);
-}
-body .store_main_capsule .reason .main strong {
-    color: var(--md-sys-color-primary);
 }
 /* Chips */
 body .store_main_capsule .reason .main .tags > span,
@@ -6378,33 +6261,13 @@ body .hero_capsule .hero_tag {
     background: var(--md-sys-color-secondary-container);
 }
 /* Price */
-body .discount_block .discount_prices,
-body .discount_block.no_discount .discount_prices,
-body .discount_block_inline .discount_prices,
 body .store_capsule .discount_block.daily_deal_discount > .discount_prices,
 body .hero_capsule .discount_block_inline .discount_prices {
     background: var(--md-sys-color-surface-container-high);
     /* background: color-mix(in srgb, var(--md-sys-color-surface-container-high), transparent var(--layer-action-active)); */
 }
-body .discount_block.no_discount .discount_final_price,
 html body.v7 .discount_prices > div {
     color: var(--md-sys-color-on-surface);
-}
-html body.v7 .discount_prices .discount_original_price {
-    color: var(--md-sys-color-outline);
-}
-html body.v7 .discount_prices .discount_original_price:before {
-    border-bottom-color: var(--md-sys-color-outline);
-}
-html body .game_purchase_action_bg .discount_block .discount_prices .discount_final_price {
-    color: var(--md-sys-color-on-surface);
-}
-html body .game_purchase_action_bg .discount_block .discount_prices .discount_original_price {
-    color: var(--md-sys-color-outline);
-}
-html body .game_purchase_action_bg .discount_block .discount_prices .discount_original_price:before {
-    border-bottom-color: var(--md-sys-color-outline);
-    box-shadow: none;
 }
 /* Discounts & Events */
 body .carousel_container.spotlight .carousel_items,
@@ -6460,10 +6323,6 @@ body .home_pagecontent_ctn.featured_special_deals .home_section_title {
 }
 body .home_pagecontent_ctn.featured_special_deals .home_section_subtitle {
     color: var(--md-sys-color-on-secondary-container);
-}
-/* Your Wishlist / DLC for Your Games */
-body .home_discount_games_ctn {
-    background: var(--md-sys-color-surface-container-low);
 }
 /* Top New Releases */
 body .top_new_releases_carousel_bg {
@@ -6581,17 +6440,10 @@ body .lX3GvxrkYaEqKJRpIhPsk {
     background: var(--md-sys-color-secondary);
 }
 /* Because You Played ... */
-body .sale_capsule .capsule_image_ctn,
-body .sale_capsule .sale_capsule_image_ctn,
-body .sale_capsule .deep_dive_key_tags {
+body .sale_capsule .sale_capsule_image_ctn {
     background: var(--md-sys-color-surface-container-low);
 }
-body .sale_capsule .deep_dive_key_tags .deep_dive_tag {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .curator_capsule_ctn,
-body .creator_capsule_ctn {
+body .curator_capsule_ctn {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-low);
 }
@@ -6603,37 +6455,10 @@ body .creator_capsule_ctn .curator_capsule_link:hover,
 body .curator_capsule_ctn .curator_capsule_link:hover {
     color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
 }
-body .creator_capsule_ctn .creator_actions .creator_follow_btn:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .creator_capsule_ctn .creator_actions .creator_follow_btn:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
-body .creator_capsule_ctn .creator_actions .creator_follow_btn:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-}
-body .creator_capsule_ctn .creator_actions .creator_follow_btn.following:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
-    color: var(--md-sys-color-on-secondary);
-    background: var(--md-sys-color-secondary);
-}
-body .creator_capsule_ctn .creator_actions .creator_follow_btn.following:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
-    color: var(--md-sys-color-on-secondary);
-    background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-hover));
-}
-body .creator_capsule_ctn .creator_actions .creator_follow_btn.following:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active > span {
-    color: var(--md-sys-color-on-secondary);
-    background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-active));
-}
 html body.v6 h3 {
     color: var(--md-sys-color-on-surface);
 }
 /* Browse by Category */
-body .content_hub_carousel_ctn .content_hub_capsule_ctn {
-    border-radius: var(--corner-radius-medium);
-}
 body .content_hub_capsule_ctn:nth-child(5n+1) {
     --md-card-secondary-container: #ffdad4;
     --md-card-on-secondary-container: #73342b;
@@ -6654,24 +6479,10 @@ body .content_hub_capsule_ctn:nth-child(5n+5) {
     --md-card-secondary-container: #e8def8;
     --md-card-on-secondary-container: #4a4458;
 }
-body .content_hub_capsule_ctn .label {
-    color: var(--md-card-on-secondary-container, var(--md-sys-color-on-secondary-container));
-    background: var(--md-card-secondary-container, var(--md-sys-color-secondary-container));
-}
-body .content_hub_carousel_ctn .home_section_title {
-    color: var(--md-sys-color-on-surface);
-}
 /* The Community Recommends */
-body .community_recommendation_app,
 body .community_recommendation_app > .right_col {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-low);
-}
-body .community_recommendation_app .app_name {
-    color: var(--md-sys-color-on-surface);
-}
-body .community_recommendation_app .review_box .content {
-    color: var(--md-sys-color-on-surface-variant);
 }
 body .community_recommendations_block > .review_box .view_more a {
     color: var(--md-sys-color-primary);
@@ -6704,87 +6515,12 @@ body .curator_giant_capsule .curator_block .blurb > span, .curator_giant_capsule
 /* body .apps_recommended_by_curators {
     background: var(--md-sys-color-surface-container-low);
 } */
-/* Recently Updated */
-body .sale_capsule .recently_updated_desc {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-low);
-}
 /* Trending Among Friends */
 body .sale_capsule .friends_container {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-low);
 }
 /* Popular New Releases */
-body .home_tab_bg_ctn {
-    border: none;
-    background: var(--md-sys-color-surface-container-lowest);
-}
-body .home_tab_button {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .home_tab_button:hover:not( .active ) {
-    color: var(--md-sys-color-on-surface);
-}
-body .home_tab_button.active {
-    color: var(--md-sys-color-primary);
-    border-color: var(--md-sys-color-primary);
-}
-body .tab_row_item {
-    background: color-mix(in srgb, var(--md-sys-color-surface-container-low), var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
-body .tab_row_item.focus {
-    background: color-mix(in srgb, var(--md-sys-color-surface-container-low), var(--md-sys-color-on-surface) var(--layer-action-active));
-}
-body .tab_row_item .discount_block .discount_prices,
-body .tab_row_item .discount_block.no_discount .discount_prices,
-body .tab_row_item .discount_block_inline .discount_prices {
-    background: transparent;
-}
-body .tab_item_title {
-    color: var(--md-sys-color-on-surface);
-}
-body .tab_item_tags {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .tab_item_release_date {
-    color: var(--md-sys-color-outline);
-}
-body .see_more_link {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .see_more_link .btnv6_white_transparent,
-body .see_more_link .btnv6_white_transparent > span,
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active),
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
-    color: var(--md-sys-color-primary);
-    background: transparent;
-}
-body .see_more_link .btnv6_white_transparent:hover,
-body .see_more_link .btnv6_white_transparent:hover > span,
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
-    color: var(--md-sys-color-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
-}
-body .see_more_link .btnv6_white_transparent:active,
-body .see_more_link .btnv6_white_transparent:active > span,
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active,
-body .see_more_link .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active > span {
-    color: var(--md-sys-color-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-active));
-}
-body .home_tabs_sections .tab_content_items {
-    background: var(--md-sys-color-surface-container-low);
-}
-body .tab_preview {
-    background: var(--md-sys-color-surface-container-low);
-}
-body .tab_title {
-    color: var(--md-sys-color-on-surface);
-}
-body .tab_review_summary {
-    color: var(--md-sys-color-on-surface-variant);
-}
 body .tab_preview .screenshot.empty {
     color: var(--md-sys-color-outline);
     background: var(--md-sys-color-surface-container-lowest);
@@ -6792,54 +6528,8 @@ body .tab_preview .screenshot.empty {
 body .game_review_summary.no_reviews, .game_review_summary.not_enough_reviews {
     color: var(--md-sys-color-outline);
 }
-/* Content More */
-html body #content_more h2 .header_inline {
-    color: var(--md-sys-color-outline);
-}
-html body #content_more h2 a {
-    color: var(--md-sys-color-primary);
-}
-html body #content_more h2 a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-html body.v7 h2:not(.BB_Header2).single_title {
-    color: var(--md-sys-color-on-surface);
-}
-html body.v7 h2:not(.BB_Header2), .home_content_reason {
-    color: var(--md-sys-color-outline);
-}
-html body.v7 h2:not(.BB_Header2), .home_content_reason a {
-    color: var(--md-sys-color-on-surface-variant);
-}
-html body.v7 h2:not(.BB_Header2), .home_content_reason a:hover {
-    color: var(--md-sys-color-primary);
-}
-body #content_more .home_content.single {
-    background: var(--md-sys-color-surface-container-low);
-}
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active),
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active) > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-    border-style: none;
-}
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-    border-style: none;
-}
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active,
-body .home_content .btnv6_white_transparent:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active > span {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-    border-style: none;
-}
 /* - GAME PAGE - */
 /* Plugins Support / SteamDB */
-body .glance_ctn_responsive_left .user_reviews a .steamdb_rating.steamdb_rating_good {
-    color: var(--md-sys-color-primary) !important;
-}
 body .glance_ctn_responsive_left .user_reviews a .steamdb_rating.steamdb_rating_average {
     color: var(--md-sys-color-secondary) !important;
 }
@@ -6848,9 +6538,6 @@ body .glance_ctn_responsive_left .user_reviews a .steamdb_rating.steamdb_rating_
 }
 body .glance_ctn_responsive_left .user_reviews a .steamdb_rating.steamdb_rating_white {
     color: var(--md-sys-color-outline) !important;
-}
-body .glance_ctn_responsive_left .user_reviews a:hover .steamdb_rating.steamdb_rating_good {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%) !important;
 }
 body .glance_ctn_responsive_left .user_reviews a:hover .steamdb_rating.steamdb_rating_average {
     color: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-surface) 50%) !important;
@@ -6861,130 +6548,14 @@ body .glance_ctn_responsive_left .user_reviews a:hover .steamdb_rating.steamdb_r
 body .glance_ctn_responsive_left .user_reviews a:hover .steamdb_rating.steamdb_rating_white {
     color: color-mix(in srgb, var(--md-sys-color-outline), var(--md-sys-color-on-surface) 50%) !important;
 }
-body .steamdb_stats_grid {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .steamdb_stats_grid .steamdb_stats_number {
-    color: var(--md-sys-color-primary);
-}
 body .steamdb_prices {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-low);
 }
-body .steamdb_prices:hover {
-    background: color-mix(in srgb, var(--md-sys-color-surface-container-low), var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
-body .steamdb_prices .steamdb_prices_top,
-body .steamdb_prices .steamdb_prices_top:hover {
+body .steamdb_prices .steamdb_prices_top {
     color: var(--md-sys-color-on-surface-variant);
 }
-body .steamdb_prices .steamdb_prices_bottom,
-body .steamdb_prices:hover .steamdb_prices_bottom {
-    color: var(--md-sys-color-outline);
-}
-body .game_area_purchase_game a.steamdb_link,
-html.responsive body .game_area_purchase_game a.steamdb_link {
-    color: var(--md-sys-color-on-secondary-container) !important;
-    background: var(--md-sys-color-secondary-container) !important;
-}
-body .game_area_purchase_game a.steamdb_link.btn_black:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-html.responsive body .game_area_purchase_game a.steamdb_link.btn_black:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
-    color: var(--md-sys-color-on-secondary-container) !important;
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover)) !important;
-}
-body .newmodal {
-    background: var(--md-sys-color-surface-container);
-}
-body .newmodal_header .title_text {
-    color: var(--md-sys-color-on-surface);
-}
-body .newmodal_content {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .newmodal .btn_grey_steamui {
-    color: var(--md-sys-color-on-primary);
-    background: var(--md-sys-color-primary);
-}
-body .newmodal .btn_grey_steamui:hover {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-body .newmodal .btn_grey_steamui:active {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
-}
-/* Background */
-html body.v6.game_bg,
-body .game_page_background_ctn {
-    background: var(--md-sys-color-surface);
-}
-html body #game_highlights {
-    background: var(--md-sys-color-surface-container-low);
-}
-/* Titles */
-body .apphub_AppName {
-    color: var(--md-sys-color-on-surface);
-}
-body .game_description_snippet,
-body .glance_ctn .release_date .date, .glance_ctn .responsive_reviewdesc {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .glance_details {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .glance_details a {
-    color: var(--md-sys-color-primary);
-}
-body .glance_details a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-html body .glance_ctn .user_reviews,
-body .glance_ctn .dev_row .subtitle,
-body .glance_ctn .release_date .subtitle,
-body .glance_ctn .user_reviews .title,
-body .glance_ctn_responsive_left .user_reviews a .responsive_hidden,
-body .glance_ctn_responsive_left .dev_row a.date > span, 
-html body.widestore .glance_ctn .user_reviews {
-    color: var(--md-sys-color-outline);
-}
-body .glance_ctn_responsive_left .user_reviews a .game_review_summary {
-    color: var(--md-sys-color-error);
-}
-body .glance_ctn_responsive_left .user_reviews a:hover .game_review_summary {
-    color: color-mix(in srgb, var(--md-sys-color-error), var(--md-sys-color-on-surface) 50%);
-}
-body .glance_ctn_responsive_left .user_reviews a .game_review_summary.mixed {
-    color: var(--md-sys-color-secondary);
-}
-body .glance_ctn_responsive_left .user_reviews a:hover .game_review_summary.mixed {
-    color: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-surface) 50%);
-}
-body .glance_ctn_responsive_left .user_reviews a .game_review_summary.positive,
-body .glance_ctn_responsive_left .dev_row a {
-    color: var(--md-sys-color-primary);
-}
-body .glance_ctn_responsive_left .user_reviews a:hover .game_review_summary.positive,
-body .glance_ctn_responsive_left .dev_row a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body .glance_ctn_responsive_left .user_reviews a .game_review_summary.not_enough_reviews {
-    color: var(--md-sys-color-outline);
-}
-body .glance_ctn_responsive_left .user_reviews a:hover .game_review_summary.not_enough_reviews {
-    color: color-mix(in srgb, var(--md-sys-color-outline), var(--md-sys-color-on-surface) 50%);
-}
-body .glance_ctn .more_btn {
-    color: var(--md-sys-color-on-primary);
-    background: var(--md-sys-color-primary);
-}
-body .glance_ctn .more_btn:hover {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-body .glance_ctn .more_btn:active {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
-}
+
 body ._1i4ygMVdcBqF0ARYxp_tk5,
 body ._3KpVJvYK0Kg4JlezHipbO- {
     color: var(--md-sys-color-on-surface-variant);
@@ -7025,22 +6596,15 @@ body ._1DvsO7ezbpz3pIVBWOLOzF .IJs3gGlk7XiekF90xqQtx,
 body ._2Z-YccLz9coJD6SBV13Fya ._2SBCUqLfy4PgWdonAHX_fR {
     background: var(--md-sys-color-surface-container-lowest);
 }
-body .glance_details img:hover {
-    border-color: var(--md-sys-color-primary);
-}
 /* Buttons */
-body.app .btnv6_blue_hoverfade,
 body.app .queue_btn_menu > .queue_menu_arrow {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
 }
-body.app .btnv6_blue_hoverfade:hover,
-body.app .btnv6_blue_hoverfade:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
 body.app .queue_btn_menu > .queue_menu_arrow:hover {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
 }
-body.app .btnv6_blue_hoverfade:active,
 body.app .queue_btn_menu > .queue_menu_arrow:active {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
@@ -7052,17 +6616,14 @@ body.app .btnv6_blue_hoverfade:active > span,
 body.app .queue_btn_menu > .queue_menu_arrow > span {
     color: var(--md-sys-color-on-secondary-container);
 }
-body.app #queueActionsCtn > div .btnv6_blue_hoverfade:has(img[src*="ico_selected.png"]),
 body.app #queueActionsCtn > div:has(.btnv6_blue_hoverfade:not([style="display: none;"]) img[src*="ico_selected.png"]) .queue_btn_menu > .queue_menu_arrow {
     color: var(--md-sys-color-on-secondary);
     background: var(--md-sys-color-secondary);
 }
-body.app #queueActionsCtn > div .btnv6_blue_hoverfade:has(img[src*="ico_selected.png"]):not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
 body.app #queueActionsCtn > div:has(.btnv6_blue_hoverfade:not([style="display: none;"]) img[src*="ico_selected.png"]) .queue_btn_menu > .queue_menu_arrow:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
     color: var(--md-sys-color-on-secondary);
     background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-hover));
 }
-body.app #queueActionsCtn > div .btnv6_blue_hoverfade:has(img[src*="ico_selected.png"]):not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active,
 body.app #queueActionsCtn > div:has(.btnv6_blue_hoverfade:not([style="display: none;"]) img[src*="ico_selected.png"]) .queue_btn_menu > .queue_menu_arrow:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active {
     color: var(--md-sys-color-on-secondary);
     background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-active));
@@ -7079,22 +6640,6 @@ body.app .btnv6_blue_hoverfade i.arrow_next,
 body.app #queueActionsCtn > div .btnv6_blue_hoverfade > span > img {
     filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0)) grayscale(1);
 } */
-/* Chips */
-body .glance_tags_label {
-    color: var(--md-sys-color-outline);
-}
-body .glance_tags_ctn .app_tag {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .glance_tags_ctn .app_tag:hover {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
-body .glance_tags_ctn .app_tag:active {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-}
 /* Banner */
 body .saleEventBannerLink,
 body .saleEventBannerStyle {
@@ -7102,21 +6647,6 @@ body .saleEventBannerStyle {
 }
 body #package_header_container {
     background: var(--md-sys-color-surface-container-low);
-}
-body .game_area_soundtrack_bubble,
-body .game_area_dlc_bubble {
-    color: var(--md-sys-color-on-tertiary-container);
-    background: var(--md-sys-color-tertiary-container);
-}
-body .game_area_soundtrack_bubble h1,
-body .game_area_soundtrack_bubble p,
-body .game_area_soundtrack_bubble p a,
-body .game_area_dlc_bubble a {
-    color: var(--md-sys-color-on-tertiary-container);
-}
-body .game_area_soundtrack_bubble p a:hover,
-body .game_area_dlc_bubble a:hover {
-    color: var(--md-sys-color-on-surface);
 }
 body .game_area_comingsoon {
     color: var(--md-sys-color-on-secondary-container);
@@ -7181,10 +6711,6 @@ body .ZpjLn9D4rTIVnM4axYSoG ._2Ose8zPg3MlKQQeG9nwv24 {
     background: var(--md-sys-color-surface-container-lowest);
 }
 /* Queue */
-html body .queue_ctn,
-html body.widestore .queue_ctn {
-    background: var(--md-sys-color-surface-container-low);
-}
 body .btn_next_in_queue,
 body .next_in_queue_content {
     color: var(--md-sys-color-on-tertiary);
@@ -7211,8 +6737,7 @@ body .queue_controls_description {
 body .queue_ctn .queue_reason_description {
     color: var(--md-sys-color-outline);
 }
-body .queue_ctn .queue_reason_description a,
-body .queue_ctn a {
+body .queue_ctn .queue_reason_description a {
     color: var(--md-sys-color-on-surface-variant);
 }
 body .queue_ctn .queue_reason_description a:hover,
@@ -7223,24 +6748,10 @@ body .queue_ctn a:hover {
 body .rightcol.game_meta_data .block.recommendation_noinfo {
     color: var(--md-sys-color-outline);
 }
-body .rightcol.game_meta_data .action_btn {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .rightcol.game_meta_data .action_btn:hover {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
-body .rightcol.game_meta_data .action_btn:active {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-}
-body .rightcol.game_meta_data .block,
 body .lqD2vDqW515szC9Dt3o8c,
 html.DesktopUI body .lqD2vDqW515szC9Dt3o8c {
     background: var(--md-sys-color-surface-container-low);
 }
-body .rightcol.game_meta_data .block.heading,
 body .lqD2vDqW515szC9Dt3o8c,
 html.DesktopUI body .lqD2vDqW515szC9Dt3o8c ._1HTEiDPVrmM0RUnp3DzkXW {
     color: var(--md-sys-color-on-surface);
@@ -7265,10 +6776,7 @@ body [data-featuretarget="parentappwidget"] .tool-tip-source > div:not([style]):
 body [data-featuretarget="parentappwidget"] div:has(> .StoreSalePriceWidgetContainer) {
     background: var(--md-sys-color-surface-container-lowest);
 }
-body .friend_blocks_twoxtwo .friend_block_holder:hover {
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
-body .block.recommendation_reasons, .block.recommendation_reasons p {
+body .block.recommendation_reasons {
     color: var(--md-sys-color-on-surface-variant);
 }
 body .block.recommendation_reasons .similar_recent_apps_container > a {
@@ -7279,27 +6787,6 @@ body .block.recommendation_reasons a {
 }
 body .block.recommendation_reasons a:hover {
     color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body .game_area_details_specs_ctn {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body a.game_area_details_specs_ctn:hover {
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
-body a.game_area_details_specs_ctn:active {
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-}
-body a.game_area_details_specs_ctn .label,
-body a.game_area_details_specs_ctn:hover .label {
-    color: var(--md-sys-color-on-secondary-container);
-}
-body .game_area_details_specs_ctn .label,
-body a.game_area_details_specs_ctn:hover .label {
-    background: unset;
-}
-body .game_area_details_specs_ctn .label {
-    color: color-mix(in srgb, var(--md-sys-color-on-secondary-container), var(--md-sys-color-outline) var(--layer-action-active));
 }
 body ._3sRe2CGQBgablPBz9Bc9c2,
 body ._3sRe2CGQBgablPBz9Bc9c2:hover, 
@@ -7380,20 +6867,6 @@ body :hover>._3KAysk4dlhWETa6ixz7V2j {
     color: var(--md-sys-color-on-surface-variant);
     background: unset;
 }
-body .anticheat_nonkernel_notice {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .anticheat_name {
-    color: color-mix(in srgb, var(--md-sys-color-on-secondary-container), var(--md-sys-color-on-surface) var(--layer-action-active));
-}
-body .anticheat_uninstalls {
-    color: color-mix(in srgb, var(--md-sys-color-on-secondary-container), var(--md-sys-color-on-surface) 50%);
-}
-body .DRM_notice {
-    color: var(--md-sys-color-on-error-container);
-    background: var(--md-sys-color-error-container);
-}
 body .DRM_notice .anticheat_name {
     color: color-mix(in srgb, var(--md-sys-color-on-error-container), var(--md-sys-color-on-surface) var(--layer-action-active));
 }
@@ -7406,22 +6879,6 @@ body .DRM_notice a {
 body .DRM_notice a:hover {
     color: var(--md-sys-color-on-surface);
 }
-body .block .block_title {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .game_language_options th,
-body .game_language_options td {
-    color: var(--md-sys-color-outline);
-}
-body .game_language_options td span {
-    color: var(--md-sys-color-primary);
-}
-body .all_languages {
-    color: var(--md-sys-color-primary);
-}
-body .all_languages:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
 body .shared_game_rating .game_rating_title {
     color: var(--md-sys-color-on-surface); 
 }
@@ -7430,9 +6887,6 @@ body .shared_game_rating p.descriptorText {
 }
 body .shared_game_rating {
     color: var(--md-sys-color-on-surface-variant);
-}
-body .game_rating_area {
-    background: var(--md-sys-color-surface-container-high);
 }
 body #game_area_media_list a.linkbar {
     color: var(--md-sys-color-on-secondary-container);
@@ -7452,17 +6906,9 @@ body .game_details {
 body .block .block_content_inner p {
     color: var(--md-sys-color-on-surface-variant);
 }
-body .game_details b {
-    color: var(--md-sys-color-outline);
-}
-body .page_content_ctn h4 {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .details_block a,
 body .block .block_content_inner p a {
     color: var(--md-sys-color-primary);
 }
-body .details_block a:hover,
 body .block .block_content_inner p a:hover {
     color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
 }
@@ -7470,16 +6916,6 @@ body .block .details_block a.linkbar {
     color: var(--md-sys-color-on-surface-variant);
     background: transparent;
     border: 1px solid var(--md-sys-color-outline-variant);
-}
-body .block .details_block a.linkbar:hover {
-    color: var(--md-sys-color-on-surface-variant);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
-}
-body .block .details_block div.linkbar {
-    color: var(--md-sys-color-on-surface-variant);
-    background: transparent;
-    border: 1px solid var(--md-sys-color-outline-variant);
-    opacity: 50%;
 }
 body .approvetxn_license_box_title {
     color: var(--md-sys-color-on-surface-variant);
@@ -7505,24 +6941,15 @@ body .review_steam_account_name {
 body .review_payment_method_label {
     color: var(--md-sys-color-on-surface-variant);
 }
-body .checkout_no_refund_warning,
-body .checkout_no_refund_warning a {
-    color: var(--md-sys-color-error);
-}
-body .checkout_no_refund_warning a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-error), var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
 body .linkbar > svg {
     fill: var(--md-sys-color-on-surface-variant);
 }
 body a.communitylink_achievement.communitylink_achivement_plusmore,
-body a.communitylink_points_shop_item.communitylink_achivement_plusmore,
 body .lqD2vDqW515szC9Dt3o8c ._1i6AhxSEgz1FAUyiEt1Xsk {
     color: var(--md-sys-color-primary-fixed);
     background: var(--md-sys-color-on-primary-fixed);
 }
 body a.communitylink_achievement.communitylink_achivement_plusmore:hover,
-body a.communitylink_points_shop_item.communitylink_achivement_plusmore:hover,
 body .lqD2vDqW515szC9Dt3o8c ._1i6AhxSEgz1FAUyiEt1Xsk:hover,
 body .lqD2vDqW515szC9Dt3o8c ._2773Feh3LQ2SD5dtpRj6hJ:hover ._1i6AhxSEgz1FAUyiEt1Xsk {
     color: var(--md-sys-color-primary-fixed);
@@ -7536,13 +6963,6 @@ body .lqD2vDqW515szC9Dt3o8c ._2773Feh3LQ2SD5dtpRj6hJ:hover .pge6cRE3xuT4D-kvcijJ
     color: var(--md-sys-color-primary-fixed);
 }
 
-body #game_area_metascore .metacritic,
-body #game_area_metascore a {
-    color: var(--md-sys-color-on-surface);
-}
-body #game_area_metascore a:hover {
-    color: var(--md-sys-color-primary);
-}
 
 html body.v6 .game_area_already_owned.page_content {
     color: var(--md-sys-color-on-primary-container);
@@ -7552,22 +6972,8 @@ html body.v6 .game_area_already_owned .ds_flag {
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
 }
-body .steamdb_already_in_library_link:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-html body.widestore .game_area_play_stats,
-html body .game_area_play_stats {
-    background: var(--md-sys-color-surface-container-low);
-}
-body .hours_played {
-    color: var(--md-sys-color-outline);
-}
-body #review_create h2,
 body .reviewDate {
     color: var(--md-sys-color-on-surface);
-}
-body #review_create p {
-    color: var(--md-sys-color-on-surface-variant);
 }
 body #review_create a {
     color: var(--md-sys-color-on-surface);
@@ -7575,102 +6981,30 @@ body #review_create a {
 body #review_create a:hover {
     color: var(--md-sys-color-primary);
 }
-/* TEMP I GUESS */
-body .queue_and_playtime > #review_container,
-body .queue_and_playtime > #recommendation_success {
-    background: var(--md-sys-color-surface-container-low);
-}
 /* --- */
 body .mature_content_notice {
     color: var(--md-sys-color-on-error-container);
     background: var(--md-sys-color-error-container);
 }
-body .game_area_play_stats .btnv6_lightblue_blue,
-body #review_container .btnv6_lightblue_blue,
-body #recommendation_success .btnv6_lightblue_blue {
-    color: var(--md-sys-color-on-primary);
-    background: var(--md-sys-color-primary);
-}
-body .game_area_play_stats .btnv6_lightblue_blue > span,
-body #review_container .btnv6_lightblue_blue > span,
-body #recommendation_success .btnv6_lightblue_blue > span {
-    color: var(--md-sys-color-on-primary);
-}
-body .game_area_play_stats .btnv6_lightblue_blue:hover,
-body .game_area_play_stats .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-body #review_container .btnv6_lightblue_blue:hover,
-body #review_container .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
-body #recommendation_success .btnv6_lightblue_blue:hover,
-body #recommendation_success .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-body .game_area_play_stats .btnv6_lightblue_blue:hover > span,
-body .game_area_play_stats .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span,
-body #review_container .btnv6_lightblue_blue:hover > span,
-body #review_container .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span,
-body #recommendation_success .btnv6_lightblue_blue:hover > span,
-body #recommendation_success .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
-    color: var(--md-sys-color-on-primary);
-}
-body .game_area_play_stats .btnv6_lightblue_blue:active,
-body #review_container .btnv6_lightblue_blue:active,
-body #recommendation_success .btnv6_lightblue_blue:active {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
-}
-body .game_area_play_stats .btnv6_lightblue_blue:active > span,
-body #review_container .btnv6_lightblue_blue:active > span,
-body #recommendation_success .btnv6_lightblue_blue:active > span {
-    color: var(--md-sys-color-on-primary);
-}
 body .recommendation_area .reviewPostedDescription,
 body #recommendation_success .review_box {
     color: var(--md-sys-color-outline);
 }
-html body .review_controls,
-html body.widestore .review_controls {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-high);
-}
-html body #review_create .review_controls a {
-    color: var(--md-sys-color-outline);
-}
-html body #review_create .review_controls a:hover {
-    color: var(--md-sys-color-on-surface);
-}
-html body #review_create .review_controls .formattinghelp a {
-    color: var(--md-sys-color-primary);
-}
-html body #review_create .review_controls .formattinghelp a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body #review_create .content .controls .dselect_container button.trigger,
 body #review_create .content .controls .dselect_container button.activetrigger {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
 }
-body #review_create .content .controls .dselect_container button.trigger:hover,
 body #review_create .content .controls .dselect_container button.activetrigger:hover {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
 }
-body #review_create .content .controls .dselect_container button.trigger:active,
 body #review_create .content .controls .dselect_container button.activetrigger:active {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
 }
-body .review_control_didyouenjoy {
-    color: var(--md-sys-color-on-surface);
-}
-body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active {
-    color: var(--md-sys-color-on-secondary);
-    background: var(--md-sys-color-secondary);
-}
 body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active > span {
     color: var(--md-sys-color-on-secondary);
 }
-body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:hover,
 body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
     color: var(--md-sys-color-on-secondary);
     background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-hover));
@@ -7679,77 +7013,8 @@ body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:hover > span,
 body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
     color: var(--md-sys-color-on-secondary);
 }
-body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:active {
-    color: var(--md-sys-color-on-secondary);
-    background: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-secondary) var(--layer-action-active));
-}
 body .review_create_vote_controls .btnv6_blue_hoverfade.btn_active:active > span {
     color: var(--md-sys-color-on-secondary);
-}
-body #review_create .input_box {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-variant);
-    border-bottom: 2px solid var(--md-sys-color-on-surface);
-}
-body #review_create .input_box:focus-visible {
-    border-color: var(--md-sys-color-primary);
-}
-body .game_area_purchase_game h1,
-body .game_area_offsite_purchase h1,
-body .game_area_purchase_game h2.title.title {
-    color: var(--md-sys-color-on-surface);
-}
-body .game_area_purchase_game p.package_contents a,
-body .game_area_offsite_purchase p.package_contents a {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .game_area_purchase_game p.package_contents .package_contents_show_more a {
-    color: var(--md-sys-color-on-surface);
-}
-body .game_area_purchase_game p.package_contents .package_contents_show_more a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body .game_area_purchase_game p.package_contents,
-body .game_area_offsite_purchase p.package_contents {
-    color: var(--md-sys-color-outline);
-}
-body .game_area_purchase a {
-    color: var(--md-sys-color-primary);
-}
-body .game_area_purchase a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body .bundle_label .bundle_label_tooltip {
-    color: var(--md-sys-color-outline);
-}
-body .bundle_label {
-    color: var(--md-sys-color-primary);
-}
-body .bundle_contents_preview,
-body .game_area_purchase_game div.package_contents_capsules_ctn {
-    background: var(--md-sys-color-surface-container-lowest);
-}
-body .game_area_purchase_game b,
-body .game_area_offsite_purchase b {
-    color: var(--md-sys-color-primary);
-}
-body .game_area_purchase_game.demo_above_purchase {
-    color: var(--md-sys-color-on-primary-container);
-    background: var(--md-sys-color-primary-container);
-}
-body .game_area_purchase_game.demo_above_purchase h1,
-body .game_area_purchase_game.demo_above_purchase h2.title.title,
-body .game_area_purchase_game.demo_above_purchase span {
-    color: var(--md-sys-color-on-primary-container);
-}
-body .game_area_purchase_game.demo_above_purchase a.steamdb_link span {
-    color: inherit;
-}
-body .game_area_purchase_game.demo_above_purchase a {
-    color: var(--md-sys-color-primary);
-}
-body .game_area_purchase_game.demo_above_purchase a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
 }
 body div.early_access_banner {
     background: var(--md-sys-color-tertiary-container);
@@ -7790,47 +7055,33 @@ body div.early_access_header .devnotes .morebutton:hover {
 }
 
 body .game_purchase_options_editions_header_compare_button,
-body .leftcol h2 span.note,
-body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs,
-body .game_description_column .block .block_header .right a {
+body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs {
     border-style: none;
     color: var(--md-sys-color-primary);
     background: transparent;
 }
 body .game_purchase_options_editions_header_compare_button:hover,
-body .leftcol h2 span.note:hover,
-body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs:hover,
-body .game_description_column .block .block_header .right a:hover {
+body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs:hover {
     border-style: none;
     color: var(--md-sys-color-primary);
     background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
 }
 body .game_purchase_options_editions_header_compare_button:active,
-body .leftcol h2 span.note:active,
-body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs:active,
-body .game_description_column .block .block_header .right a:active {
+body ._2Jd3MGaOu0C9Ydswf8Q4Tn h2 ._3n8swQFM3I_ARVM_5bPhAs:active {
     color: var(--md-sys-color-primary);
     background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-active));
-}
-body h2 .note em {
-    color: var(--md-sys-color-outline);
 }
 body span.platform_img {
     fill: currentColor;
     color: var(--md-sys-color-on-surface-variant);
 }
 body span.platform_img,
-body .steamdb_prices img,
 body .dselect_container button.trigger::after,
 body .dselect_container button.activetrigger::after,
 body .game_area_details_specs_ctn .icon img,
 body .btn_steamdb .ico16,
 body .steamdb_stats_logo > img {
     filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0));
-}
-body .game_area_purchase_game {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-low);
 }
 body .game_area_purchase_game.free_weekend {
     color: var(--md-sys-color-on-secondary-container);
@@ -7846,28 +7097,12 @@ body .game_purchase_options_editions_header_title,
 body .leftcol h2:not(.BB_Header2) {
     color: var(--md-sys-color-on-surface);
 }
-body .leftcol .game_area_description a {
-    color: var(--md-sys-color-primary);
-}
-body .leftcol .game_area_description a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
-}
-body .discount_original_price,
-body .game_purchase_action .game_purchase_price {
-    color: var(--md-sys-color-outline);
-}
 body .game_area_purchase_game_dropdown_selection {
     color: var(--md-sys-color-on-surface-variant);
 }
-body .discount_original_price:before {
-    border-color: var(--md-sys-color-outline);
-}
-body .game_purchase_discount_countdown,
 body .game_purchase_discount_quantity {
     color: var(--md-sys-color-primary);
 }
-body .game_purchase_action_bg,
-body .game_purchase_action .game_purchase_price,
 body .game_area_purchase_game_dropdown_selection {
     background: var(--md-sys-color-surface-container-lowest);
 }
@@ -7888,21 +7123,15 @@ body .game_area_purchase_game_dropdown_menu_items_container tr:hover {
 body .game_area_purchase_game_dropdown_menu_item_savings {
     color: var(--md-sys-color-primary);
 }
-body .game_area_dlc_row,
-body .game_area_dlc_row.odd,
 body .game_area_dlc_row.even {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-variant);
 }
-body .game_area_dlc_row:hover,
-body .game_area_dlc_row.even:hover,
-body .game_area_dlc_row.odd:hover {
+body .game_area_dlc_row.even:hover {
     color: var(--md-sys-color-on-surface-variant);
     background: color-mix(in srgb, var(--md-sys-color-surface-variant), var(--md-sys-color-on-surface) var(--layer-action-hover));
 }
-body .game_area_dlc_row:active,
-body .game_area_dlc_row.even:active,
-body .game_area_dlc_row.odd:active {
+body .game_area_dlc_row.even:active {
     color: var(--md-sys-color-on-surface-variant);
     background: color-mix(in srgb, var(--md-sys-color-surface-variant), var(--md-sys-color-on-surface) var(--layer-action-active));
 }
@@ -7927,16 +7156,13 @@ body #dlc_footer #dlc_show_all_link:hover {
 body #dlc_footer div.dlc_footer_element {
     color: var(--md-sys-color-outline)
 }
-body .btn_addtocart .btn_green_steamui,
 body .btn_addtocart .btn_green_steamui > span,
 body .wishlist_add_reminder .btn_green_steamui,
 body .wishlist_add_reminder .btn_green_steamui > span {
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
 }
-body .btn_addtocart .btn_green_steamui:hover,
 body .btn_addtocart .btn_green_steamui:hover > span,
-body .btn_addtocart .btn_green_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
 body .btn_addtocart .btn_green_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span,
 body .wishlist_add_reminder .btn_green_steamui:hover,
 body .wishlist_add_reminder .btn_green_steamui:hover > span,
@@ -7945,47 +7171,30 @@ body .wishlist_add_reminder .btn_green_steamui:not(.btn_disabled):not(:disabled)
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
 }
-body .btn_addtocart .btn_green_steamui:active,
 body .btn_addtocart .btn_green_steamui:active > span,
 body .wishlist_add_reminder .btn_green_steamui:active,
 body .wishlist_add_reminder .btn_green_steamui:active > span {
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
 }
-body .btn_addtocart .btn_blue_steamui,
 body .btn_addtocart .btn_blue_steamui > span {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
 }
-body .btn_addtocart .btn_blue_steamui:hover,
 body .btn_addtocart .btn_blue_steamui:hover > span,
-body .btn_addtocart .btn_blue_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover,
 body .btn_addtocart .btn_blue_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
 }
-body .btn_addtocart .btn_blue_steamui:active,
 body .btn_addtocart .btn_blue_steamui:active > span {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
-}
-html body .steam_curator_recommendation {
-    color: var(--md-sys-color-on-surface);
-}
-body.widestore .steam_curator_recommendation {
-    color: var(--md-sys-color-on-surface);
-}
-body .steam_curator_followed_text {
-    color: var(--md-sys-color-primary);
 }
 body .game_description_column {
     color: var(--md-sys-color-on-surface-variant);
 }
 html body.v6 .game_area_description h2.bb_tag {
     color: var(--md-sys-color-primary);
-}
-body .game_area_description ul {
-    color: var(--md-sys-color-outline);
 }
 body .music_album_track_listing_table {
     color: var(--md-sys-color-on-secondary-container);
@@ -7996,30 +7205,21 @@ body .music_album_track_ctn {
 body .music_album_track_ctn:nth-child(2n) {
     background: var(--md-sys-color-secondary-container);
 }
-body .sysreq_tabs,
 body .discselect_tabs {
     background: unset;
 }
-body .sysreq_tab,
 body .discselect_tab {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-low);
 }
-body .sysreq_tab:hover,
 body .discselect_tab:hover {
     color: var(--md-sys-color-on-surface-variant);
     background: color-mix(in srgb, var(--md-sys-color-surface-container-low), var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
 }
-body .sysreq_tab.active,
 body .discselect_tab.active{
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
 }
-body .game_area_sys_req_leftCol,
-body .game_area_sys_req_rightCol {
-    background: var(--md-sys-color-surface-container-low);
-}
-html body.widestore .game_area_sys_req strong,
 html body.widestore .album_metadata_chunk_name {
     color: var(--md-sys-color-outline);
 }
@@ -8079,18 +7279,7 @@ body .ENbI1gFgvIca6HSKAbfiJ {
 body ._2BWwVF5N-3fDuJRblB6gHb, ._11JXznGoylLSEmZXZbgcsq {
     color: var(--md-sys-color-primary);
 }
-html body.widestore .game_page_autocollapse_readmore {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-html body.widestore .game_page_autocollapse_readmore:hover {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
 
-body .details_block i {
-    color: var(--md-sys-color-outline);
-}
 
 body .package_totals_area {
     color: var(--md-sys-color-outline);
@@ -8111,44 +7300,20 @@ body .tab_item:hover {
 body .tab_item:active {
     background: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-sys-color-on-surface-variant) var(--layer-action-active));
 }
-body .tab_item_name {
-    color: var(--md-sys-color-on-surface-variant);
-}
 body .tab_item.ds_flagged:not(.ds_wishlist):not(:hover) .tab_item_content .tab_item_name,
 body .tab_item_details {
     color: var(--md-sys-color-outline);
-}
-body .tab_item .discount_block .discount_prices {
-    background: transparent;
 }
 body .game_area_purchase_custom_cart_credit {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
 }
-body .game_area_purchase_not_refundable {
-    color: var(--md-sys-color-on-error-container);
-    background: var(--md-sys-color-error-container);
-}
 body .package_totals_area .price.bundle_discount {
     color: var(--md-sys-color-tertiary);
-}
-body .package_in_library_flag.in_own_library {
-    color: var(--md-sys-color-on-primary-container);
-    background: var(--md-sys-color-primary-container);
-}
-body .package_in_library_flag.in_family_library {
-    color: var(--md-sys-color-on-tertiary-container);
-    background: var(--md-sys-color-tertiary-container);
 }
 body .game_purchase_area_owned_by_family {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
-}
-body .game_purchase_area_owned_by_family .family_info a {
-    color: var(--md-sys-color-on-secondary-container);
-}
-body .game_purchase_area_owned_by_family .family_info a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-on-secondary-container), var(--md-sys-color-on-surface) 50%);
 }
 body ._3Q2RgkhEvzbM10OBqMeTDB {
     background: var(--md-sys-color-secondary-container);
@@ -8157,10 +7322,6 @@ body ._3Q2RgkhEvzbM10OBqMeTDB ._19Tk4I5-EL-sVXsUaa3hwU {
     color: var(--md-sys-color-on-secondary-container);
 }
 body .dTa5uAAOq-wFRgQQG7xRm {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .ds_flag.ds_completetheset {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
 }
@@ -8184,9 +7345,6 @@ body .item_store_overlay_link .btnv6_lightblue_blue:not(.btn_disabled):not(:disa
 body .item_store_overlay_link .btnv6_lightblue_blue:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-body .related_items_ctn {
-    background: var(--md-sys-color-surface-container-lowest);
 }
 body .XIDYByW4BEOm-YiOiwGmO,
 body ._2BG1JKMgeqn_cr0rbRhRNA,
@@ -8692,19 +7850,6 @@ body ._3kYaVBYTs2J13FnFOmJqgK .gIkMYMHi6hVU9kquHJeBV:active {
 body .user_reviews_count {
     color: var(--md-sys-color-on-primary);
 }
-html body.v6 .steam_curators_block h2:not(.BB_Header2) {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .no_curators_followed {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container-low);
-}
-body .no_curators_followed a {
-    color: var(--md-sys-color-on-surface);
-}
-body .no_curators_followed a:hover {
-    color: var(--md-sys-color-primary);
-}
 body #reviews_filter_options.graph_collapsed #review_show_graph_button {
     color: var(--md-sys-color-on-secondary-container) !important;
     background: var(--md-sys-color-secondary-container);
@@ -8950,9 +8095,6 @@ body .navigation_bar > div.nav_right_side > div.curator_report a:active {
     color: var(--md-sys-color-on-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
 }
-html body.v6.game_bg {
-    background: var(--md-sys-color-surface);
-}
 html body.v6 #curator_popup_body .popup_body.popup_menu {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container);
@@ -9156,25 +8298,8 @@ body .ds_options_tooltip {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container);
 }
-body .ds_options_tooltip > .option {
-    color: var(--md-sys-color-on-surface);
-    background: transparent;
-}
-body .ds_options_tooltip > .option:hover {
-    color: var(--md-sys-color-on-surface);
-    background: transparent;
-}
-body .ds_options_tooltip > .option:hover {
-    color: var(--md-sys-color-on-surface);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
-body .ds_options_tooltip > .option:active {
-    color: var(--md-sys-color-on-surface);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-active));
-}
 body .queue_menu_flyout,
 body .queue_btn_menu:hover .queue_menu_flyout,
-body .queue_menu_flyout:hover,
 body [aria-expanded=true] ~ .queue_menu_flyout {
     color: var(--md-sys-color-on-surface);
     background: var(--md-sys-color-surface-container);
@@ -9223,10 +8348,6 @@ body .hover_body .hover_review_summary {
 }
 body .game_hover .tags_title {
     color: var(--md-sys-color-on-surface-variant);
-}
-body .hover_tag_row .app_tag {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
 }
 body .hover_details_block,
 body .hover_details_block_full {
@@ -9642,19 +8763,6 @@ body #app_agegate select option:hover {
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
 }
-body .steamdb_already_in_library_collapse {
-    color: var(--md-sys-color-on-primary);
-    background: transparent;
-}
-body .steamdb_already_in_library_collapse:hover,
-body .steamdb_already_in_library_collapse:focus {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
-}
-body .steamdb_already_in_library_collapse:active {
-    color: var(--md-sys-color-on-primary);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
-}
 /* - SHOPPING CART - */
 body.ShoppingCart.v6 {
     background: var(--md-sys-color-surface);
@@ -9825,17 +8933,6 @@ body.v6 button.DialogButton.Primary.Disabled {
     color: var(--md-sys-color-outline);
     background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-disabled)) !important;
 }
-body.v6 button.DialogButton.Secondary {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body.v6 button.DialogButton.Secondary:hover {
-    color: var(--md-sys-color-on-secondary-container);
-    background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
-}
-body.v6 button.DialogButton.Secondary:active,
-body.v6 button.DialogButton.Secondary:enabled:active,
-body.v6 button.DialogButton.Secondary:enabled:hover:active,
 body.v6 button.DialogButton.Secondary:enabled:active.gpfocus {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
@@ -10271,38 +9368,6 @@ body .cart_digital_notice {
 body.v6 h2.pageheader {
     color: var(--md-sys-color-on-surface);
 }
-body .ds_flag.ds_wishlist_flag,
-html body.v7 .ds_flag.ds_wishlist_flag,
-body ._2gxv9cF-4n9wq4yxruOTNl,
-body ._3dtnlw7cvJhAMGafZPipGv._3Rgc5idc13zGnjAaIpVNAR,
-body ._3ASFJGw8T9-hDikhxRScDI ._2LOILpLspWCbXnRmFuUbwx,
-body .DCat1zs4gq0- {
-    color: var(--md-sys-color-on-secondary);
-    background-color: var(--md-sys-color-secondary);
-}
-body .ds_flag.ds_owned_flag,
-html body.v7 .ds_flag.ds_owned_flag,
-body ._2gxv9cF-4n9wq4yxruOTNl._2o-5t6bgEJxfbWVSmxT88V,
-body ._3dtnlw7cvJhAMGafZPipGv._1Ywwc4rP-p7ADlRoCRtVUb,
-body .DCat1zs4gq0-.KX3Ff9BLebY- {
-    color: var(--md-sys-color-on-tertiary);
-    background-color: var(--md-sys-color-tertiary);
-}
-body .ds_flag.ds_incart_flag,
-html body.v7 .ds_flag.ds_incart_flag,
-body ._2gxv9cF-4n9wq4yxruOTNl._2Hl_ERfCdYklXHAYAqvd4R,
-body ._3dtnlw7cvJhAMGafZPipGv.rG10F9nINvk6AFeTNj9Ki,
-body .DCat1zs4gq0-.vHSxn7LldiQ- {
-    color: var(--md-sys-color-on-primary);
-    background-color: var(--md-sys-color-primary);
-}
-html body.v6 .broadcast_live_stream_icon {
-    color: var(--md-sys-color-on-surface);
-    background-color: var(--md-sys-color-surface-container-lowest);
-}
-html body.v6 .broadcast_live_stream_icon::before {
-    color: var(--md-sys-color-error);
-}
 body ._3JMj6IpnJvygxi7kP4IFhc .ooZbF4DEoLdU3xkXtVHrW {
     background: var(--md-sys-color-surface-container-highest);
 }
@@ -10699,10 +9764,6 @@ body .bE2EA4JB9SDa1PZ7HSFL- ._17Fnl-wNZIrLjca5rOwwlT:hover a {
     color: currentColor;
 }
 /* - SEARCH PAGE - */
-body.search_page {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface);
-}
 body .searchtag {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
@@ -10719,7 +9780,6 @@ body .searchtag a.btn {
     filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0));
 }
 body .searchbar,
-body .search_results_filtered_warning,
 body .block_content_inner,
 body .checkout_content_box.method,
 body #checkout_review_payment_info_area:not( .review_row ),
@@ -10757,17 +9817,8 @@ body .search_results_filtered_warning .settings_tab:active {
     color: var(--md-sys-color-on-error);
     background-color: color-mix(in srgb, var(--md-sys-color-error), var(--md-sys-color-on-error) var(--layer-action-active));
 }
-body .search_platforms span.platform_img.win {
-    filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0));
-}
 body .responsive_search_name_combined .search_released {
     color: var(--md-sys-color-outline);
-}
-body .search_discount_and_price .discount_block .discount_prices {
-    background: transparent;
-}
-body .search_collapse_block .block_header {
-    color: var(--md-sys-color-on-surface);
 }
 body .search_collapse_block .block_header:hover {
     color: var(--md-sys-color-primary);
@@ -10799,17 +9850,14 @@ body .tab_filter_control:active {
     color: var(--md-sys-color-on-surface);
     background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-active));
 }
-body .tab_filter_control.checked,
 body .tab_filter_control_row:not(.disabled).checked {
     color: var(--md-sys-color-on-tertiary-container);
     background: var(--md-sys-color-tertiary-container);
 }
-body .tab_filter_control.checked:hover,
 body .tab_filter_control_row:not(.disabled).checked:hover {
     color: var(--md-sys-color-on-tertiary-container);
     background: color-mix(in srgb, var(--md-sys-color-tertiary-container), var(--md-sys-color-on-tertiary-container) var(--layer-action-hover));
 }
-body .tab_filter_control.checked:active,
 body .tab_filter_control_row:not(.disabled).checked:active {
     color: var(--md-sys-color-on-tertiary-container);
     background: color-mix(in srgb, var(--md-sys-color-tertiary-container), var(--md-sys-color-on-tertiary-container) var(--layer-action-active));
@@ -10839,10 +9887,6 @@ body.search_page .block a:hover {
 body .searchbar .label {
     color: var(--md-sys-color-outline);
 }
-body .sortbox .dselect_container button.trigger {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
 body .sortbox .dselect_container button.trigger:hover {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-hover));
@@ -10851,8 +9895,7 @@ body .sortbox .dselect_container button.trigger:active {
     color: var(--md-sys-color-on-secondary-container);
     background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-on-secondary-container) var(--layer-action-active));
 }
-body .responsive_search_name_combined .search_name,
-body .search_discount_and_price .discount_block.no_discount .discount_prices .discount_final_price {
+body .responsive_search_name_combined .search_name {
     color: var(--md-sys-color-on-surface);
 }
 body .search_result_row.ds_flagged:not(.ds_wishlist) .search_name,
@@ -10863,20 +9906,16 @@ body .searchbar input[type="text"]::placeholder,
 body input[type="text"].search_filter_suggest::placeholder {
     color: var(--md-sys-color-outline);
 }
-body .searchbar input[type="text"],
 body .searchbar input[type="text"]#term,
 body input[type="text"].search_filter_suggest {
     color: var(--md-sys-color-on-surface-variant);
     background: var(--md-sys-color-surface-container-high);
 }
-body .searchbar input[type="text"]:hover,
 body .searchbar input[type="text"]#term:hover,
 body input[type="text"].search_filter_suggest:hover {
     background: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-sys-color-on-surface-variant) var(--layer-action-hover));
 }
-body .searchbar input[type="text"]:active,
 body .searchbar input[type="text"]#term:active,
-body .searchbar input[type="text"]:focus-visible,
 body .searchbar input[type="text"]#term:focus-visible,
 body input[type="text"].search_filter_suggest:active,
 body input[type="text"].search_filter_suggest:focus-visible {
@@ -11403,9 +10442,6 @@ body .recommendation_highlight .highlight_description h2,
 body .recommendation_highlight .highlight_description h4 {
     color: var(--md-sys-color-on-secondary-container);
 }
-html body .page_content_ctn h4 {
-    color: var(--md-sys-color-on-surface);
-}
 body .similar_grid_item {
     background: var(--md-sys-color-surface-container-low);
 }
@@ -11464,173 +10500,6 @@ body.v6 #error_box .error {
 
 
 
-/* -- PROFILE -- */
-/* Valve Employee */
-body .profile_header_valve_employee {
-    color: var(--md-sys-color-on-error-container);
-    background: var(--md-sys-color-error-container);
-}
-body .profile_header_valve_employee_icon {
-    display: none;
-}
-body .profile_header_valve_employee_desc {
-    color: var(--md-sys-color-on-error-container);
-}
-body .profile_header_valve_employee_desc a {
-    color: var(--md-sys-color-on-error-container);
-}
-body .profile_header_valve_employee_desc a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-on-error-container), var(--md-sys-color-on-surface) 40%);
-}
-/* Nicknames */
-body .popup_block_new .popup_body {
-    color: var(--md-sys-color-on-surface);
-    background: var(--md-sys-color-surface-container);
-}
-/* VAC Ban */
-body .profile_ban_status {
-    color: var(--md-sys-color-error);
-    /* background: var(--md-sys-color-error-container); */
-}
-body .profile_ban_status a {
-    color: #fff;
-}
-body .profile_ban_status a:hover {
-    color: color-mix(in srgb, #fff, var(--md-sys-color-primary) 50%);
-}
-/* Showcase */
-body .screenshot_showcase_smallscreenshot.screenshot_count .screenshot_showcase_screenshot {
-    color: var(--md-sys-color-on-surface-variant);
-    background: var(--md-sys-color-surface-container);
-}
-/* Friends */
-body .profile_topfriends .friendBlock:hover {
-    background: color-mix(in srgb, transparent, #fff var(--layer-action-hover));
-}
-body .friendBlock.persona .friendBlockStatusIcon {
-    color: #ebebeb;
-}
-/* Comments */
-body .commentthread_comment_friendindicator {
-    color: #ebebeb;
-}
-body .commentthread_comment_author .nickname_block {
-    color: rgba(255,255,255,0.5);
-}
-/* -- EDIT PROFILE -- */
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach {
-    color: var(--md-sys-color-on-surface);
-    background: transparent;
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach._3H7Awq1oAhxrdDo3ANR4mu,
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach._3H7Awq1oAhxrdDo3ANR4mu:hover {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:not(.k9wPoKS3UeY-ju9JEoeZZ):not(._3H7Awq1oAhxrdDo3ANR4mu):hover {
-    color: var(--md-sys-color-on-surface);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-hover));
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:not(.k9wPoKS3UeY-ju9JEoeZZ):not(._3H7Awq1oAhxrdDo3ANR4mu):active {
-    color: var(--md-sys-color-on-surface);
-    background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-active));
-}
-/* Headers */
-body .profile_small_header_texture {
-    background: var(--md-sys-color-surface-container-highest);
-}
-body .profile_small_header_arrow {
-    color: var(--md-sys-color-outline);
-}
-/* Containers */
-body ._1UoAvYFtO-OEv3DMwZCL8A,
-body .jnA47pnC2fs47Uo4apcHu,
-body .n1M1oAE4l0f1dxNm_ux2s ._20EDLy9ziFgZhS3jI4b1FG,
-body .profile_showcase_selector {
-    background: var(--md-sys-color-surface-container-low);
-}
-body .customization_edit_area {
-    background: unset;
-}
-/* Error */
-body ._2MfLNiVZp5dIGmdFChe4Dg {
-    color: var(--md-sys-color-on-error-container);
-    background: var(--md-sys-color-error-container);
-}
-/* Profile Bg & MiniBg */
-body ._189ERe_A-jhzSSRw4f2Hw ._2Zeggw-2qC5ma2qpjzHRlF,
-body ._1kB6_rUcA_VRp7MER6E0Vi ._1JFlRrkeYJegFK8xCBRfYw._19sKX1Sg9icPcVJAPT7kN0,
-body ._3NIiYdehUu4wAz6rNXR_OB ._2GvFUUI49ePmg62crk2qDO.Gd3-pJ25GXL-bDaQAnChb,
-body .profile_showcase_selector .profile_customization {
-    background: var(--md-sys-color-surface-container-highest);
-}
-body ._39ksjd1_LKKPt0CIOhnMF7 ._33SnKgfa_4ZtACekXcqli0 ._36oStJXlvGWLdFxYUgNyg- {
-    border-color: var(--md-sys-color-outline);
-}
-/* Showcase Manager */
-body .showcase_selection_pre,
-body .showcase_selection_post,
-body .item_showcase_item {
-    border-color: var(--md-sys-color-outline);
-}
-body .profile_showcase_sort_up,
-body .profile_showcase_sort_down {
-    border-top-color: var(--md-sys-color-outline);
-    border-bottom-color: var(--md-sys-color-outline);
-}
-body .profile_showcase_sort_up:hover,
-body .profile_showcase_sort_down:hover {
-    border-top-color: var(--md-sys-color-on-surface);
-    border-bottom-color: var(--md-sys-color-on-surface);
-}
-body .screenshot_showcase_smallscreenshot.screenshot_count {
-    background: unset;
-}
-body .screenshot_showcase_screenshot:hover,
-body .showcase_slot.openslot {
-    border-color: var(--md-sys-color-primary);
-}
-body .showcase_slot.openslot:hover {
-    border-color: var(--md-sys-color-primary);
-}
-body .profile_customization_edit_icon.bluebox {
-    color: var(--md-sys-color-on-primary);
-    background-color: var(--md-sys-color-primary);
-}
-body .profile_showcase_selector .showcase_content_bg {
-    background: var(--md-sys-color-surface-container-high);
-}
-body .profile_showcase_selector .favoritegroup_showcase_group .favoritegroup_namerow .favoritegroup_name,
-body .profile_showcase_selector a.showcase_stat:hover .label {
-    color: var(--md-sys-color-on-surface);
-}
-body .profile_showcase_selector .showcase_stat .value,
-body .profile_showcase_selector .achievement_showcase .showcase_stat .value,
-body .profile_showcase_selector .favoritegroup_showcase_group .favoritegroup_description,
-body .profile_showcase_selector .showcase_style_select_ctn,
-body .profile_showcase_selector .game_info_achievement_summary .ellipsis,
-body .profile_showcase_selector .showcase_notes,
-body .profile_showcase_selector .myworkshop_showcase_header .myworkshop_playerName,
-body .profile_customization_block label,
-body .profile_customization_block .helper_text,
-body .profile_showcase_selector .showcase_award {
-    color: var(--md-sys-color-on-surface-variant);
-}
-body .profile_showcase_selector .showcase_stat .label,
-body .profile_showcase_selector .achievement_showcase .showcase_stat .label,
-body .profile_showcase_selector .favoritegroup_showcase_group .favoritegroup_namerow,
-body .profile_showcase_selector .favoritegroup_stats .showcase_stats_row .label,
-body .profile_showcase_selector .screenshot_showcase_itemname,
-body .profile_showcase_selector .showcase_bodylabel,
-body .profile_showcase_selector .profile_showcase_selector .favorite_game_playtime,
-body .profile_showcase_selector .guide_showcase_contributors,
-body .profile_showcase_selector .workshop_showcase_stars,
-body .profile_showcase_selector .customization_edit_instructions_text {
-    color: var(--md-sys-color-outline);
-}
-body .profile_showcase_selector .game_info_badge_border {
-    background: var(--md-sys-color-surface-container-low);
-}
 /* -- ACCOUNT -- */
 body.v6 h2.pageheader.youraccount_pageheader {
     color: var(--md-sys-color-on-surface);
@@ -11984,7 +10853,7 @@ body ._3Qa1urRRWR4tjkBSNaO8Wi._3Qa1urRRWR4tjkBSNaO8Wi:enabled:active:hover {
 body .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI {
     background: var(--md-sys-color-surface-container-high);
 }
-body .DialogToggleField_Option.On,
+/* body .DialogToggleField_Option.On,
 body .DialogToggleField_Option.Off.Active {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
@@ -12005,60 +10874,7 @@ body .DialogToggleField_Option.On.Active:hover {
 }
 body .DialogToggleField_Option.On.Active:active {
     background: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-active));
-}
-/* -- MARKET -- */
-/* Beta Note */
-body #marketBetaNoteCtn {
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-}
-body .marketBetaNoteText {
-    color: var(--md-sys-color-on-secondary-container);
-}
-body #marketBetaNoteCtn .marketBetaNoteText a {
-    color: var(--md-sys-color-primary);
-}
-body #marketBetaNoteCtn .marketBetaNoteText a:hover {
-    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-primary) var(--layer-action-hover));
-}
-/* Items */
-body .AyZ1e03AUA8- ._4z8cLxe3aDQ- {
-    background: var(--item-color);
-}
-body .AyZ1e03AUA8-:hover ._4z8cLxe3aDQ-, body .gpfocus>.AyZ1e03AUA8- ._4z8cLxe3aDQ- {
-    opacity: 0.3;
-}
-body .G-NVF2dxX0c-._6jM5vEPv3WM- .JAg6-ldsh48-.bakqiaoQAlI-.trcXcSdC1tk- .ykNywW4cg64- .AyZ1e03AUA8-.YS7QvJ2AUrM-.EY25wcMPP7Y-.AXepu8oo9RE- .vpiI2bS0S6s-.vpiI2bS0S6s-,
-body .AXepu8oo9RE-.HmiEjCDqdZs-.lWNIGdpQpu0-.EY25wcMPP7Y-.vpiI2bS0S6s-.YS7QvJ2AUrM-.bakqiaoQAlI-.trcXcSdC1tk-.AyZ1e03AUA8- .eAUu1dfYhY4-._0DdgBbU2bPk-._2RWLTCLE-0s-.krQEbDRNCFg- {
-    background: var(--md-sys-color-inverse-surface);
-}
-body .G-NVF2dxX0c-._6jM5vEPv3WM- .JAg6-ldsh48-.bakqiaoQAlI-.trcXcSdC1tk- .ykNywW4cg64- .AyZ1e03AUA8-.YS7QvJ2AUrM-.EY25wcMPP7Y-.AXepu8oo9RE- .vpiI2bS0S6s-.vpiI2bS0S6s- .NI9oaXH36YQ-,
-body .AXepu8oo9RE-.HmiEjCDqdZs-.lWNIGdpQpu0-.EY25wcMPP7Y-.vpiI2bS0S6s-.YS7QvJ2AUrM-.bakqiaoQAlI-.trcXcSdC1tk-.AyZ1e03AUA8- .eAUu1dfYhY4-._0DdgBbU2bPk-._2RWLTCLE-0s-.krQEbDRNCFg- {
-    /* color: var(--scheme-light, var(--md-sys-color-inverse-on-surface)) var(--scheme-dark, var(--md-sys-color-on-surface)); */
-    color: var(--md-sys-color-inverse-on-surface);
-}
-body .EZ-ocZV850k-.eHC015acU04-.U1qtAHnPvEo-.NI9oaXH36YQ- {
-    color: var(--md-sys-color-on-surface);
-}
-body ._957OoQ-ltZQ-.SFr79GMTc3I-.lWNIGdpQpu0-.G-NVF2dxX0c-.PUN3cA5Szi8-._9fpFHkyl3os- {
-    background: var(--md-sys-color-surface-container-low);
-}
-body ._957OoQ-ltZQ-.SFr79GMTc3I-.G-NVF2dxX0c-.PUN3cA5Szi8-._9fpFHkyl3os- {
-    background: var(--md-sys-color-surface-container-lowest);
-}
-body ._957OoQ-ltZQ-.SFr79GMTc3I-.G-NVF2dxX0c-.PUN3cA5Szi8-._9fpFHkyl3os-:not(.lWNIGdpQpu0-) .ifBXpA-M7mM- {
-    color: var(--md-sys-color-outline);
-}
-/* Header */
-body .k1kLxw7k7a8- {
-    background: unset;
-}
-body .j8rmU9XfNoI-, body .IvsYG0pnz-Y- {
-    color: var(--md-sys-color-on-surface);
-}
-body :where(.aHrC0Ty03KU-):hover, body :where(.RyUjQUOF2NI-):hover {
-    color: var(--md-sys-color-primary);
-}
+} */
 /* -- WORKSHOP -- */
 /* root */
 :root:has(body.ynjIKwxhHiw-) {

@@ -34,6 +34,7 @@ body.profile_page {
                         border-radius: var(--corner-radius-full);
                         & > span {
                             color: currentColor;
+                            border-radius: var(--corner-radius-full);
                             & > img {
                                 transition: rotate 350ms var(--animation-expressive-fast-spatial);
                             }
@@ -61,9 +62,6 @@ body.profile_page {
         border-bottom-right-radius: var(--corner-radius-medium);
         & .profile_rightcol {
             border-radius: var(--md-page-containers-border-radius);
-            & .profile_count_link {
-                border-radius: var(--md-page-containers-border-radius);
-            }
             & .profile_group_links .profile_group_avatar {
                 box-shadow: none;
             }
@@ -145,6 +143,9 @@ body.profile_page {
                     & .commentthread_comment_actions .actionlink:hover {
                         color: #ebebeb;
                     }
+                    & .commentthread_comment_friendindicator {
+                        color: #ebebeb;
+                    }
                     &.hidden_post > .commentthread_comment_avatar {
                         display: none;
                     }
@@ -164,7 +165,7 @@ body.profile_page {
     & :is(a, span[role="button"]).whiteLink:hover {
         color: var(--game-profile-color-link, var(--md-sys-color-primary));
     }
-    & :is(a, span[role="button"]):is(.btn_grey_black, .btn_green_white_innerfade) {
+    & :is(a, span[role="button"], div[onclick]):is(.btn_grey_black, .btn_green_white_innerfade, .btn_darkblue_white_innerfade) {
         border-radius: var(--corner-radius-full);
         & > span {
             background: transparent;
@@ -194,7 +195,7 @@ body.profile_page {
             color: var(--button-foreground-color) !important;
         }
     }
-    & :is(a, span[role="button"]):is(.btn_green_white_innerfade) {
+    & :is(a, span[role="button"], div[onclick]):is(.btn_green_white_innerfade, .btn_darkblue_white_innerfade) {
         --button-background-color: var(--game-profile-color-button-primary, var(--md-sys-color-primary));
         --button-foreground-color: var(--game-profile-color-button-on-primary, var(--md-sys-color-on-primary));
         background: var(--button-background-color);
@@ -213,6 +214,10 @@ body.profile_page {
     }
     /* Overrides */
     &:not(.DefaultTheme) {
+        & div[role="main"] ::selection {
+            background-color: rgb(from var(--color-showcase-header) r g b / 0.5) !important;
+            color: #fff !important;
+        }
         --game-profile-color-button-primary: rgb(from var(--btn-background) r g b / 0.8);
         --game-profile-color-button-on-primary: #fff;
         --game-profile-color-button-secondary: rgb(from var(--btn-background-hover) r g b / 0.6);
@@ -244,7 +249,7 @@ body.profile_page {
             & :is(.achievement_segmented_bar .segment) {
                 border: 1px dotted #e6c333;
             }
-            & :is(.recentgame_quicklinks, .recent_games) {
+            & :is(.recentgame_quicklinks, .recent_games, .profile_count_link) {
                 border-radius: var(--md-page-containers-border-radius);
             }
         }
@@ -348,20 +353,6 @@ body.profile_page {
             &:active {
                 background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-active));
             }
-        }
-    }
-    /* Modal */
-    & dialog.newmodal {
-        background: var(--md-sys-color-surface-container-high);
-        border-radius: var(--corner-radius-extra-large);
-        & .modal_top_bar {
-            display: none;
-        }
-        & .newmodal_header {
-            color: var(--md-sys-color-on-surface);
-        }
-        & .newmodal_content {
-            color: var(--md-sys-color-on-surface-variant);
         }
     }
 }

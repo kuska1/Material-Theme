@@ -1,0 +1,13 @@
+body.v7menu {
+    --md-settings-review-color-negative: #c85e2d;
+    --md-settings-review-color-mixed: #B9A074;
+    --md-settings-review-color-positive: #66C0F4;
+    &.app [data-featuretarget="appreviews"] {
+        --md-settings-review-color-negative-container: #c85e2d;
+        --md-settings-review-color-on-negative-container: #270800;
+        --md-settings-review-color-mixed-container: #B9A074;
+        --md-settings-review-color-on-mixed-container: #483714;
+        --md-settings-review-color-positive-container: #66C0F4;
+        --md-settings-review-color-on-positive-container: #004d6c;
+    }
+}

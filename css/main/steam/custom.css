@@ -194,15 +194,25 @@ html {
             padding-top: 6px;
         }
         /* Badges */
-        &:is([data-condition="Ripple Effect"], [data-condition="Experimental Settings Variant"]) .FieldLabel::after {
+        &:is([data-condition="Ripple Effect"], [data-condition="Experimental Settings Variant"], [data-condition="Alternative App Page Styling"]) .FieldLabel::after {
             content: "Beta";
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
         }
-        &:is([data-condition="Market History Balance Indication"]) .FieldLabel::after {
+        &:is([data-condition="Money Related based on Source Color"]) .FieldLabel::after {
+            content: "Renamed";
+            background: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
+        }
+        &:is([data-condition="App Reviews Color"], [data-condition^="App Capsule Flag Color - "]) .FieldLabel::after {
             content: "New";
             background: var(--md-sys-color-tertiary-container);
             color: var(--md-sys-color-on-tertiary-container);
+        }
+        &:is([data-condition="Loading Style"]) .FieldLabel::after {
+            content: "Updated";
+            background: var(--md-sys-color-tertiary);
+            color: var(--md-sys-color-on-tertiary);
         }
         /* Tooltips */
         &:is([data-condition="Color"]) .FieldDescription .Bold {

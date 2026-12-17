@@ -1,5 +1,5 @@
 /* https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=... */
-/* account_box,account_circle,arrow_drop_down,arrow_right_alt,award_star,block,bookmark_manager,bug_report,cards_stack,check,circle,contact_emergency,cookie,delete,devices,edit,family_restroom,flag,forum,gradient,group,groups,heart_plus,language,mail,menu,notifications,open_in_new,palette,person,person_remove,privacy_tip,settings,shopping_cart,star,storefront,swap_horiz,thumb_down,thumb_up */
+/* account_box,account_circle,arrow_drop_down,arrow_right_alt,award_star,block,bookmark_manager,brush,bug_report,cards_stack,check,circle,contact_emergency,cookie,delete,description,devices,edit,edit_line,family_restroom,flag,forum,gradient,group,groups,handyman,heart_plus,info,language,mail,menu,notifications,open_in_new,palette,person,person_remove,photo_camera,privacy_tip,settings,shopping_cart,star,storefront,swap_horiz,theaters,thumb_down,thumb_up */
 @font-face {
     font-family: 'Material Symbols Rounded';
     font-style: normal;
@@ -7,7 +7,317 @@
     src: url(materialsymbolsroundedLite.woff2) format('woff2');
 }
 
-#profile_action_dropdown .popup_menu_item:has(img)::before,
+html body {
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade.queue_btn_active, .btnv6_white_transparent) > span:has( > img[src$="ico_selected.png"]),
+    &:is(.app, .sub) :is(.queue_menu_arrow) > span:has( > img[src$="btn_arrow_down_padded.png"]),
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade) .ico16:is(.arrow_next, .reportv6),
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade) .ico18:is(.thumb_up, .thumb_down),
+    &:is(.app, .sub) .steam_curator_recommendation_icon,
+    &:is(.app, .sub) .early_access_banner > .img,
+    &.profile_page .published_file_icon,
+    &.profile_page #profile_action_dropdown .popup_menu_item:has( > img:not([src^="chrome-extension://"])),
+    &.profile_page .profile_customization_editlink .profile_customization_edit_icon,
+    &.profile_page .friendBlock .friendBlockStatusIcon,
+    &.profile_edit_page .J4WPFftrUDc- > .zP-WPH7p35M- .vTcFSSwtmjE-, /* update from profile.css */
+    & .commentthread_comment_actions .actionlink,
+    & .commentthread_comment_friendindicator {
+        &::before {
+            font-family: 'Material Symbols Rounded';
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+        }
+    }
+    &:is(.app, .sub) .linkbar:has( > img[src$="ico_external_link.gif"]),
+    &:is(.app, .sub) #game_area_metalink:has( > img[src$="iconExternalLink.gif"]) {
+        &::after {
+            font-family: 'Material Symbols Rounded';
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+        }
+    }
+
+    /* Store App Queue Buttons */
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade.queue_btn_active, .btnv6_white_transparent) > span:has( > img[src$="ico_selected.png"]) {
+        & > img {
+            display: none;
+        }
+        &::before {
+            content: "check";
+            font-size: 18px;
+            vertical-align: sub;
+        }
+    }
+    &:is(.app, .sub) :is(.queue_menu_arrow) > span:has( > img[src$="btn_arrow_down_padded.png"]) {
+        & > img {
+            display: none;
+        }
+        &::before {
+            content: "arrow_drop_down";
+            font-size: 20px;
+            vertical-align: sub;
+        }
+    }
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade) .ico16:is(.arrow_next, .reportv6) {
+        background: none;
+        &::before {
+            font-size: 20px;
+            vertical-align: top;
+            margin-top: -2px;
+        }
+        &.arrow_next::before {
+            content: "arrow_right_alt";
+        }
+        &.reportv6::before {
+            content: "flag";
+        }
+    }
+    &:is(.app, .sub) :is(.btnv6_blue_hoverfade) .ico18:is(.thumb_up, .thumb_down) {
+        background: none;
+        &::before {
+            font-size: 20px;
+        }
+        &.thumb_up::before {
+            content: "thumb_up";
+        }
+        &.thumb_down::before {
+            content: "thumb_down";
+        }
+    }
+
+    /* Store App Links Bars */
+    &:is(.app, .sub) .linkbar:has( > img[src$="ico_external_link.gif"]) {
+        & > img[src$="ico_external_link.gif"] {
+            display: none;
+        }
+        &::after {
+            content: "open_in_new";
+            vertical-align: middle;
+            font-size: 10px;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+    }
+    &:is(.app, .sub) #game_area_metalink:has( > img[src$="iconExternalLink.gif"]) {
+        & > img[src$="iconExternalLink.gif"] {
+            display: none;
+        }
+        &::after {
+            content: "open_in_new";
+            vertical-align: baseline;
+            font-size: 10px;
+        }
+    }
+    /* Store App Curators Recommendations */
+    &:is(.app, .sub) :is(.steam_curator_recommendation_icon, .steam_curator_followed_text) {
+        &.steam_curator_recommendation_icon,
+        &.steam_curator_followed_text > .steam_curator_recommendation_icon {
+            background: none;
+            &::before {
+                font-size: 10px;
+                vertical-align: super;
+            }
+        }
+        &.steam_curator_recommendation_icon.recommended,
+        &.steam_curator_followed_text.recommended > .steam_curator_recommendation_icon {
+            &::before {
+                content: "thumb_up";
+            }
+        }
+        &.steam_curator_recommendation_icon.not_recommended,
+        &.steam_curator_followed_text.not_recommended > .steam_curator_recommendation_icon {
+            &::before {
+                content: "thumb_down";
+            }
+        }
+        &.steam_curator_recommendation_icon.informational,
+        &.steam_curator_followed_text.informational > .steam_curator_recommendation_icon {
+            &::before {
+                content: "info";
+            }
+        }
+    }
+    /* Store Early Access Banner Img */
+    &:is(.app, .sub) .early_access_banner > .img {
+        background: none;
+        &::before {
+            content: "bug_report";
+            margin-left: 2px;
+            margin-top: 4px;
+            font-size: 54px;
+        }
+    }
+
+    /* Profile Blocks Links */
+    &.profile_page .published_file_icon {
+        background: none;
+        &::before {
+            font-size: 18px;
+        }
+        &.guide::before {
+            content: "description";
+        }
+        &.workshop_item::before {
+            content: "handyman";
+        }
+        &.video::before {
+            content: "theaters";
+        }
+        &.screenshot::before {
+            content: "photo_camera";
+        }
+        &.recommendation::before {
+            content: "thumb_up";
+        }
+        &.artwork::before {
+            content: "brush ";
+        }
+    }
+
+    /* Profile Popup Menu */
+    &.profile_page #profile_action_dropdown .popup_menu_item {
+        &::before {
+            font-size: 16px;
+            vertical-align: text-bottom;
+        }
+        & > img:not([src^="chrome-extension://"]) {
+            display: none;
+        }
+        &:has( > img[src*="award_icon.svg"])::before {
+            content: "award_star";
+        }
+        &:has( > img[src*="equipped_items_icon.svg"])::before {
+            content: "account_box";
+        }
+        &:has( > img[src*="icon_invitegroup.png"])::before {
+            content: "groups";
+        }
+        &:has( > img[src*="add_fav_ico_default.png"])::before {
+            content: "heart_plus";
+        }
+        &:has( > img[src*="notification_icon_edit_bright.png"])::before {
+            content: "edit";
+        }
+        &:has( > img[src*="icon_tradeoffers.png"])::before {
+            content: "swap_horiz";
+        }
+        &:has( > img[src*="icon_block.png"])::before {
+            content: "block";
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+        }
+        &:has( > img[src*="notification_icon_flag.png"])::before {
+            content: "flag";
+        }
+        &:has( > img[src*="icon_unfriend.png"])::before {
+            content: "person_remove";
+        }
+    }
+
+    /* Profile Edit Customization Block */
+    &.profile_page .profile_customization_editlink .profile_customization_edit_icon {
+        background: none;
+        width: unset;
+        height: unset;
+        &::before {
+            content: "edit_line";
+            vertical-align: baseline;
+            font-size: 16px;
+        }
+    }
+
+    /* Profile Common Friend */
+    &.profile_page .friendBlock .friendBlockStatusIcon {
+        & > img {
+            display: none;
+        }
+        &::before {
+            content: "person";
+            font-size: 20px;
+            vertical-align: middle;
+            margin-bottom: 6px;
+        }
+    }
+
+    /* Edit Profile Custom Navigation Rail Icons */
+    &.profile_edit_page .J4WPFftrUDc- > .zP-WPH7p35M- .vTcFSSwtmjE- {
+        &::before {
+            margin-right: 10px;
+            margin-bottom: 1px;
+            vertical-align: text-bottom;
+            font-size: 16px;
+        }
+        &:nth-of-type(1)::before {
+            content: "account_circle";
+        }
+        &:nth-of-type(2)::before {
+            content: "account_box";
+        }
+        &:nth-of-type(3)::before {
+            content: "gradient";
+        }
+        &:nth-of-type(4)::before {
+            content: "contact_emergency";
+        }
+        &:nth-of-type(5)::before {
+            content: "palette";
+        }
+        &:nth-of-type(6)::before {
+            content: "cards_stack";
+        }
+        &:nth-of-type(7)::before {
+            content: "award_star";
+        }
+        &:nth-of-type(8)::before {
+            content: "group";
+        }
+        &:nth-of-type(9)::before {
+            content: "bookmark_manager";
+        }
+        &:nth-of-type(10)::before {
+            content: "privacy_tip";
+        }
+    }
+
+    /* Comment Actions */
+    & .commentthread_comment_actions .actionlink {
+        & > img {
+            display: none;
+        }
+        &[href^="javascript:CCommentThread.DeleteComment("]::before {
+            content: "delete";
+            font-size: 20px;
+        }
+        &[onclick^="CCommentThread.ShowReportDialog("]::before {
+            content: "flag";
+            font-size: 20px;
+        }
+    }
+
+    /* Comment Friend Indicator */
+    & .commentthread_comment_friendindicator {
+        background: none;
+        &::before {
+            content: "person";
+            font-size: 20px;
+        }
+    }
+}
+
 ._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30._1gbP5LTrY5-iovVIjgi-kd::before,
 ._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30._3BEgJ9I-_0mVQ1f0a_KF4I::before,
 ._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30.CXcKDaVWKpnWoc0odvoHl::before,
@@ -17,17 +327,7 @@ body .account_header_line > div:has(img)::before,
 body.account .two_column .nav_item::before ,
 body.account_preferences .two_column .nav_item::before,
 body .commentthread_comment_friendindicator::before,
-body .commentthread_comment_actions .actionlink:has(img)::before,
-body .friendBlock.persona .friendBlockStatusIcon:has(img)::before,
 body .game_area_purchase_game_dropdown_selection:has(img[src*="btn_arrow_down_padded.png"]) > span::after,
-body .btnv6_blue_hoverfade.queue_btn_active > span:has(img[src*="ico_selected.png"])::before,
-body .queue_menu_arrow > span:has(img[src*="btn_arrow_down_padded.png"])::before,
-body .btnv6_blue_hoverfade.right > span > i.arrow_next::before,
-body a#VoteUpBtn i.thumb_up::before,
-body a#VoteDownBtn i.thumb_down::before,
-body a#ReportAppBtn i.reportv6::before,
-body a.linkbar:has(img[src*="ico_external_link.gif"])::after,
-body div#game_area_metalink:has(img[src*="iconExternalLink.gif"])::after,
 body .curator_url:has(img[src*="external_16_white.png"])::after,
 body .btn_green_steamui > span:has(img[src*="ico_selected_green.png"])::before,
 body .btnv6_white_transparent > span:has(img[src*="ico_selected.png"])::before,
@@ -53,32 +353,16 @@ html body.v6 .broadcast_live_stream_icon::before {
     direction: ltr;
 }
 ._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30,
-body .commentthread_comment_friendindicator,
-body .friendBlock.persona .friendBlockLinkOverlay,
-body a#VoteUpBtn i.thumb_up,
-body a#VoteDownBtn i.thumb_down,
-body a#ReportAppBtn i.reportv6,
-body .btnv6_blue_hoverfade.right > span > i.arrow_next {
+body .friendBlock.persona .friendBlockLinkOverlay {
     background: unset;
 }
-#profile_action_dropdown .popup_menu_item img:not([src*="chrome-extension://"]),
 body .account_header_line > div > img,
-body .commentthread_comment_actions .actionlink > img,
-body .friendBlock.persona .friendBlockStatusIcon > img,
 body .game_area_purchase_game_dropdown_selection > img[src*="btn_arrow_down_padded.png"],
-body .btnv6_blue_hoverfade.queue_btn_active > span > img[src*="ico_selected.png"],
-body .queue_menu_arrow > span > img[src*="btn_arrow_down_padded.png"],
-body a.linkbar img[src*="ico_external_link.gif"],
-body div#game_area_metalink > img[src*="iconExternalLink.gif"],
 body .curator_url > img[src*="external_16_white.png"],
 body .btn_green_steamui > span > img[src*="ico_selected_green.png"],
 body .btnv6_white_transparent > span > img[src*="ico_selected.png"],
 body .navigation_bar > div.nav_right_side > div.curator_report a > img[src*="icon_settings.png"] {
     display: none;
-}
-#profile_action_dropdown .popup_menu_item:has(img)::before {
-    transform: translateY(10%);
-    scale: 1.35;
 }
 body .profile_customization_edit_icon.bluebox {
     position: relative;
@@ -118,44 +402,6 @@ body .game_area_dlc_row:not(:hover).ds_collapse_flag.ds_flagged .ds_flag {
     max-width: 0px;
 }
 
-/* Profile */
-._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30._1gbP5LTrY5-iovVIjgi-kd::before {
-    content: "thumb_up";
-}
-._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30._3BEgJ9I-_0mVQ1f0a_KF4I::before {
-    content: "thumb_down";
-}
-._3lh8aaHNMcFvupuNhQDfFt ._3AoQ6Gu9jJ6BCK8TiMic30.CXcKDaVWKpnWoc0odvoHl::before {
-    content: "forum";
-}
-.popup_menu_item:has(img[src*="award_icon.svg"])::before {
-    content: "award_star";
-}
-.popup_menu_item:has(img[src*="equipped_items_icon.svg"])::before {
-    content: "account_box";
-}
-.popup_menu_item:has(img[src*="icon_invitegroup.png"])::before {
-    content: "groups";
-}
-.popup_menu_item:has(img[src*="add_fav_ico_default.png"])::before {
-    content: "heart_plus";
-}
-.popup_menu_item:has(img[src*="notification_icon_edit_bright.png"])::before {
-    content: "edit";
-}
-.popup_menu_item:has(img[src*="icon_tradeoffers.png"])::before {
-    content: "swap_horiz";
-}
-.popup_menu_item:has(img[src*="icon_block.png"])::before {
-    content: "block";
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
-}
-.popup_menu_item:has(img[src*="notification_icon_flag.png"])::before {
-    content: "flag";
-}
-.popup_menu_item:has(img[src*="icon_unfriend.png"])::before {
-    content: "person_remove";
-}
 body .profile_customization_edit_icon.bluebox::before {
     content: "edit";
     font-size: 24px;
@@ -167,37 +413,6 @@ body .profile_customization_edit_icon.bluebox::before {
     right: 0;
     height: fit-content;
     width: fit-content;
-}
-/* Edit Profile */
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(1)::before {
-    content: "account_circle";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(2)::before {
-    content: "account_box";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(3)::before {
-    content: "gradient";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(4)::before {
-    content: "contact_emergency";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(5)::before {
-    content: "palette";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(6)::before {
-    content: "cards_stack";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(7)::before {
-    content: "award_star";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(8)::before {
-    content: "group";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(9)::before {
-    content: "bookmark_manager";
-}
-body ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah ._3rtIpqfC_9VWz4DRSTPach:nth-of-type(10)::before {
-    content: "privacy_tip";
 }
 /* Account Settings */
 body .account_header_line > div:has(img[src*="icon_cart.png"])::before {
@@ -242,76 +457,12 @@ body.account .two_column .nav_item:nth-of-type(8):before,
 body.account_preferences .two_column .nav_item:nth-of-type(8)::before {
     content: "bug_report";
 }
-/* Comments */
-body .commentthread_comment_friendindicator::before {
-    content: "person";
-    font-size: 20px;
-}
-body .commentthread_comment_actions .actionlink:has(img[src*="notification_icon_trash_bright.png"])::before {
-    content: "delete";
-    font-size: 20px;
-}
-body .commentthread_comment_actions .actionlink:has(img[src*="notification_icon_flag_light.png"])::before {
-    content: "flag";
-    font-size: 20px;
-}
-
-/* Friends Top List */
-body .friendBlock.persona .friendBlockStatusIcon::before {
-    content: "person";
-    font-size: 20px;
-    vertical-align: middle;
-    margin-bottom: 6px;
-}
 
 /* Store */
 body .game_area_purchase_game_dropdown_selection:has(img[src*="btn_arrow_down_padded.png"]) > span::after {
     content: "arrow_drop_down";
     font-size: 18px;
     vertical-align: sub;
-}
-body .btnv6_blue_hoverfade.queue_btn_active > span:has(img[src*="ico_selected.png"])::before,
-body .btnv6_white_transparent > span:has(img[src*="ico_selected.png"])::before {
-    content: "check";
-    font-size: 18px;
-    vertical-align: sub;
-}
-body .queue_menu_arrow > span:has(img[src*="btn_arrow_down_padded.png"])::before {
-    content: "arrow_drop_down";
-    font-size: 20px;
-    vertical-align: sub;
-}
-body .btnv6_blue_hoverfade.right > span > i.arrow_next::before {
-    content: "arrow_right_alt";
-    font-size: 20px;
-    vertical-align: top;
-    margin-top: -2px;
-}
-body a#VoteUpBtn i.thumb_up::before {
-    content: "thumb_up";
-    font-size: 20px;
-}
-body a#VoteDownBtn i.thumb_down::before {
-    content: "thumb_down";
-    font-size: 20px;
-}
-body a#ReportAppBtn i.reportv6::before {
-    content: "flag";
-    font-size: 20px;
-    vertical-align: top;
-    margin-top: -2px;
-}
-body a.linkbar:has(img[src*="ico_external_link.gif"])::after {
-    content: "open_in_new";
-    vertical-align: middle;
-    font-size: 10px;
-    margin-top: auto;
-    margin-bottom: auto;
-}
-body div#game_area_metalink:has(img[src*="iconExternalLink.gif"])::after {
-    content: "open_in_new";
-    vertical-align: baseline;
-    font-size: 10px;
 }
 body .curator_url:has(img[src*="external_16_white.png"])::after {
     content: "open_in_new";

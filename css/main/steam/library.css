@@ -226,6 +226,9 @@ body .UltraNarrowRightPanel ._11kuVRYZvWXn-3rBJ_6yL8:not(._3wbndu1paxHkciYr4rFJH
 ._3bWISeqP3H2j6YJnFwVEwu:not(.E5k6bKwdV9GHvwwZHYfzA) /* Header Category Fix */ {
     display: none;
 }
+._4jbG0oe2QO4- {
+    background: none;
+}
 
 /* Soundtrack */
 ._1R0eEV6Mxu9G0FnF8g9vNI {
@@ -1515,4 +1518,151 @@ html:has(._1bGewp3tfzqAF6fVTFFUOz[style*="display: none;"]) ._2iJsgdTIX9Tj23rWnB
 }
 .MillenniumThemes_Author a {
     cursor: pointer;
+}
+
+.DialogToggleField {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    border-radius: var(--corner-radius-extra-small);
+    margin-bottom: 0px;
+    &:first-child {
+        border-top-left-radius: var(--corner-radius-medium);
+        border-top-right-radius: var(--corner-radius-medium);
+    }
+    &:last-child,
+    &:nth-last-child(1 of .DialogToggleField) {
+        border-bottom-left-radius: var(--corner-radius-medium);
+        border-bottom-right-radius: var(--corner-radius-medium);
+    }
+}
+.DialogToggleField_Control {
+    background: none;
+    color: var(--md-sys-color-on-surface-variant);
+    align-self: center;
+    margin-right: 4px;
+    & .DialogToggleField_Option {
+        background: var(--toggle-background-color);
+        color: var(--toggle-foreground-color);
+        border-radius: var(--toggle-corner-radius);
+        &:not(.Active) {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        &.Active {
+            background: var(--toggle-background-color);
+            color: var(--toggle-foreground-color);
+        }
+        &:hover {
+            background: color-mix(in srgb, var(--toggle-background-color), currentColor var(--layer-action-hover));
+        }
+        &:active {
+            background: color-mix(in srgb, var(--toggle-background-color), currentColor var(--layer-action-active));
+        }
+        &.Off {
+            --toggle-background-color: var(--md-sys-color-primary);
+            --toggle-foreground-color: var(--md-sys-color-on-primary);
+            --toggle-corner-radius: var(--corner-radius-extra-small);
+            &.Active {
+                --toggle-background-color: var(--md-sys-color-secondary-container);
+                --toggle-foreground-color: var(--md-sys-color-on-secondary-container);
+                --toggle-corner-radius: var(--corner-radius-full);
+            }
+        }
+        &.On {
+            --toggle-background-color: var(--md-sys-color-secondary-container);
+            --toggle-foreground-color: var(--md-sys-color-on-secondary-container);
+            --toggle-corner-radius: var(--corner-radius-full);
+            &.Active {
+                --toggle-background-color: var(--md-sys-color-primary);
+                --toggle-foreground-color: var(--md-sys-color-on-primary);
+                --toggle-corner-radius: var(--corner-radius-extra-small);
+            }
+        }
+    }
+}
+
+[data-millennium-plugin*="auto-claim"] #popup_target {
+    & .autoclaim-toolbar-container > .autoclaim-toolbar-button {
+        border-radius: var(--corner-radius-full);
+        border-style: none;
+        background: transparent;
+        color: var(--md-sys-color-on-surface-variant);
+        &:hover {
+            background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
+            color: var(--md-sys-color-on-surface);
+        }
+    }
+    & form[role="dialog"] > div[style] {
+        --main-text-color: var(--md-sys-color-on-surface);
+        --secondary-text-color: var(--md-sys-color-outline);
+        --color-online: var(--md-sys-color-primary);
+        /* Text */
+        & [style*="color: rgb(224, 82, 82)"] {
+            color: var(--md-sys-color-error) !important;
+        }
+        /* Containers */
+        & div[style*="background: rgba(255, 255, 255, 0.04)"] {
+            background: var(--md-sys-color-surface-container-high) !important;
+            & img {
+                background: var(--md-sys-color-surface-container-lowest) !important;
+                border-radius: var(--corner-radius-small) !important;
+            }
+        }
+        & div[style*="border-radius: 8px"] {
+            border-radius: var(--corner-radius-extra-small) !important;
+            &:first-child {
+                border-top-left-radius: var(--corner-radius-medium) !important;
+                border-top-right-radius: var(--corner-radius-medium) !important;
+            }
+            &:last-child {
+                border-bottom-left-radius: var(--corner-radius-medium) !important;
+                border-bottom-right-radius: var(--corner-radius-medium) !important;
+            }
+        }
+        /* Tag */
+        & div[style*="border-radius: 4px"] {
+            border-radius: var(--corner-radius-extra-small) !important;
+            & > div[style*="width: 3px"] {
+                background: transparent !important;
+            }
+        }
+        /* Divider */
+        & div[style*="border-top: 1px solid rgba(255, 255, 255, 0.08)"] {
+            border-color: var(--md-sys-color-outline-variant) !important;
+        }
+        /* Buttons */
+        & button.DialogButton {
+            border-radius: var(--corner-radius-full) !important;
+            &[style*="padding: 10px 22px"] {
+                padding: 0px 8px !important;
+            }
+        }
+        /* Buttons Groups */
+        & button.autoclaim-pill {
+            --button-background-color: var(--md-sys-color-surface-container-high);
+            --button-foreground-color: var(--md-sys-color-on-surface-variant);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            border-radius: var(--corner-radius-full);
+            &:not(.is-active) {
+                &:not(:first-child):not(:last-child) {
+                    border-radius: var(--corner-radius-extra-small);
+                }
+                &:first-child {
+                    border-top-right-radius: var(--corner-radius-medium);
+                    border-bottom-right-radius: var(--corner-radius-medium);
+                }
+                &:last-child {
+                    border-top-left-radius: var(--corner-radius-medium);
+                    border-bottom-left-radius: var(--corner-radius-medium);
+                }
+            }
+            &.is-active {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                border-radius: var(--corner-radius-full);
+            }
+        }
+    }
 }

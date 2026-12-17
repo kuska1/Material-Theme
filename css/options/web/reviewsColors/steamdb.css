@@ -1,0 +1,13 @@
+body.v7menu {
+    --md-settings-review-color-negative: #ee6600;
+    --md-settings-review-color-mixed: #ffcc33;
+    --md-settings-review-color-positive: #66cc33;
+    &.app [data-featuretarget="appreviews"] {
+        --md-settings-review-color-negative-container: #ee6600;
+        --md-settings-review-color-on-negative-container: #491a00;
+        --md-settings-review-color-mixed-container: #ffcc33;
+        --md-settings-review-color-on-mixed-container: #705700;
+        --md-settings-review-color-positive-container: #66cc33;
+        --md-settings-review-color-on-positive-container: #1c5200;
+    }
+}

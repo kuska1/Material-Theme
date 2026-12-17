@@ -1,11 +1,11 @@
-body.widestore,
+body.v7menu,
 body.r0DFA3TwTH8- :where(#StoreTemplate) {
+    --md-settings-price-color: var(--md-sys-color-primary);
+    --md-settings-bundle-color: var(--md-sys-color-primary-container);
+    --md-settings-on-bundle-color: var(--md-sys-color-on-primary-container);
     & :is(
         .pnC74wQYjms-,
-        .steamdb_prices_top > b,
-        #package_savings_bar,
-        .package_totals_row.highlight,
-        .package_totals_row.highlight > .price
+        .steamdb_prices_top > b
     ) {
         color: var(--md-sys-color-primary);
     }
@@ -45,6 +45,16 @@ body.r0DFA3TwTH8- :where(#StoreTemplate) {
                 /* color: color-mix(in srgb, var(--md-sys-color-secondary), var(--md-sys-color-on-surface) 50%); */
                 opacity: 1;
             }
+        }
+    }
+}
+
+body.checkout {
+    --md-settings-price-color: var(--md-sys-color-primary);
+    & .payment_method_review_method_label ~ .edit_method {
+        opacity: 0.8;
+        &:hover {
+            opacity: 1;
         }
     }
 }

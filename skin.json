@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.6.2",
+    "version": "1.6.3",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -636,7 +636,7 @@
                 }
             }
         },
-        "Store Header Always Visible": {
+        "Header Always Visible": {
             "description": "Makes store header always visible.",
             "default": "yes",
             "tab": "Web",
@@ -650,8 +650,8 @@
                 }
             }
         },
-        "Store Cash Related based on Source Color": {
-            "description": "Store Cash discounts & price based on Color Scheme",
+        "Money Related based on Source Color": {
+            "description": "Discounts & price color based on Color Scheme",
             "default": "yes",
             "tab": "Web",
             "section": "Store",
@@ -659,7 +659,7 @@
                 "no": {},
                 "yes": {
                     "TargetCss": {
-                        "affects": ["^https:\/\/(store|checkout)\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/cashToPrimary.css"
+                        "affects": ["^https:\/\/(store|checkout)\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/moneyToPrimary.css"
                     }
                 }
             }
@@ -688,6 +688,135 @@
                 "yes": {
                     "TargetCss": {
                         "affects": ["^https:\/\/store\\.steampowered\\.com\/(app|bundle)\/.*?$"], "src": "css/options/web/hideBroadcastingContainer.css"
+                    }
+                }
+            }
+        },
+        "App Reviews Color": {
+            "description": "Change flag color for reviews",
+            "default": "Color Accent",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "Color Accent": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/reviewsColors/accent.css"
+                    }
+                },
+                "Steam": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/reviewsColors/steam.css"
+                    }
+                },
+                "SteamDB": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/reviewsColors/steamdb.css"
+                    }
+                }
+            }
+        },
+        "App Capsule Flag Color - Wishlist": {
+            "description": "Change flag color for \"Wishlist\"",
+            "default": "Secondary",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "Primary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/wishlistPrimary.css"
+                    }
+                },
+                "Secondary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/wishlistSecondary.css"
+                    }
+                },
+                "Tertiary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/wishlistTertiary.css"
+                    }
+                }
+            }
+        },
+        "App Capsule Flag Color - In Library": {
+            "description": "Change flag color for \"In Library\"",
+            "default": "Tertiary",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "Primary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/libraryPrimary.css"
+                    }
+                },
+                "Secondary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/librarySecondary.css"
+                    }
+                },
+                "Tertiary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/libraryTertiary.css"
+                    }
+                }
+            }
+        },
+        "App Capsule Flag Color - In Cart": {
+            "description": "Change flag color for \"In Cart\"",
+            "default": "Tertiary",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "Primary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/cartPrimary.css"
+                    }
+                },
+                "Secondary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/cartSecondary.css"
+                    }
+                },
+                "Tertiary": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/cartTertiary.css"
+                    }
+                }
+            }
+        },
+        "App Capsule Flag Color - Misc": {
+            "description": "Change flag color for miscellaneous like \"Today's Deal\"",
+            "default": "Tertiary Container",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "Primary Container": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/miscPrimary.css"
+                    }
+                },
+                "Secondary Container": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/miscSecondary.css"
+                    }
+                },
+                "Tertiary Container": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com(?:\/.*)?$"], "src": "css/options/web/flagsColors/miscTertiary.css"
+                    }
+                }
+            }
+        },
+        "Alternative App Page Styling": {
+            "description": "Google Play's App Page Style.",
+            "default": "no",
+            "tab": "Web",
+            "section": "Store",
+            "values": {
+                "no": {},
+                "yes": {
+                    "TargetCss": {
+                        "affects": ["^https:\/\/store\\.steampowered\\.com\/(app|bundle)\/.*?$"], "src": "css/options/web/altStoreAppPageStyle.css"
                     }
                 }
             }
@@ -1016,6 +1145,11 @@
                     "TargetCss": {
                         "affects": [".*"], "src": "css/options/extra/loading/colorscheme.css"
                     }
+                },
+                "Shapes": {
+                    "TargetCss": {
+                        "affects": [".*"], "src": "css/options/extra/loading/shapes.css"
+                    }
                 }
             }
         },
@@ -1148,6 +1282,10 @@
         {
 			"MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
 			"TargetCss": "css/main/steam/signin.css"
+		},
+        {
+			"MatchRegexString": "^https:\/\/checkout\\.steampowered\\.com(?:\/.*)?$",
+			"TargetCss": "css/main/web/checkout.css"
 		},
         {
 			"MatchRegexString": "^https:\/\/store\\.steampowered\\.com(?:\/.*)?$",

@@ -1,0 +1,5 @@
+body.v7menu, 
+body #StoreTemplate {
+    --md-settings-flag-color-wishlist: var(--md-sys-color-primary);
+    --md-settings-flag-color-on-wishlist: var(--md-sys-color-on-primary);
+}

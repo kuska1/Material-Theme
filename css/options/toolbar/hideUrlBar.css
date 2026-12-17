@@ -8,12 +8,12 @@ body :where(#popup_target) {
             /* z-index: 99999; */
             top: 0;
             right: 0;
-            transform: translateY(100%);
+            transform: translateY(90%);
             background: none;
-            & > div:not(.extensions-bar-container) {
+            & > div:not(:is(.extensions-bar-container, .autoclaim-toolbar-container)) {
                 display: none;
             }
-            & > .extensions-bar-container {
+            & > :is(.extensions-bar-container, .autoclaim-toolbar-container) {
                 margin-right: 0;
             }
         }
