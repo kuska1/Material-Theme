@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.6.3",
+    "version": "1.6.4",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -1302,6 +1302,10 @@
         {
 			"MatchRegexString": "^https:\/\/steamcommunity\\.com\/(id|profiles)\/[^\/?#]+\/edit\/(info|avatar|background|miniprofile|theme|goldenprofile|favoritebadge|favoritegroup|showcases|settings)\/?$",
 			"TargetCss": "css/main/web/editProfile.css"
+		},
+        {
+			"MatchRegexString": "^https:\/\/store\\.steampowered\\.com\/account\/?(preferences|familymanagement|authorizeddevices|languagepreferences|cookiepreferences|notificationsettings|gatedaccess)?\/?([?#].*)?$",
+			"TargetCss": "css/main/web/account.css"
 		}
     ]
 }

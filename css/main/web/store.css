@@ -1,6 +1,14 @@
 /*! Refactoring in progress!!! Restyle folder will be deprecated in future, no longer confusing separated styles. */
 
 /* - HOME PAGE - */
+/* Root */
+body.v7 {
+    --md-page-containers-border-radius: var(--corner-radius-medium);
+    &.seasonal_sale {
+        background-color: var(--md-sys-color-surface);
+        background-blend-mode: var(--scheme-light, color-burn) var(--scheme-dark, luminosity);
+    }
+}
 /* Colors */
 body.v7menu {
     background: var(--md-sys-color-surface);
@@ -33,7 +41,7 @@ body.v7menu {
         &:is(.positive) {
             --review-color: var(--md-settings-review-color-positive, var(--md-sys-color-primary));
         }
-        &:is(.not_enough_reviews) {
+        &:is(.not_enough_reviews, .no_reviews) {
             --review-color: var(--md-sys-color-outline);
         }
     }
@@ -73,6 +81,11 @@ body.v7menu :is(.ds_flag, .UcrgejVf5aA-) {
     &:is(.ds_owned_flag, .OferR7G18q8-) {
         background-color: var(--md-settings-flag-color-library, var(--md-sys-color-tertiary));
         color: var(--md-settings-flag-color-on-library, var(--md-sys-color-on-tertiary));
+    }
+    /* Ignored */
+    &:is(.ds_ignored_flag, .hEMzwaA6L4s-) {
+        background-color: var(--md-sys-color-error);
+        color: var(--md-sys-color-on-error);
     }
 }
 body.v7menu :is(.broadcast_live_stream_icon) {
@@ -1193,15 +1206,16 @@ body:is(.v7) .home_pagecontent_ctn {
         }
         /* Thumbs */
         & :is(.carousel_thumbs) > :is(div) {
+            --carousel-background: var(--md-sys-color-secondary-container);
             border-radius: var(--corner-radius-full);
             transition: all 350ms var(--animation-standart-slow-effects);
-            background: var(--md-sys-color-secondary-container);
+            background: var(--carousel-background);
             &:hover:not(.focus) {
-                background: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-sys-color-surface) var(--layer-action-hover));
+                background: color-mix(in srgb, var(--carousel-background), var(--md-sys-color-surface) var(--layer-action-hover));
             }
             &:is(.focus) {
+                --carousel-background: var(--md-sys-color-primary);
                 width: 32px;
-                background: var(--md-sys-color-primary);
             }
         }
         & :is(.I8j65FBXdOY-) > :is(button.carousel__dot) {
@@ -1216,6 +1230,28 @@ body:is(.v7) .home_pagecontent_ctn {
             }
             &:is(.carousel__dot--selected) {
                 color: var(--md-sys-color-primary);
+            }
+        }
+    }
+    /* Seasonal */
+    & :is(.ctn_background) {
+        background: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+        border-radius: var(--corner-radius-medium);
+        & :is(.home_section_title, .home_section_subtitle) {
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        & .see_more_link .btnv6_white_transparent {
+            --button-background-color: var(--md-sys-color-secondary);
+            --button-foreground-color: var(--md-sys-color-on-secondary);
+            background: var(--button-background-color);
+        }
+        & .carousel_thumbs {
+            & > div {
+                --carousel-background: var(--md-sys-color-outline);
+                &.focus {
+                    --carousel-background: var(--md-sys-color-secondary);
+                }
             }
         }
     }
@@ -1267,6 +1303,53 @@ body:is(.v7) .store_main_capsule {
     }
 }
 
+/* Hero Capsules */
+body:is(.v7) .hero_row {
+    & .hero_capsule {
+        border-radius: var(--md-page-containers-border-radius);
+        & > :is(a, img) {
+            border-radius: var(--md-page-containers-border-radius);
+        }
+        & .hero_discount {
+            margin-bottom: 6px;
+            margin-right: 6px;
+        }
+        & .capsule_hover_screenshots {
+            border-radius: var(--corner-radius-none);
+            background: var(--md-sys-color-surface-container-low);
+            & .hover_video_container,
+            & :is(img, video) {
+                border-radius: var(--corner-radius-medium);
+            }
+        }
+        & .hero_data {
+            background: var(--md-sys-color-surface-container-low);
+            color: var(--md-sys-color-on-surface-variant);
+            & .hero_name {
+                color: var(--md-sys-color-on-surface);
+            }
+            & .hero_tag {
+                background: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
+                border-radius: var(--corner-radius-extra-small);
+            }
+        }
+        &:hover {
+            & .hero_discount {
+                background: transparent;
+            }
+        }
+    }
+}
+
+/* Seasonal Banner */
+body:is(.v7) .home_seasonal_banner {
+    border-radius: var(--md-page-containers-border-radius);
+    & .home_seasonal_banner_button {
+        border-radius: var(--corner-radius-full);
+    }
+}
+
 /* Capsules */
 body:is(.v7) :is(.sale_capsule) {
     & .capsule_image_ctn {
@@ -1274,6 +1357,10 @@ body:is(.v7) :is(.sale_capsule) {
         border-radius: var(--md-page-store-cards-border-radius);
         & > :is(img, video) {
             border-radius: var(--md-page-store-cards-border-radius);
+        }
+        &:has( > .capsule_row_ctn) {
+            border-bottom-left-radius: var(--corner-radius-none);
+            border-bottom-right-radius: var(--corner-radius-none);
         }
     }
     & .capsule_row_ctn {
@@ -1530,13 +1617,8 @@ body .home_page_takeover_link a {
     border-bottom-right-radius: var(--corner-radius-large);
 } */
 /* Banner */
-body .home_page_takeunder,
 body ._2WMiQ5MbP_ReyaX5DOpoUD ._1_lNQ4U_L9dnN9dgC8h-m_ img {
     border-radius: var(--corner-radius-large);
-    box-shadow: unset;
-}
-body .franchise_notice {
-    border-radius: var(--corner-radius-medium);
     box-shadow: unset;
 }
 /* Discounts and Events - current Store home carousel */
@@ -1631,6 +1713,36 @@ body.v7 :is(#module_discounts_and_events) {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/* Discovery Queue - Earn Stickers */
+body.v7 div[data-featuretarget="discovery-queue-home"] .iM2I4-tfnLE- {
+    /* Stickers */
+    & .KDX5pz7nAYo- {
+        background: var(--md-sys-color-inverse-surface);
+        border-radius: var(--corner-radius-small);
+        box-shadow: var(--elevation-level2);
+    }
+    /* Container */
+    & .T7waTVmQ-5w- {
+        background: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface-variant);
+        border-radius: var(--md-page-containers-border-radius);
+        /* Arrow */
+        &::after {
+            border-color: var(--md-sys-color-surface-container-low);
+        }
+        /* Title */
+        & .d7Oav574vtg- {
+            color: var(--md-sys-color-on-surface);
+        }
+        & a {
+            color: var(--md-sys-color-on-surface);
+            &:hover {
+                color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
             }
         }
     }
@@ -1745,6 +1857,34 @@ body.v7 #home_wishlistdlc_section {
             background: var(--md-sys-color-surface-container-low);
             & .capsule_image_ctn > :is(img, video) {
                 border-radius: var(--md-page-store-cards-border-radius);
+            }
+        }
+    }
+}
+
+/* Top New Releases */
+body.v7 .top_new_releases_carousel {
+    & .home_pagecontent_ctn {
+        & .top_new_releases_date {
+            background: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
+            border-radius: var(--corner-radius-extra-small);
+        }
+        & .see_more_link .btnv6_white_transparent {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+        }
+        & .top_new_releases_carousel_bg {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border-radius: var(--md-page-containers-border-radius);
+        }
+        & .carousel_thumbs {
+            & > div {
+                --carousel-background: var(--md-sys-color-outline);
+                &.focus {
+                    --carousel-background: var(--md-sys-color-secondary);
+                }
             }
         }
     }
@@ -2214,6 +2354,20 @@ body.v7 #content_more {
             & .home_content a.btnv6_white_transparent {
                 --button-background-color: var(--md-sys-color-secondary-container);
                 --button-foreground-color: var(--md-sys-color-on-secondary-container);
+                background: var(--button-background-color);
+                color: var(--button-foreground-color) !important;
+                border-radius: var(--button-corner-radius);
+                & > span {
+                    color: currentColor;
+                }
+                &:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover {
+                    background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-hover));
+                    color: var(--button-foreground-color) !important;
+                }
+                &:not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):active {
+                    background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-active));
+                    color: var(--button-foreground-color) !important;
+                }
             }
         }
     }
@@ -2408,6 +2562,20 @@ body:is(.app, .sub) .queue_and_playtime {
             color: var(--md-sys-color-on-tertiary-container);
         }
     }
+    /* Sign In Fallback */
+    & .queue_ctn {
+        background: var(--md-page-containers-background-color);
+        border-radius: var(--md-page-containers-border-radius);
+        & p {
+            color: var(--md-sys-color-on-surface);
+            & a {
+                color: var(--md-sys-color-primary);
+                &:hover {
+                    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+                }
+            }
+        }
+    }
 }
 body:is(.app, .sub) #queueCtn :where(#queueActionsCtn, .queue_actions_ctn) > div {
     & .btnv6_blue_hoverfade {
@@ -2513,6 +2681,86 @@ body:is(.app, .sub) #queueCtn :where(#queueActionsCtn, .queue_actions_ctn) > div
         }
     }
 }
+
+/* Queue Context Menu */
+body:is(.app, .sub) .queue_menu_flyout {
+    padding-block: 6px;
+    border-radius: var(--corner-radius-extra-small);
+    box-shadow: var(--elevation-level2);
+    background: var(--md-sys-color-surface-container);
+    & .queue_menu_option {
+        --list-item-background-color: transparent;
+        --list-item-foreground-color: var(--md-sys-color-on-surface);
+        background: var(--list-item-background-color);
+        color: var(--list-item-foreground-color);
+        & .queue_menu_option_label {
+            color: inherit;
+            & > .option_title {
+                color: inherit;
+            }
+            & > .option_subtitle {
+                color: var(--md-sys-color-outline);
+            }
+        }
+        &:is(:hover) {
+            background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-hover));
+            color: var(--list-item-foreground-color);
+        }
+        &:is(:active) {
+            background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-active));
+            color: var(--list-item-foreground-color);
+        }
+    }
+    & [data-featuretarget="wishlist-item-categories"] {
+        --color-text-light-title: var(--md-sys-color-on-surface);
+        --color-text-light-note: var(--md-sys-color-outline);
+        /* Button */
+        & span ~ button.kJp0zXFfeYs- {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            border-radius: var(--corner-radius-full);
+            border-style: none;
+            &:hover {
+                background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-hover));
+            }
+            &:active {
+                background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-active));
+            }
+        }
+        /* Tags */
+        & .qyrAWwPB5NQ- .gkSYGkz7qzU- {
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--corner-radius-extra-small);
+            background: transparent;
+            color: var(--md-sys-color-on-surface-variant);
+            box-shadow: none;
+            &:focus-visible {
+                border-color: var(--md-sys-color-primary);
+                box-shadow: var(--elevation-level1);
+            }
+            &:is(:hover, :active) {
+                border-color: var(--md-sys-color-outline);
+                box-shadow: var(--elevation-level2);
+            }
+        }
+    }
+}
+body:is(.app, .sub) :is(.queue_btn_menu:hover .queue_menu_flyout, .queue_menu_flyout:hover, .queue_menu_flyout.force_expand, [aria-expanded=true] ~ .queue_menu_flyout) {
+    background: var(--md-sys-color-surface-container);
+}
+body:is(.app, .sub) .queue_btn_menu {
+    &.not_interested #queue_ignore_menu_option_not_interested,
+    &.owned_elsewhere #queue_ignore_menu_option_owned_elsewhere {
+        --list-item-background-color: var(--md-sys-color-secondary-container);
+        --list-item-foreground-color: var(--md-sys-color-on-secondary-container);
+        & .queue_menu_option_label > .option_subtitle {
+            color: inherit;
+        }
+    }
+}
+
 
 /* Actions: Already Owned */
 body:is(.app, .sub) .queue_and_playtime .game_area_already_owned {
@@ -2803,6 +3051,9 @@ body:is(.sub) .bundle_package_item {
                 color: var(--md-sys-color-outline)
             }
         }
+        &.ds_flagged.ds_owned .tab_item_content .tab_item_name {
+            color: var(--md-sys-color-outline);
+        }
     }
 }
 /* Bundle Page Total */
@@ -2919,6 +3170,27 @@ body:is(.app, .sub) :is(.early_access_banner) {
     & a.btnv6_blue_hoverfade {
         border-style: none;
         background: var(--button-background-color);
+    }
+}
+
+/* Franchise Banner */
+body:is(.app) .franchise_notice {
+    box-shadow: none;
+    border-radius: var(--md-page-containers-border-radius);
+    &:hover {
+        box-shadow: var(--elevation-level2);
+    }
+}
+
+/* Awards Banner */
+body:is(.app) div[data-featuretarget="steam-awards-app-banner"] {
+    /* Container */
+    & a:not(a a) > div {
+        border-radius: var(--md-page-containers-border-radius);
+        /* Vote */
+        & .f-g7wEuNEAA- {
+            border-radius: var(--corner-radius-full);
+        }
     }
 }
 
@@ -3138,7 +3410,16 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_pur
         max-width: 90%;
         color: var(--md-sys-color-on-surface-variant);
     }
-    /* Under Title */
+    & > .game_area_purchase_game_dropdown_description {
+        color: var(--md-sys-color-on-surface-variant);
+        & a {
+            color: var(--md-sys-color-primary);
+            &:hover {
+                color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
+            }
+        }
+    }
+    /* Other Description Info */
     & > span,
     & > div > span {
         color: var(--md-sys-color-on-surface-variant);
@@ -3159,6 +3440,9 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_pur
         }
         & a {
             color: var(--md-sys-color-outline);
+            &.package_contents_show_more_link {
+                color: var(--md-sys-color-on-surface-variant);
+            }
             &:hover {
                 color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
             }
@@ -3185,7 +3469,7 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_pur
     }
 }
 /* Purchase: Actions */
-body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) :where(.game_area_purchase_game) .game_purchase_action {
+body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) {
     /* SteamDB Id */
     & a.steamdb_link {
         --top-base-value: 16px;
@@ -3208,6 +3492,36 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) :where(.game_a
     & .game_purchase_action_bg {
         border-radius: var(--corner-radius-full);
         background: var(--md-sys-color-surface-container-lowest);
+        & .game_area_purchase_game_dropdown_panel {
+            & .game_area_purchase_game_dropdown_selection {
+                background: none;
+                color: var(--md-sys-color-on-surface);
+            }
+            & .game_area_purchase_game_dropdown_menu_container {
+                padding: 6px 0px;
+                border-radius: var(--corner-radius-extra-small);
+                background: var(--md-sys-color-surface-container);
+                box-shadow: var(--elevation-level2);
+                & table {
+                    background: none;
+                    & tr {
+                        --list-item-background-color: transparent;
+                        --list-item-foreground-color: var(--md-sys-color-on-surface);
+                        background: var(--list-item-background-color);
+                        color: var(--list-item-foreground-color);
+                        &:hover {
+                            background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-hover));
+                        }
+                        &:active {
+                            background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-active));
+                        }
+                    }
+                    & .game_area_purchase_game_dropdown_menu_item_savings {
+                        color: var(--md-settings-price-color, #a3ce08);
+                    }
+                }
+            }
+        }
         & .btn_addtocart .btn_green_steamui {
             --button-background-color: var(--md-sys-color-primary);
             --button-foreground-color: var(--md-sys-color-on-primary);
@@ -3218,6 +3532,7 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) :where(.game_a
         }
         & .game_purchase_price {
             color: var(--md-sys-color-outline);
+            background: none;
         }
         & .discount_final_price {
             color: var(--md-sys-color-on-surface);
@@ -3736,6 +4051,7 @@ body:is(.app, .sub) div[data-featuretarget="achievements"] {
 
     & a[href*="/achievements/"] {
         color: var(--md-sys-color-on-surface);
+        --color-greyneutral-5: var(--md-sys-color-surface-container-low);
         background: var(--md-sys-color-surface-container-low);
         border-radius: var(--md-settings-achievements-icon-radius, 0);
 
@@ -4059,7 +4375,7 @@ body:is(.app, .sub) .related_items_ctn :is([data-featuretarget^="store-sale"], [
     /* & :is(.FsYxDNcAXaI-, .Y2-ks0gaz6E-, .nKsKxQO2ePs-, .SGAqJ5sWDFk-, ._4fKmv-vjN18-), */
     & .Panel.Focusable:not(.Panel.Focusable .Panel.Focusable) {
         background: var(--md-page-containers-background-color);
-        border-radius: var(--corner-radius-medium);
+        border-radius: var(--md-page-containers-border-radius);
         box-shadow: none;
         & :is(.WIwkMbgLHtY-, .XBv92QzB8Xc-) {
             & img._0TvMEJF9krg- {
@@ -4069,6 +4385,21 @@ body:is(.app, .sub) .related_items_ctn :is([data-featuretarget^="store-sale"], [
                 color: var(--md-sys-color-on-surface);
                 &:hover {
                     color: color-mix(in srgb, var(--md-sys-color-on-surface), var(--md-sys-color-primary) 50%);
+                }
+            }
+        }
+        /* Follow X */
+        & .XtS1zGf5ZRM- {
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface-variant);
+            border-radius: var(--md-page-containers-border-radius);
+            backdrop-filter: none;
+            padding-block: 8px;
+            /* Title */
+            & .hY-CgdpCe3g- a {
+                color: var(--md-sys-color-on-surface);
+                &:hover {
+                    color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
                 }
             }
         }
@@ -4085,6 +4416,7 @@ body:is(.app, .sub) .related_items_ctn :is([data-featuretarget^="store-sale"], [
         background: var(--button-background-color);
         color: var(--button-foreground-color);
         border-radius: var(--button-corner-radius);
+        box-shadow: none;
 
         & > span,
         & > .FollowBtnText {
@@ -4101,6 +4433,7 @@ body:is(.app, .sub) .related_items_ctn :is([data-featuretarget^="store-sale"], [
 
         &:is(:hover) {
             background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+            box-shadow: none;
         }
         &:is(:active, :focus-visible, .gpfocus) {
             background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
@@ -4284,7 +4617,7 @@ body:is(.app, .sub) [data-featuretarget="appreviews"] {
     }
 
     /* Score Card (Overall and Recent) */
-    & .PwTlk5b4Rh0- {
+    & :is(.PwTlk5b4Rh0-, ._3tTNLTWh51g-) {
         --review-card-fill: var(--md-settings-review-color-negative-container, var(--md-sys-color-error-container));
         --review-card-ink: var(--md-settings-review-color-on-negative-container, var(--md-sys-color-on-error-container));
         --review-card-muted: color-mix(in srgb, var(--review-card-ink), transparent 25%);
@@ -4305,7 +4638,9 @@ body:is(.app, .sub) [data-featuretarget="appreviews"] {
 
         /* Card Label ("Overall Reviews:") and Review Count */
         & .VxxhsJVwAVI-,
-        & ._4zGuwHiO90Y- {
+        & ._4zGuwHiO90Y-,
+        & ._3tTNLTWh51g-,
+        & ._0J6O0kq9Hts- {
             color: var(--review-card-muted);
             text-shadow: none;
         }
@@ -4725,6 +5060,9 @@ body .game_area_purchase_game {
         position: absolute;
         bottom: 16px;
         left: 16px;
+        & a:hover > img {
+            opacity: 0.8;
+        }
     }
 
     &:has(.package_in_library_flag) .game_area_purchase_platform {
@@ -4736,12 +5074,12 @@ body .game_area_purchase_game {
         color: var(--md-sys-color-on-surface);
     }
 
-    Limited-Time Purchase Notices
+    /* Limited-Time Purchase Notices */
     & :is(.game_purchase_discount_countdown, .game_purchase_discount_quantity) {
         color: var(--md-sys-color-primary);
     }
 
-    Free-to-Keep Prices
+    /* Free-to-Keep Prices */
     &:has(> form[action$="/freelicense/addfreelicense/"]):has(> .game_purchase_discount_quantity) {
         & .game_purchase_action_bg .discount_prices { background: transparent; }
     }
@@ -4754,43 +5092,6 @@ body .game_area_purchase_game_dropdown_right_panel {
     text-align: right;
 }
 
-/* Purchase Price and Actions */
-body .game_purchase_action_bg,
-body .game_purchase_action .game_purchase_price {
-    border-radius: var(--corner-radius-full);
-    background: var(--md-sys-color-surface-container-lowest);
-}
-
-body .game_purchase_action .game_purchase_price {
-    color: var(--md-sys-color-outline);
-}
-
-body .game_purchase_action_bg {
-    & .btn_medium,
-    & .btn_medium > span {
-        border-radius: var(--corner-radius-full);
-    }
-
-    & .game_purchase_discount .discount_prices {
-        background: transparent;
-        padding-inline: 0;
-        margin-inline: 4px;
-    }
-}
-
-html body .game_purchase_action_bg .discount_block .discount_prices {
-    & .discount_final_price { color: var(--md-sys-color-on-surface); }
-
-    & .discount_original_price {
-        color: var(--md-sys-color-outline);
-
-        &::before {
-            border-bottom-color: var(--md-sys-color-outline);
-            box-shadow: none;
-        }
-    }
-}
-
 /* Compare Editions */
 body:is(.app, .sub) .game_purchase_options_editions_header {
     background: none;
@@ -4798,19 +5099,17 @@ body:is(.app, .sub) .game_purchase_options_editions_header {
         color: var(--md-sys-color-on-surface);
     }
     & .game_purchase_options_editions_header_compare_button {
-        border-style: none;
+        --button-background-color: transparent;
+        --button-foreground-color: var(--md-sys-color-primary);
+        background: var(--button-background-color);
+        color: var(--button-foreground-color);
         border-radius: var(--corner-radius-full);
-        color: var(--md-sys-color-primary);
-        background: transparent;
-
+        border-style: none;
         &:hover {
-            border-style: none;
-            color: var(--md-sys-color-primary);
-            background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-hover));
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
         }
         &:active {
-            color: var(--md-sys-color-primary);
-            background: color-mix(in srgb, transparent, var(--md-sys-color-primary) var(--layer-action-active));
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
         }
     }
 }
@@ -5070,34 +5369,6 @@ body:is(.app, .sub) #game_highlights .gamehighlight_desktopcarousel {
     }
 }
 
-/* Discovery Queue */
-body .queue_ctn {
-    border-radius: var(--corner-radius-medium);
-    padding-bottom: 2px;
-}
-body .btn_next_in_queue,
-body .next_in_queue_content {
-    border-radius: var(--corner-radius-full);
-    text-align: center;
-    text-shadow: unset;
-    padding-inline: unset;
-}
-body .btn_next_in_queue span,
-body .btn_next_in_queue span .queue_sub_text {
-    text-shadow: unset;
-}
-body .btn_next_in_queue:after {
-    display: none;
-}
-body .queue_controls_description {
-    width: fit-content;
-    margin: 6px;
-    padding-inline: 12px;
-    border-radius: var(--corner-radius-medium);
-}
-html body .next_in_queue_area {
-    width: fit-content;
-}
 /* Containers */
 body .lqD2vDqW515szC9Dt3o8c,
 html.DesktopUI body .lqD2vDqW515szC9Dt3o8c {
@@ -5263,10 +5534,68 @@ body ._3KAysk4dlhWETa6ixz7V2j {
     margin: auto;
 }
 
-
+/* Check Full Game */
+body:is(.app, .sub) [data-featuretarget="parentappwidget"] {
+    & .Panel {
+        border-radius: var(--md-page-containers-border-radius);
+        background: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+        & a > img {
+            border-radius: var(--md-page-containers-border-radius);
+        }
+        /* Titile */
+        & .nL42CwuwEAI- {
+            color: var(--md-sys-color-on-secondary-container);
+            &:hover {
+                color: var(--md-sys-color-on-surface);
+            }
+        }
+        /* Price */
+        & .oWqwv9OuU6E- {
+            gap: 6px;
+            /* Button */
+            & .bux5R6XRmCw- {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                background: var(--button-background-color);
+                color: var(--button-foreground-color);
+                border-radius: var(--corner-radius-full);
+                border-style: none;
+                box-shadow: none;
+                &:hover {
+                    background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-hover));
+                    box-shadow: none;
+                }
+                &:active {
+                    background: color-mix(in srgb, var(--button-background-color), currentColor var(--layer-action-active));
+                }
+            }
+        }
+    }
+}
 
 /* Store App Events */
 body:is(.app, .sub) [data-featuretarget="events-row"] {
+    /* Title */
+    & h2:not(h2 h2) {
+        & > div[role="button"] {
+            --button-background-color: transparent;
+            --button-foreground-color: var(--md-sys-color-primary);
+            --button-corner-radius: var(--corner-radius-full);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            border-radius: var(--corner-radius-full);
+            border-style: none;
+            &:is(:hover) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                color: var(--button-foreground-color);
+            }
+            &:is(:active, :focus-visible) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                color: var(--button-foreground-color);
+            };
+        }
+    }
     /* Container */
     & ._630lLH8fjII- {
         background: var(--md-sys-color-surface-variant);
@@ -5393,7 +5722,7 @@ body .game_area_purchase_game:has(.steamdb_link ~ .steamdb_link) > h1 {
     padding-bottom: 12px;
 } */
 /* Package Landing Page */
-body .package_landing_page_item_list_scrolling {
+/* body .package_landing_page_item_list_scrolling {
     max-height: unset;
 }
 body [data-featuretarget="parentappwidget"] .Panel,
@@ -5425,7 +5754,7 @@ body [data-featuretarget="parentappwidget"] .StoreSaleDiscountBox {
     height: 32px;
     padding: 0 10px;
     border-radius: var(--corner-radius-full);
-}
+} */
 
 /* App Description */
 body {
@@ -6325,11 +6654,6 @@ body .DCat1zs4gq0- {
     border-radius: var(--corner-radius-extra-small);
     box-shadow: unset;
 }
-body .queue_menu_flyout {
-    padding-block: 8px;
-    border-radius: var(--corner-radius-small);
-    box-shadow: var(--elevated-shadow);
-}
 body .game_area_purchase_game_dropdown_menu_container {
     padding: 8px 0px;
     border-radius: var(--corner-radius-small);
@@ -6739,6 +7063,12 @@ body .similar_grid_item .similar_grid_capsule img {
 }
 html body.v6 h2.morelike_section_divider {
     border-style: none;
+}
+
+body:is(.sale_page_n_section) {
+    & button[role="button"] {
+        border-radius: var(--corner-radius-full);
+    }
 }
 
 [data-millennium-plugin*="protondb"] {

@@ -174,13 +174,19 @@ body.responsive_page .popup_block {
             --list-item-foreground-color: var(--md-sys-color-on-surface);
             background: var(--list-item-background-color);
             color: var(--list-item-foreground-color);
-            &:hover {
-                background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-hover));
-                color: var(--list-item-foreground-color);
+            &:not(.group_invite_menu_option_disabled) {
+                &:hover {
+                    background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-hover));
+                    color: var(--list-item-foreground-color);
+                }
+                &:is(:active, .focus) {
+                    background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-active));
+                    color: var(--list-item-foreground-color);
+                }
             }
-            &:is(:active, .focus) {
-                background: color-mix(in srgb, var(--list-item-background-color), var(--list-item-foreground-color) var(--layer-action-active));
-                color: var(--list-item-foreground-color);
+            &:is(.group_invite_menu_option_disabled) {
+                display: block;
+                cursor: not-allowed;
             }
         }
     }
@@ -293,7 +299,7 @@ body :is(a, button, span, div)[class*="btnv6_"] {
         }
     }
 }
-body :is(a, span, div)[class*="btn_"][class*="_steamui"] {
+body :is(a, button, span, div)[class*="btn_"][class*="_steamui"] {
     --button-background-color: var(--md-sys-color-primary);
     --button-foreground-color: var(--md-sys-color-on-primary);
     --button-corner-radius: var(--corner-radius-full);
