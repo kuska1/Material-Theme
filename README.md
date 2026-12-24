@@ -54,6 +54,26 @@
 * Loading style
 * Hide scrollbar
 
+### Desktop background
+Open **Theme Settings → Material → Style → Background** to choose a local file.
+**Select** opens a single file picker. The field displays the absolute path
+when available, or the filename when the browser only exposes the file.
+Select **Apply wallpaper** to apply the selected media. Select **Fill**, **Fit**, or **Stretch**
+to control sizing. Videos loop silently. Local files are stored in the Steam
+window's IndexedDB and persist across restarts.
+
+Select **Matugen** under Color to generate a palette from the background image
+or the video's first decoded frame.
+
+The wallpaper is rendered in the Steam desktop window. Store and Community
+pages receive transparent background styling where the Steam browser compositor
+supports it. Restart Steam after changing the Background enable toggle, as with
+other Millennium theme conditions.
+
+The implementation takes inspiration from
+[QQNT Liuli](https://github.com/LilycleHeart/qqnt-liuli-theme) and
+[Steam Leimu](https://github.com/yufengOvO/steam-leimu/).
+
 ## TODO:
 ### UI
 * Store, Community restyles, etc...

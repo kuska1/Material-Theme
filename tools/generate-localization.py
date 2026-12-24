@@ -34,15 +34,28 @@ EXTRA = [
     "Shape preview", "Toolbar preview", "Source color", "setting", "settings",
     "Custom Accent Color", "Used in [b]Custom/Dynamic[/b] color options.",
     "Alt Settings", "{count} setting", "{count} settings",
+    "Background sizing", "Fill", "Fit", "Stretch",
+    "Select an image or video file.",
+    "Unable to save background media.", "Unable to load background media.",
+    "This source cannot be used for color extraction.", "No suitable accent color found.",
+    "Background file not found", "Background source is empty",
 ]
 OVERRIDES = {
     "schinese": {"Light": "浅色", "Dark": "深色", "Alt Settings": "备用设置",
+                 "Background": "背景",
+                 "Background sizing": "背景缩放", "Fill": "填充", "Fit": "适应", "Stretch": "拉伸",
+                 'Choose source color.\n[b]Matugen[/b] uses the background when available. See [b]"matugentemplate.css"[/b] for fallback configuration.\nFor [b]Custom/Dynamic[/b] option use [b]"Custom Accent Color"[/b].':
+                    '选择源颜色。\n[b]Matugen[/b] 优先从背景提取颜色。备用配置请参阅 [b]"matugentemplate.css"[/b]。\n[b]Custom/Dynamic[/b] 选项请使用 [b]"Custom Accent Color"[/b]。',
                  "Money Related based on Source Color": "价格相关配色",
                  "Discounts & price color based on Color Scheme": "根据配色方案显示价格和折扣颜色。",
                  "Blur Matured Content": "模糊成人内容",
                  "Blur matured images & videos, hover for reveal": "模糊含成人内容的图片和视频，悬停即可显示。",
                  "{count} setting": "{count} 项设置", "{count} settings": "{count} 项设置"},
     "tchinese": {"Light": "淺色", "Dark": "深色", "Alt Settings": "替代設定",
+                 "Background": "背景",
+                 "Background sizing": "背景縮放", "Fill": "填滿", "Fit": "適應", "Stretch": "拉伸",
+                 'Choose source color.\n[b]Matugen[/b] uses the background when available. See [b]"matugentemplate.css"[/b] for fallback configuration.\nFor [b]Custom/Dynamic[/b] option use [b]"Custom Accent Color"[/b].':
+                    '選擇來源顏色。\n[b]Matugen[/b] 優先從背景擷取顏色。備用設定請參閱 [b]"matugentemplate.css"[/b]。\n[b]Custom/Dynamic[/b] 選項請使用 [b]"Custom Accent Color"[/b]。',
                  "Money Related based on Source Color": "價格相關配色",
                  "Discounts & price color based on Color Scheme": "依配色方案顯示價格和折扣顏色。",
                  "Blur Matured Content": "模糊成人內容",
@@ -50,6 +63,9 @@ OVERRIDES = {
                  "{count} setting": "{count} 項設定", "{count} settings": "{count} 項設定"},
 }
 GLOSSARY = json.loads((ROOT / "tools/translation-glossary.json").read_text(encoding="utf-8"))
+WALLPAPER_LABELS = json.loads((ROOT / "tools/wallpaper-translations.json").read_text(encoding="utf-8"))
+WALLPAPER_KEYS = ("File path", "Select", "Apply wallpaper", "Clear wallpaper",
+                  "This browser does not provide absolute file paths.")
 GLOSSARY_KEYS = ("Enabled", "Disabled", "Custom", "Dynamic", "Library", "Web")
 PROPER_NAMES = ("Material Design", "Google Sans", "Open Sans", "Fira Sans",
                 "Bitcount Single", "Google Play", "SteamDB", "Matugen", "OLED",
@@ -71,6 +87,8 @@ REVIEWED = {
     "swedish": {"Big Game Card Hover Animation": "Animation vid hovring över stora spelkort"},
     "ukrainian": {"Big Game Card Hover Animation": "Анімація наведення на великі картки ігор"},
     "polish": {
+        'Choose source color.\n[b]Matugen[/b] uses the background when available. See [b]"matugentemplate.css"[/b] for fallback configuration.\nFor [b]Custom/Dynamic[/b] option use [b]"Custom Accent Color"[/b].':
+            'Wybierz kolor źródłowy.\n[b]Matugen[/b] pobiera kolor z tła, jeśli jest dostępne. Konfigurację zapasową opisano w [b]"matugentemplate.css"[/b].\nDla opcji [b]Niestandardowe/Dynamiczne[/b] użyj [b]"Niestandardowy kolor akcentujący"[/b].',
         "Used in [b]Custom/Dynamic[/b] color options.": "Używane w opcjach kolorów [b]Niestandardowe/Dynamiczne[/b].",
         'Choose source color.\nFor [b]Matugen[/b] option check [b]"matugentemplate.css"[/b].\nFor [b]Custom/Dynamic[/b] option use [b]"Custom Accent Color"[/b].':
             'Wybierz kolor źródłowy.\nDla opcji [b]Matugen[/b] sprawdź [b]"matugentemplate.css"[/b].\nDla opcji [b]Niestandardowe/Dynamiczne[/b] użyj [b]"Niestandardowy kolor akcentujący"[/b].',
@@ -188,6 +206,8 @@ if __name__ == "__main__":
             translations = dict(pool.map(lambda lang: generate(lang, existing.get(lang)), LANGUAGES))
     for lang, overrides in OVERRIDES.items():
         translations[lang].update(overrides)
+    for lang, labels in WALLPAPER_LABELS.items():
+        translations[lang].update(zip(WALLPAPER_KEYS, labels, strict=True))
     for lang, terms in GLOSSARY.items():
         translations[lang].update(zip(GLOSSARY_KEYS, terms))
         translations[lang].update({name: name for name in PROPER_NAMES if name in translations[lang]})

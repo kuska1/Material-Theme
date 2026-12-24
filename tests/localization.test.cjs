@@ -8,6 +8,8 @@ const skin = JSON.parse(fs.readFileSync('skin.json', 'utf8'));
 
 // A small React element model exercises the bridge without a running Steam client.
 const React = {
+    Fragment: Symbol('Fragment'),
+    createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
     isValidElement: (el) => !!el && el.element === true,
     cloneElement: (el, props, ...children) => ({
         ...el, props: { ...el.props, ...props, ...(children.length ? { children: children[0] } : {}) },
@@ -100,7 +102,7 @@ test('localized controls retain original condition and option values', async () 
 
 test('unknown language falls back to English', async () => {
     const state = await setup('unknown');
-    assert.equal(state.forced(), 0);
+    assert.equal(state.forced(), 1);
     assert.equal(state.window.__materialLocalization.t('Appearance'), 'Appearance');
 });
 

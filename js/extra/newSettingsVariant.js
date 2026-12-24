@@ -931,7 +931,21 @@
                 // Dynamic picks colors from the game art at runtime; preview it from the accent.
                 ensureStyleRule(`palette:${choice}:${accent}:${generationStyle}`, () => generatedPaletteCss(selector, accent, generationStyle));
             } else if (kind === 'matugen') {
-                ensureStyleRule(`palette:${choice}`, () => matugenPaletteCss(selector));
+                const wallpaperAccent = window.__materialWallpaper?.accent;
+                let removed = false;
+                const key = `palette:${choice}:wallpaper-${wallpaperAccent}`;
+                for (const oldKey of styleRules.map.keys()) {
+                    if (oldKey.startsWith(`palette:${choice}:wallpaper-`) && oldKey !== key) {
+                        styleRules.map.delete(oldKey);
+                        removed = true;
+                    }
+                }
+                if (removed) flushStyleRules();
+                if (/^#[0-9a-f]{6}$/i.test(wallpaperAccent || '')) {
+                    ensureStyleRule(key, () => generatedPaletteCss(selector, wallpaperAccent, 'tonal-spot'));
+                } else {
+                    ensureStyleRule(`palette:${choice}`, () => matugenPaletteCss(selector));
+                }
             }
         }
         // Drop generated rules for an old accent / generation style.
@@ -1341,6 +1355,7 @@
         trackVisibility(null);
         document.removeEventListener('keydown', onKeyDown, true);
         window.removeEventListener('material-localization-ready', onLocalizationReady);
+        window.removeEventListener('material-wallpaper-accent', scheduleUpdate);
         clearTimeout(state.updateTimer);
         clearTimeout(state.flashTimer);
         teardown();
@@ -1363,5 +1378,6 @@
     });
     document.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('material-localization-ready', onLocalizationReady);
+    window.addEventListener('material-wallpaper-accent', scheduleUpdate);
     update();
 })();

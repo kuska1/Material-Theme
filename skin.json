@@ -23,6 +23,23 @@
     "UseDefaultPatches": true,
 
     "Conditions": {
+        "Background": {
+            "description": "Use an image or video as the Steam desktop background. Configure the source below.",
+            "default": "yes",
+            "tab": "Style",
+            "values": {
+                "no": {},
+                "yes": {
+                    "TargetCss": {
+                        "affects": ["^https://(?:store\\.steampowered\\.com|steamcommunity\\.com)(?:[/?#].*)?$"],
+                        "src": "css/options/style/wallpaper-web.css"
+                    },
+                    "TargetJs": {
+                        "affects": ["^Steam$"], "src": "js/extra/wallpaper-enabled.js"
+                    }
+                }
+            }
+        },
         "Appearance": {
             "description": "Choose light or dark mode.",
             "default": "Dark",
@@ -46,7 +63,7 @@
             }
         },
         "Color": {
-            "description": "Choose source color.\nFor [b]Matugen[/b] option check [b]\"matugentemplate.css\"[/b].\nFor [b]Custom/Dynamic[/b] option use [b]\"Custom Accent Color\"[/b].",
+            "description": "Choose source color.\n[b]Matugen[/b] uses the background when available. See [b]\"matugentemplate.css\"[/b] for fallback configuration.\nFor [b]Custom/Dynamic[/b] option use [b]\"Custom Accent Color\"[/b].",
             "default": "Blue",
             "tab": "Style",
             "values": {
@@ -1281,7 +1298,8 @@
     "Patches": [
         {
             "MatchRegexString": "^Steam(?=$)",
-            "TargetJs": "js/extra/localization.js"
+            "TargetCss": "css/options/style/wallpaper.css",
+            "TargetJs": ["js/extra/localization.js", "js/extra/wallpaper.js"]
         },
         {
 			"MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
