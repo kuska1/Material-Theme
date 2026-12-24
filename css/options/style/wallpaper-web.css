@@ -1,0 +1,21 @@
+/* Steam's embedded Store/Community pages may expose the desktop layer behind
+   them when the client compositor supports transparent browser views. */
+html:root,
+html:root > body {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+html:root > body {
+    background-color: color-mix(in srgb, var(--md-sys-color-surface, #15171a) 30%, transparent) !important;
+}
+
+/* Community pages use additional content wrappers. Keep cards and artwork intact. */
+html:root > body :is(#global_content, .responsive_page_template_content, .responsive_page_content,
+    #mainContents, #page_content, .page_content) {
+    background-color: transparent !important;
+}
+
+/* The Community hub paints its fixed, full-window artwork on this element. */
+html:root > body .apphub_background {
+    background: transparent !important;
+}
