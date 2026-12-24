@@ -58,6 +58,30 @@
 ### UI
 * Store, Community restyles, etc...
 
+## Settings localization
+
+Material reads the Steam interface language through `SteamClient.Settings.GetCurrentLanguage()`.
+The settings panel uses bundled translations for 29 Steam languages and falls back
+to English for unsupported languages. Restart Steam after changing its language
+or updating the theme.
+
+The original names and values in `skin.json` remain the identifiers used by
+Millennium to save settings. The localization script translates the displayed
+labels, descriptions, tabs, section headings and dropdown choices. It targets
+Millennium's desktop sidebar theme editor and depends on its React component
+structure, which may change in future Millennium releases.
+
+Translations are machine-generated and welcome corrections. To check the
+bundled strings and option mapping, run `node --test tests/localization.test.cjs`.
+After editing settings in `skin.json`, run
+`python tools/generate-localization.py` to regenerate translations. This optional
+development command requires `requests` and sends the theme's UI strings to
+Google Translate. The installed theme makes no translation service requests.
+
+To verify in Steam, open Millennium's Material theme settings, change a dropdown
+and a toggle, restart Steam, and confirm the selected settings persist. Repeat
+with a different Steam interface language.
+
 ## Credits:
 ### Developer
 * [kuska1](https://github.com/kuska1)

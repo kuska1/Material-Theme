@@ -1280,6 +1280,10 @@
 
     "Patches": [
         {
+            "MatchRegexString": "^Steam(?=$)",
+            "TargetJs": "js/extra/localization.js"
+        },
+        {
 			"MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
 			"TargetCss": "css/main/steam/signin.css"
 		},

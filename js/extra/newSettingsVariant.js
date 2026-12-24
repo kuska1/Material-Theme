@@ -9,6 +9,8 @@
     const STATE_KEY = '__materialSettings';
     const THEME_NAME = 'Material';
     const DEBUG = false;
+    const translate = (text) => window.__materialLocalization?.t(text) ?? text;
+    const originalDropdown = (props) => window.__materialLocalization?.dropdown(props) ?? props;
 
     // Avoid stacking observers/listeners if Millennium reinjects this script.
     window[STATE_KEY]?.stop?.();
@@ -181,7 +183,7 @@
         const key = el && Object.keys(el).find((k) => k.startsWith('__reactFiber'));
         for (let fiber = key && el[key], depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
             const props = fiber.memoizedProps;
-            if (Array.isArray(props?.rgOptions) && typeof props.onChange === 'function') return props;
+            if (Array.isArray(props?.rgOptions) && typeof props.onChange === 'function') return originalDropdown(props);
         }
         return null;
     };
@@ -200,6 +202,7 @@
             out.push({
                 name: normalize(props.condition),
                 description: stripBBCode(props.value.description),
+                rawDescription: props.value.description,
                 sub: /^\s*-/.test(props.condition),
                 // skin.json `values`: { "<choice>": { TargetCss?: { src }, TargetJs?: { src } } }
                 values: props.value.values && typeof props.value.values === 'object' ? props.value.values : {},
@@ -225,7 +228,8 @@
     // the rendered field labels instead.
     const detectCategory = (sidebar, categories) => {
         const rendered = new Set(
-            [...sidebar.querySelectorAll(`${SEL.body} > ${SEL.field} ${SEL.label}`)].map((n) => normalize(n.textContent))
+            [...sidebar.querySelectorAll(`${SEL.body} > ${SEL.field}`)].map((n) =>
+                normalize(n.getAttribute('data-condition') || n.querySelector(SEL.label)?.textContent))
         );
         if (rendered.size) {
             let best = null;
@@ -264,7 +268,7 @@
     // The tab renders asynchronously after onChange, so wait a few frames for the field.
     const revealSetting = (name, attempt = 0) => {
         const field = state.sidebar && [...state.sidebar.querySelectorAll(`${SEL.body} > ${SEL.field}`)].find(
-            (f) => normalize(f.querySelector(SEL.label)?.textContent) === name
+            (f) => normalize(f.getAttribute('data-condition') || f.querySelector(SEL.label)?.textContent) === name
         );
         if (!field) {
             if (attempt < 30 && state.sidebar) requestAnimationFrame(() => revealSetting(name, attempt + 1));
@@ -287,8 +291,8 @@
     const buildUI = () => {
         const input = h('input', {
             type: 'search',
-            placeholder: 'Search settings',
-            'aria-label': 'Search Material settings',
+            placeholder: translate('Search settings'),
+            'aria-label': translate('Search Material settings'),
             spellcheck: 'false',
             onInput: () => {
                 state.query = input.value;
@@ -298,7 +302,7 @@
         const clear = h('button', {
             type: 'button',
             class: `${CLS.search}_Clear`,
-            'aria-label': 'Clear search',
+            'aria-label': translate('Clear search'),
             onClick: () => {
                 input.value = '';
                 state.query = '';
@@ -311,10 +315,10 @@
             class: CLS.list,
             role: 'tablist',
             'aria-orientation': 'vertical',
-            'aria-label': 'Material settings categories',
+            'aria-label': translate('Material settings categories'),
             onKeyDown: onListKeyDown,
         });
-        const results = h('div', { class: CLS.results, role: 'listbox', 'aria-label': 'Search results' });
+        const results = h('div', { class: CLS.results, role: 'listbox', 'aria-label': translate('Search results') });
         const nav = h('aside', { class: `${CLS.nav} ${CLS.owned}` },
             h('label', { class: CLS.search }, icon('search'), input, clear),
             list,
@@ -332,7 +336,7 @@
         const { list } = state.ui;
         list.replaceChildren(...categories.map((category) => {
             const meta = META[category.label] || {};
-            const summary = category.conditions.filter((c) => !c.sub).slice(0, 3).map((c) => c.name).join(', ');
+            const summary = category.conditions.filter((c) => !c.sub).slice(0, 3).map((c) => translate(c.name)).join(', ');
             const button = h('button', {
                 type: 'button',
                 class: CLS.item,
@@ -342,7 +346,7 @@
             },
             h('span', { class: `${CLS.item}_Icon` }, icon(meta.icon)),
             h('span', { class: `${CLS.item}_Text` },
-                h('span', { class: `${CLS.item}_Title` }, category.label),
+                h('span', { class: `${CLS.item}_Title` }, translate(category.label)),
                 summary && h('span', { class: `${CLS.item}_Summary` }, summary)
             ));
             if (meta.tone) button.style.setProperty('--mts-tone', meta.tone);
@@ -365,7 +369,7 @@
             .slice(0, 40);
 
         if (!matches.length) {
-            results.replaceChildren(h('div', { class: CLS.empty }, `No settings match “${state.query.trim()}”`));
+            results.replaceChildren(h('div', { class: CLS.empty }, `${translate('No settings found')} · ${state.query.trim()}`));
             return;
         }
 
@@ -379,8 +383,8 @@
             },
             h('span', { class: `${CLS.item}_Icon` }, icon(meta.icon)),
             h('span', { class: `${CLS.item}_Text` },
-                h('span', { class: `${CLS.item}_Title` }, entry.name),
-                h('span', { class: `${CLS.item}_Summary` }, entry.description ? `${entry.category} · ${entry.description}` : entry.category)
+                h('span', { class: `${CLS.item}_Title` }, translate(entry.name)),
+                h('span', { class: `${CLS.item}_Summary` }, entry.description ? `${translate(entry.category)} · ${translate(entry.description)}` : translate(entry.category))
             ));
             if (meta.tone) button.style.setProperty('--mts-tone', meta.tone);
             return button;
@@ -391,7 +395,7 @@
         category: category.label,
         name: c.name,
         description: c.description,
-        haystack: `${c.name} ${c.description} ${category.label}`.toLowerCase(),
+        haystack: `${c.name} ${c.description} ${category.label} ${translate(c.name)} ${translate(c.description)} ${translate(category.label)}`.toLowerCase(),
     })));
 
     const decorateFields = (sidebar) => {
@@ -508,13 +512,13 @@
             },
             media,
             name,
-            h('span', { class: 'MaterialThemeSettings_ShapePreview_Label' }, item.label));
+            h('span', { class: 'MaterialThemeSettings_ShapePreview_Label' }, translate(item.label)));
             tile.style.setProperty('--mts-shape-radius', `var(${item.radius}, 0px)`);
             return tile;
         });
         return h('section', {
             class: `MaterialThemeSettings_ShapePreview ${CLS.owned}`,
-            'aria-label': 'Shape preview',
+            'aria-label': translate('Shape preview'),
         }, ...tiles);
     };
 
@@ -583,7 +587,11 @@
     const readDisplayedChoice = (sidebar, condition) => {
         const field = sidebar.querySelector(fieldSelector(condition));
         const display = field?.querySelector('.DialogDropDown_CurrentDisplay');
-        if (display) return display.textContent.trim();
+        if (display) {
+            const text = display.textContent.trim();
+            const keys = Object.keys(state.categories?.flatMap((c) => c.conditions).find((c) => c.name === condition)?.values || {});
+            return window.__materialLocalization?.original(text, keys) ?? text;
+        }
         const toggle = field?.querySelector('.Toggle[role="checkbox"]');
         if (toggle) return toggle.getAttribute('aria-checked') === 'true' ? 'yes' : 'no';
         return '';
@@ -608,7 +616,7 @@
         const key = el && Object.keys(el).find((k) => k.startsWith('__reactFiber'));
         for (let fiber = key && el[key], depth = 0; fiber && depth < 15; fiber = fiber.return, depth++) {
             const props = fiber.memoizedProps;
-            if (Array.isArray(props?.rgOptions) && typeof props.onChange === 'function') return props;
+            if (Array.isArray(props?.rgOptions) && typeof props.onChange === 'function') return originalDropdown(props);
         }
         return null;
     };
@@ -726,7 +734,7 @@
         const style = h('style', { class: 'MaterialThemeSettings_TB_Style' });
         const section = h('section', {
             class: `MaterialThemeSettings_ToolbarPreview ${CLS.owned}`,
-            'aria-label': 'Toolbar preview',
+            'aria-label': translate('Toolbar preview'),
             onClick: (event) => {
                 const hit = TB_TARGETS.find(([selector]) => event.target.closest?.(selector));
                 if (!hit) return;
@@ -967,21 +975,21 @@
 
     const buildStylePreview = () => {
         const mock = buildSteamMock();
-        const swatches = h('div', { class: 'MaterialThemeSettings_Swatches', role: 'radiogroup', 'aria-label': 'Source Color' });
+        const swatches = h('div', { class: 'MaterialThemeSettings_Swatches', role: 'radiogroup', 'aria-label': translate('Source Color') });
         const caption = h('div', { class: 'MaterialThemeSettings_SwatchCaption' });
-        const appearance = h('div', { class: 'MaterialThemeSettings_Segmented', role: 'radiogroup', 'aria-label': 'Appearance' });
+        const appearance = h('div', { class: 'MaterialThemeSettings_Segmented', role: 'radiogroup', 'aria-label': translate('Appearance') });
         const note = h('div', { class: 'MaterialThemeSettings_StyleNote' });
         // Accent color editor, shown only for Custom/Dynamic (see mountAccentEditor).
         const accentHost = h('div', { class: 'MaterialThemeSettings_Accent_Host' });
         const accent = h('div', { class: 'MaterialThemeSettings_Accent', hidden: '' }, accentHost);
-        const section = h('section', { class: `MaterialThemeSettings_StylePreview ${CLS.owned}`, 'aria-label': 'Style preview' },
+        const section = h('section', { class: `MaterialThemeSettings_StylePreview ${CLS.owned}`, 'aria-label': translate('Style preview') },
             mock,
             h('div', { class: 'MaterialThemeSettings_StylePicker' },
                 caption,
                 swatches,
                 accent,
                 h('div', { class: 'MaterialThemeSettings_StyleRow' },
-                    h('span', { class: 'MaterialThemeSettings_StyleRowLabel' }, 'Appearance'),
+                    h('span', { class: 'MaterialThemeSettings_StyleRowLabel' }, translate('Appearance')),
                     appearance),
                 note));
         return {
@@ -1006,7 +1014,7 @@
             type: 'button',
             class: 'MaterialThemeSettings_Accent_Fallback',
             onClick: () => selectCategory('Colors'),
-        }, 'Change the accent color in Colors'));
+        }, translate('Change the accent color in Colors')));
     };
 
     // Renders Millennium's own color options (the Colors tab body: picker + Reset) here, with
@@ -1103,7 +1111,7 @@
             role: 'radio',
             'data-choice': choice,
             onClick: () => setChoice(APPEARANCE_CONDITION, choice),
-        }, choice)));
+        }, translate(choice))));
     };
 
     const syncStylePreview = (sidebar, active) => {
@@ -1157,10 +1165,10 @@
         for (const button of ui.appearance.children) {
             setAttr(button, 'aria-checked', String(button.dataset.choice === look));
         }
-        setText(ui.caption, color ? `Source color · ${color}` : 'Source color');
+        setText(ui.caption, color ? `${translate('Source color')} · ${translate(color)}` : translate('Source color'));
 
         // Millennium itself asks for a Steam restart when the theme settings close.
-        setText(ui.note, stripBBCode(colorDef.description || ''));
+        setText(ui.note, stripBBCode(translate(colorDef.rawDescription || colorDef.description || '')));
 
         // The picker replaces these two rows; keep them in the DOM for Millennium.
         for (const condition of replaced) {
@@ -1211,6 +1219,10 @@
 
         if (!state.sidebar) log('opened');
         state.sidebar = sidebar;
+        const badgeLabel = JSON.stringify(translate('Alt Settings'));
+        if (sidebar.style.getPropertyValue('--mts-alt-settings-label') !== badgeLabel) {
+            sidebar.style.setProperty('--mts-alt-settings-label', badgeLabel);
+        }
         state.ui ??= buildUI();
         setClass(document.documentElement, CLS.root, true);
         setClass(sidebar, CLS.sidebar, true);
@@ -1234,9 +1246,10 @@
             // Compare the attribute, not the tabIndex property: reading tabIndex forces a style recalculation.
             setAttr(button, 'tabindex', selected ? '0' : '-1');
         }
-        setText(title, active);
+        setText(title, translate(active));
         const fields = sidebar.querySelectorAll(`${SEL.body} > ${SEL.field}`).length;
-        setText(count, fields ? `${fields} setting${fields === 1 ? '' : 's'}` : '');
+        const countTemplate = translate(fields === 1 ? '{count} setting' : '{count} settings');
+        setText(count, fields ? countTemplate.replace('{count}', String(fields)) : '');
         decorateFields(sidebar);
         syncShapePreview(sidebar, active);
         syncStylePreview(sidebar, active);
@@ -1318,11 +1331,16 @@
     };
 
     const observer = new MutationObserver(onMutations);
+    const onLocalizationReady = () => {
+        teardown();
+        scheduleUpdate();
+    };
 
     const stop = () => {
         observer.disconnect();
         trackVisibility(null);
         document.removeEventListener('keydown', onKeyDown, true);
+        window.removeEventListener('material-localization-ready', onLocalizationReady);
         clearTimeout(state.updateTimer);
         clearTimeout(state.flashTimer);
         teardown();
@@ -1344,5 +1362,6 @@
         attributeFilter: ['class', 'style', 'aria-hidden', 'data-focused-item-type'],
     });
     document.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('material-localization-ready', onLocalizationReady);
     update();
 })();
