@@ -1,0 +1,10 @@
+body:is(.DesktopUI) {
+    & .FooterBlurImageContainer {
+        display: none;
+    }
+    & .StickyHeader.StickyHeader.StickyHeader .PlayBar.Glassy {
+        background: var(--md-sys-color-surface-container-highest);
+        backdrop-filter: none;
+    }
+
+}

@@ -1,4 +1,4 @@
-img[src="/images/steam_spinner.png"] {
+img[src$="/images/steam_spinner.png"] {
     /* filter: hue-rotate(var(--hue-rotate)) invert(var(--scheme-light, 1) var(--scheme-dark, 0)) saturate(0.3); */
     filter: hue-rotate(var(--scheme-light, calc(var(--hue-rotate, 0deg) + 180deg)) var(--scheme-dark, var(--hue-rotate, 0deg))) invert(var(--scheme-light, 1) var(--scheme-dark, 0)) saturate(0.3);
 }

@@ -1,0 +1,36 @@
+body:is(.ModalDialogBody) {
+    /* Actions */
+    & .KVtgQIySK-g- {
+        & > div {
+            --button-corner-radius: var(--corner-radius-full);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            border-radius: var(--button-corner-radius);
+            transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                        background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                        color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+            &:not(.Disabled, :disabled):is(:hover) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                color: var(--button-foreground-color);
+            }
+            &:not(.Disabled, :disabled):is(:active, :focus-visible) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                color: var(--button-foreground-color);
+            };
+            &:not(.Disabled, :disabled) {
+                background: var(--button-background-color);
+                color: var(--button-foreground-color);
+            }
+            &.WheQEuSrcjw- {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                border-radius: var(--button-corner-radius);
+            }
+            &.OZPm0WvYsbY- {
+                --button-background-color: transparent;
+                --button-foreground-color: var(--md-sys-color-primary);
+                border-radius: var(--button-corner-radius);
+            }
+        }
+    }   
+}

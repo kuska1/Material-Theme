@@ -111,10 +111,6 @@ button.DialogButton, .O_nD7TklmaIZ80TPx3rjt button.DialogButton, /* Modal */
     font-weight: var(--font-body-medium-weight);
 }
 /* Segmented */
-.HijmccPB1BKyhOwhX1EVl {
-    font-size: var(--font-body-medium-size);
-    font-weight: var(--font-body-medium-weight);
-}
 /* Install button & etc */
 .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl.Stream, .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl.Connect, .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl.Launch, .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl.PlayMusic, .DesktopUI .Z5iAXBkRFGnwpXsO8ANTl.Play {
     font-size: var(--font-label-large-size);
@@ -126,32 +122,22 @@ button.DialogButton, .O_nD7TklmaIZ80TPx3rjt button.DialogButton, /* Modal */
     font-weight: var(--font-label-large-weight);
 }
 /* Root Library Play / Install / Etc */
-._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
-    font-weight: var(--font-label-large-weight);
-}
 
 
 /* --- LIBRARY --- */
 
 /* Title */
-._2o5c89vAnrXN8C60QTSMqO ._2hfibYuzyMOQ0sj2egsHh0, /* What's New */
 ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_CurrentDisplay, /* Category */
 ._2q70uOe6xM3-c5XIVfBLe6 ._2rqTSCLSSEycEiuCS_OkpX ._2oJt3qYLAqr6xMjnpmBFLN /* Collection */ {
     font-size: var(--font-title-medium-size);
     font-weight: var(--font-title-large-weight);
 }
 /* Description */
-._2rlKqvybYupc-uk64cdQ8D, /* What's New */
-._1esfEVxhqNfh8fzr_kEGKa ._1ANYFgwMyPpwJjIndAdGSr, /* Last Played */
 ._1kdinbVqPuXSbJRQa_pAuw /* Players Like You */ {
     font-size: var(--font-body-medium-size);
     font-weight: var(--font-body-medium-weight);
 }
 /* Game Info Bar */
-._34lrt5-Fc3usZU6trA1P0- {
-    font-size: var(--font-body-medium-size);
-    font-weight: var(--font-body-medium-weight);
-}
 
 /* You've played this game for X */
 ._2SAb6geDpe6toA1GaP0GjH ._2aeAnRfwltWfd9Hb9M_1uE .qX4kNo6O0M-mYntdErKSJ, /* Title */
@@ -176,10 +162,6 @@ button.DialogButton, .O_nD7TklmaIZ80TPx3rjt button.DialogButton, /* Modal */
 }
 
 /* Featured */
-.UVeN0kaD3zv1feMj_mMw5 ._1WdC0YUP8FT0dYWZ-QIVZL {
-    font-size: var(--font-label-small-size);
-    font-weight: var(--font-label-small-weight);
-}
 
 /* Community Content */
 ._2lNdDLgjQdeBXmMlPO8lvq {

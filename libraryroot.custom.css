@@ -3,6 +3,8 @@
 
 /* Steam */
 @import url("css/main/shared/hover.css");
+@import url("css/main/steam/shared.css");
+@import url("css/main/steam/modal.css");
 @import url("css/main/steam/signin.css");
 @import url("css/main/steam/overlay.css");
 @import url("css/main/steam/bottombar.css");

@@ -5,7 +5,7 @@ body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
                 &:first-child:not(:last-child) {
                     display: none;
                 }
-                &:last-child {
+                &:last-child > span {
                     color: var(--color-red-9);
                     &::before {
                         content: "-";
@@ -17,7 +17,7 @@ body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
                     &:first-child:not(:last-child) {
                         display: none;
                     }
-                    &:last-child {
+                    &:last-child > span {
                         color: var(--color-green-9);
                         &::before {
                             content: "+";

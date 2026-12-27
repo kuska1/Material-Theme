@@ -238,7 +238,7 @@ body.Mp6FkxWGdWs- :where(#CommunityTemplate) ._2GVSg8ucdBQ-[style^="--grid-colum
 }
 
 
-:where(#CommunityTemplate:has(a[href="https://steamcommunity.com/market/"]):has(span.MhcW6UA5-LA-)) {
+body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
     /* Listing Results - Loading Scrim and Progress Indicator */
     & .O6W7VFmW1Gk-:has(.gbiIXSGR7ao-) {
         background: color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
@@ -398,6 +398,9 @@ body.Mp6FkxWGdWs- :where(#CommunityTemplate) ._2GVSg8ucdBQ-[style^="--grid-colum
         --color-text-body-body: var(--md-sys-color-on-surface-variant);
         --color-text-body-description: var(--md-sys-color-on-surface-variant);
         --color-text-body-note: var(--md-sys-color-outline-variant);
+        &[style^="--position: relative"] {
+            background: var(--md-sys-color-surface) !important;
+        }
         &:has(.USJRJRk8bXM-) {
             background: transparent;
         }

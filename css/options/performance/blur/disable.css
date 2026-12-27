@@ -1,27 +1,21 @@
-/* Store */
-body ._10UNx2XXsFmsHb86RCyofu {
-    backdrop-filter: unset;
+* {
+    &:is(.BackgroundBlur, .BackgroundBlurArt, .Blur, .BlurContainer, .Blurred, .ImgBlur, .ImgBlurBackdrop, .FooterBlurImage, .FooterBlurImageContainer, .blur) {
+        display: none !important;
+    }
+    backdrop-filter: none !important;
 }
-/* Market */
-.dD-wLaRJrJg- {
-    display: none;
-    filter: unset;
-}
-body.Mp6FkxWGdWs- :where(#CommunityTemplate) {
-    & :is(.BQjnZNox0Ec-, .h9uqqpXMees-, .z9Y6RPEMreQ-, .QS8RG4vbHAI-, .roMraLJYHfY-, .pTPA1n0Spzo-) {
-        display: none;
+
+body:is(.DesktopUI) {
+    & .StickyHeader.StickyHeader.StickyHeader .PlayBar.Glassy {
+        background: var(--md-sys-color-surface-container-highest);
+    }
+    & .PartnerEventRowCapsule_Container.PartnerEventRowCapsule_Container.PartnerEventRowCapsule_Container.HoversEnabled:hover {
+        --news-row-image-filter: brightness(.7);
     }
 }
-/* Profile Hover */
-html ._1QhpYlQvI1J05uCM2I2e3X,
-html ._1s3b90MDEzWiXAzyEg4vu2:not(._3s-55t0zdXZvIG4VIzVaqE),
-html body .miniprofile_backdropblur {
-    backdrop-filter: unset;
-}
-/* News Hover */
-body .B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5:hover ._1-W_ZQ4XyImc86SJFamGha, body .gpfocus>.B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5 ._1-W_ZQ4XyImc86SJFamGha {
-    filter: brightness(0.7);
-}
-body .B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5:hover ._3Rb_j3lgHaVVIud4Gla7_m, body .gpfocus>.B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5 ._3Rb_j3lgHaVVIud4Gla7_m {
-    background: color-mix(in srgb, var(--md-sys-color-surface-variant), transparent 5%);
+
+body:is(.v7menu) {
+    &:is(.app) :is(.game_page_background_ctn, [data-featuretarget="events-row"] .bVbljBZi-wU-) {
+        display: none !important;
+    }
 }

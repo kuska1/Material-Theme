@@ -1,3 +1,13 @@
+body:is(.DesktopUI) {
+    & .ModalOverlayBackground {
+        backdrop-filter: blur(2px);
+    }
+    & .ModalPosition_Content {
+        background: color-mix(in srgb, var(--md-sys-color-surface-container), transparent var(--layer-action-hover));
+        backdrop-filter: blur(8px);
+    }
+}
+
 /* Big Game Card */
 body ._2nq-zpLz_Efnz7D3Qzi4mA {
     display: block;

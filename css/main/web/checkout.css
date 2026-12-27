@@ -28,6 +28,9 @@ body:is(.checkout) {
             color: color-mix(in srgb, var(--md-sys-color-primary), var(--md-sys-color-on-surface) 50%);
         }
     }
+    & .page_header_ctn {
+        background: none;
+    }
     & #checkout_steam_logo img {
         filter: invert(var(--scheme-light, 1) var(--scheme-dark, 0));
         &:hover {

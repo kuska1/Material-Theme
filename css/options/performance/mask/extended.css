@@ -1,0 +1,7 @@
+body:is(.DesktopUI) {
+    /* Apps Container */
+    & .lg6-cwV02aQ- .ReactVirtualized__List {
+        animation: scrollMaskImage forwards;
+        animation-timeline: scroll(self);
+    }
+}

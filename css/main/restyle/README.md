@@ -1,0 +1,2 @@
+> [!IMPORTANT]
+> This folder with files inside will be deprecated and deleted in the future. Instead style repeating components in shared.css of specific folder and change color directly in files where you style anything.

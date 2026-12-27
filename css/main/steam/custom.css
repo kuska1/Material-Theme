@@ -199,7 +199,7 @@ html {
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);
         }
-        &:is([data-condition="Money Related based on Source Color"]) .FieldLabel::after {
+        &:is([data-condition="Money Related based on Source Color"], [data-condition="Vertical Card Hover Animation"], [data-condition="Landscape Card Hover Animation"]) .FieldLabel::after {
             content: "Renamed";
             background: var(--md-sys-color-secondary);
             color: var(--md-sys-color-on-secondary);

@@ -4,9 +4,15 @@
 /* Root */
 body.v7 {
     --md-page-containers-border-radius: var(--corner-radius-medium);
-    &.seasonal_sale {
+    &.seasonal_sale.seasonal_sale.seasonal_sale {
         background-color: var(--md-sys-color-surface);
         background-blend-mode: var(--scheme-light, color-burn) var(--scheme-dark, luminosity);
+        /* background-color: var(--md-sys-color-primary);
+        background-blend-mode: var(--scheme-light, screen) var(--scheme-dark, luminosity); */
+        /* & .btnv6_white_transparent {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+        } */
     }
 }
 /* Colors */
@@ -722,6 +728,9 @@ body.v7menu .game_hover .game_hover_box {
                 color: inherit;
             }
         }
+        & #hover_desc {
+            color: var(--md-sys-color-on-surface-variant);
+        }
         & .hover_screenshots {
             border-radius: var(--corner-radius-small);
             & .screenshot {
@@ -740,6 +749,9 @@ body.v7menu .game_hover .game_hover_box {
             & .review_anomaly_icon {
                 color: var(--md-sys-color-error);
             }
+        }
+        & .tags_title {
+            color: var(--md-sys-color-on-surface);
         }
         & :is(.hover_details_block, .hover_details_block_full) {
             border-radius: var(--corner-radius-small);
@@ -1345,6 +1357,9 @@ body:is(.v7) .hero_row {
 /* Seasonal Banner */
 body:is(.v7) .home_seasonal_banner {
     border-radius: var(--md-page-containers-border-radius);
+    & .home_seasonal_banner_art {
+        border-radius: inherit;
+    }
     & .home_seasonal_banner_button {
         border-radius: var(--corner-radius-full);
     }
@@ -1733,7 +1748,7 @@ body.v7 div[data-featuretarget="discovery-queue-home"] .iM2I4-tfnLE- {
         border-radius: var(--md-page-containers-border-radius);
         /* Arrow */
         &::after {
-            border-color: var(--md-sys-color-surface-container-low);
+            border-top-color: var(--md-sys-color-surface-container-low);
         }
         /* Title */
         & .d7Oav574vtg- {
@@ -2124,6 +2139,46 @@ body.r0DFA3TwTH8- :where(#StoreTemplate) {
                             color: var(--md-sys-color-on-surface-variant);
                         }
                     }
+                }
+            }
+            /* Trading Cards */
+            & .A5wvDuCfNCI- {
+                border-radius: var(--corner-radius-medium);
+                background: var(--md-sys-color-surface-container-low);
+                &.GMZUXSA5Ok0- {
+                    color: var(--md-sys-color-on-surface-variant);
+                }
+                /* Title */
+                & .I0kcgMv0G-I- {
+                    color: var(--md-sys-color-primary);
+                }
+                /* Progress Bar */
+                & .VlQcoF92VJw- {
+                    box-shadow: none;
+                    border-radius: var(--corner-radius-full);
+                    display: flex;
+                    flex-direction: row;
+                    gap: 4px;
+                    background: var(--md-sys-color-secondary-container);
+                    background: transparent;
+                    & .erBUyVew8E8- {
+                        box-shadow: none;
+                        border-radius: var(--corner-radius-full);
+                        background: var(--md-sys-color-primary);
+                        &[style^="width: 0"] {
+                            display: none;
+                        }
+                    }
+                    &::after {
+                        content: "";
+                        border-radius: var(--corner-radius-full);
+                        background: var(--md-sys-color-secondary-container);
+                        flex: 1;
+                    }
+                }
+                /* Approximately */
+                & .VZpSbWLZ95w- {
+                    color: var(--md-sys-color-outline);
                 }
             }
             /* Bottom */
@@ -3197,21 +3252,41 @@ body:is(.app) div[data-featuretarget="steam-awards-app-banner"] {
 /* Purchase: Notes & Bubbles */
 body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) {
     /* Note */
-    & #purchase_note .notice_box_content {
-        border-style: none;
-        border-radius: var(--md-page-containers-border-radius);
-        background: var(--md-sys-color-error-container);
-        color: var(--md-sys-color-on-error-container);
-        & b {
-            color: var(--md-sys-color-error);
-            font-weight: 600;
+    & #purchase_note {
+        & .notice_box_content {
+            border-style: none;
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-error-container);
+            color: var(--md-sys-color-on-error-container);
+            & b {
+                color: var(--md-sys-color-error);
+                font-weight: 600;
+            }
+            & a {
+                color: inherit;
+                text-decoration: underline;
+                font-weight: 500;
+                &:hover {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
         }
-        & a {
-            color: inherit;
-            text-decoration: underline;
-            font-weight: 500;
-            &:hover {
-                color: var(--md-sys-color-on-surface);
+        & .notice_box_content_blue_box {
+            border-style: none;
+            border-radius: var(--md-page-containers-border-radius);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            & b {
+                color: var(--md-sys-color-error);
+                font-weight: 600;
+            }
+            & a {
+                color: inherit;
+                text-decoration: underline;
+                font-weight: 500;
+                &:hover {
+                    color: var(--md-sys-color-on-surface);
+                }
             }
         }
     }
@@ -3236,6 +3311,21 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) {
                 &:hover {
                     color: var(--md-sys-color-on-surface);
                 }
+            }
+        }
+        /* Mod */
+        &.game_area_mod_bubble {
+            color: var(--md-sys-color-on-error-container);
+            background: var(--md-sys-color-error-container);
+            & a {
+                color: inherit;
+                text-decoration: underline;
+                &:hover {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+            & p {
+                font-weight: var(--font-body-medium-weight);
             }
         }
     }
@@ -3327,9 +3417,17 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_bub
 body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_purchase_game {
     background: var(--md-page-containers-background-color);
     color: var(--md-sys-color-on-surface);
-    border-radius: var(--md-page-containers-border-radius);
+    border-radius: var(--corner-radius-extra-small);
     padding: 16px;
     box-shadow: none;
+    &:first-child {
+        border-top-left-radius: var(--md-page-containers-border-radius);
+        border-top-right-radius: var(--md-page-containers-border-radius);
+    }
+    &:last-child {
+        border-bottom-left-radius: var(--md-page-containers-border-radius);
+        border-bottom-right-radius: var(--md-page-containers-border-radius);
+    }
     /* Extra Height - If flag & steamdb OR steamdb & steamdb / If flag & double steamdb */
     & > .package_in_library_flag ~ .game_purchase_action > .steamdb_link,
     & > .game_purchase_action > .steamdb_link + .steamdb_link {
@@ -3467,6 +3565,10 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_pur
             border-radius: var(--corner-radius-medium);
         }
     }
+
+    & ~ .game_area_purchase_not_refundable {
+        margin-top: 4px;
+    }
 }
 /* Purchase: Actions */
 body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) {
@@ -3548,11 +3650,18 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) {
 /* Purchase: Wrapper */
 body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) .game_area_purchase_game_wrapper {
     & > .game_area_purchase_not_refundable {
-        border-radius: var(--corner-radius-medium);
+        border-radius: var(--corner-radius-extra-small);
         padding: 16px 16px 0px 0px;
-        margin-top: 6px;
         background: var(--md-sys-color-error-container);
         color: var(--md-sys-color-on-error-container);
+        &:first-child {
+            border-top-left-radius: var(--corner-radius-medium);
+            border-top-right-radius: var(--corner-radius-medium);
+        }
+        &:last-child {
+            border-bottom-left-radius: var(--corner-radius-medium);
+            border-bottom-right-radius: var(--corner-radius-medium);
+        }
         & a {
             color: inherit;
             text-decoration: underline;
@@ -3650,6 +3759,9 @@ body:is(.app, .sub) :is(#game_area_purchase, .game_area_purchase) :where(:is(#ga
             background: var(--md-sys-color-tertiary);
             border-radius: var(--corner-radius-extra-small);
         }
+    }
+    & .game_area_dlc_price {
+        color: var(--md-sys-color-on-surface);
     }
 }
 
@@ -4902,6 +5014,9 @@ body:is(.app, .sub) [data-featuretarget="appreviews"] {
                             stroke: currentColor;
                         }
                     }
+                    &:last-child {
+                        margin-left: auto;
+                    }
                 }
             }
         }
@@ -5654,6 +5769,13 @@ body:is(.app, .sub) [data-featuretarget="events-row"] {
                 }
             }
         }
+        @container event-item (width < 500px) {
+            &:hover {
+                & .WVCDoL13yGg- {
+                    background: color-mix(in srgb, var(--md-sys-color-surface-variant), transparent 15%);
+                }
+            }
+        }
         @container event-item (width > 500px) {
             &:hover {
                 filter: none;
@@ -5967,17 +6089,8 @@ body #review_histogram_recent_section {
 body #review_graph_canvas {
     display: none;
 }
-body .review_box {
-    border-radius: var(--corner-radius-medium);
-}
-body .notice_box_content {
-    border-radius: var(--corner-radius-medium);
-}
 body .notice_box_content b {
     font-weight: 600;
-}
-body .notice_box_content_blue_box {
-    border-radius: var(--corner-radius-medium);
 }
 body #review_recent_events_container.review_recent_events.has_events {
     border-radius: var(--corner-radius-medium);

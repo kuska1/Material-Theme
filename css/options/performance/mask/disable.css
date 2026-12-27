@@ -1,0 +1,9 @@
+* {
+    &:not(.RareAchievementIconGlowContainerRoot, .RareAchievementIconGlowContainer) {
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+    }
+    &:is(.game_page_autocollapse, .eNXwO1akYzc-, #devnotes_expander)::after {
+        display: none !important;
+    }
+}
