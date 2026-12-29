@@ -1,32 +1,6 @@
 /* Switch */
 /* https://m3.material.io/components/switch/overview */
 
-/* Base */
-._1PQppcgkuXQAiFPar9AGi- /* Handle */ {
-    box-shadow: unset;
-}
-._9Ql-oVe_j8E-vsDdyVdWo {
-    outline-color: transparent;
-}
-body .xk8DK6CIhYo- {
-    border-radius: var(--corner-radius-full);
-}
-
-
-/* Off */
-._9Ql-oVe_j8E-vsDdyVdWo.Focusable ._2bl0iQ9xigbq4Zd1NI6NZl::before,
-body [aria-checked=false] ._9Ud6X-mEn30-:before {
-    transform: translateX(0px);
-    opacity: 0;
-}
-
-._9Ql-oVe_j8E-vsDdyVdWo.Focusable ._1PQppcgkuXQAiFPar9AGi- {
-    top: 5px;
-    bottom: 5px;
-    left: 6px;
-    width: 12px;
-}
-
 body [aria-checked=false] .xk8DK6CIhYo- {
     width: calc(var(--track-height) + -10px);
     height: calc(var(--track-height) + -10px);
@@ -35,22 +9,6 @@ body [aria-checked=false] .xk8DK6CIhYo- {
 }
 
 /* On */
-._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.Focusable ._2bl0iQ9xigbq4Zd1NI6NZl::before,
-body [aria-checked=true] ._9Ud6X-mEn30-:before {
-    transform: translateX(0px);
-    opacity: 1;
-}
-
-._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS.Focusable ._1PQppcgkuXQAiFPar9AGi- {
-    /* top: 3px;
-    bottom: 3px;
-    left: 1.5px;
-    width: 16px; */
-    top: 3px;
-    bottom: 3px;
-    left: 1.5px;
-    width: 16px;
-}
 body [aria-checked=true] .xk8DK6CIhYo- {
     width: calc(var(--track-height) + -6px);
     height: calc(var(--track-height) + -6px);

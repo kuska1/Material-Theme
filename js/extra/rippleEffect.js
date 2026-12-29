@@ -6,7 +6,7 @@
     const DURATION_EXPAND = "var(--animation-duration-medium3)";
     const DURATION_FADE   = "var(--animation-duration-medium4)";
     const EASING_EXPAND   = "var(--animation-easing-emphasized-decelerate)";
-    const EASING_FADE     = "var(--animation-easing-standart-decelerate)";
+    const EASING_FADE     = "var(--animation-easing-standard-decelerate)";
     const RIPPLE_OPACITY  = 0.12;
 
     (function injectStyles() {

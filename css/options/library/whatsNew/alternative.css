@@ -1,0 +1,36 @@
+body:is(.DesktopUI) :is(.XE0-5ReyAJc-) {
+    & .txLryFC2Jig-.txLryFC2Jig-.txLryFC2Jig- {
+        & .mWdALOLaxxc- {
+            background: var(--md-sys-color-surface-variant);
+            border-top-left-radius: var(--corner-radius-medium);
+            border-top-right-radius: var(--corner-radius-medium);
+            & .xfHcU-u2wr8- {
+                mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 12px, rgba(0, 0, 0, 0) 5%, rgba(0, 0, 0, 1) 50%, rgb(0, 0, 0, 1) 100%);
+            }
+            & ._3tZX7A6YJ4s- {
+                border-bottom-left-radius: var(--corner-radius-none);
+                border-bottom-right-radius: var(--corner-radius-none);
+            }
+            & + .Ib1aAtF3hU0- {
+                cursor: pointer;
+                background: var(--md-sys-color-surface-variant);
+                border-bottom-left-radius: var(--corner-radius-medium);
+                border-bottom-right-radius: var(--corner-radius-medium);
+                padding: 4px 6px;
+                margin-bottom: 4px;
+                &:hover {
+                    color: var(--md-sys-color-on-surface);
+                }
+            }
+            & .gqnK7zNeRhA- {
+                top: 2px;
+                bottom: unset;
+            }
+            /* &:hover {
+                &, & + .Ib1aAtF3hU0- {
+                    background: color-mix(in srgb, var(--md-sys-color-surface-variant), var(--md-sys-color-on-surface) var(--layer-action-hover));
+                }
+            } */
+        }
+    }
+}

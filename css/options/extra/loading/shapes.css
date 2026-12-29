@@ -1,4 +1,4 @@
-img[src="/images/steam_spinner.png"] {
+img[src$="/images/steam_spinner.png"] {
     content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"/>');
     aspect-ratio: 1;
     object-fit: contain;

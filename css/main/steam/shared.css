@@ -1,0 +1,743 @@
+html > body {
+    & ::selection {
+        color: var(--md-sys-color-on-primary);
+        background: var(--md-sys-color-primary);
+        text-shadow: none;
+    }
+    & ::-webkit-scrollbar-thumb:vertical {
+        background: var(--md-sys-color-surface-container-highest);
+        &:hover {
+            background: var(--md-sys-color-outline-variant);
+        }
+    }
+}
+
+@keyframes inputCapturingAnimationFix {
+    0% {
+        background-color: var(--input-background-color);
+    }
+    50% {
+        background-color: var(--md-sys-color-outline-variant);
+    }
+    100% {
+        background-color: var(--input-background-color);
+    }
+}
+
+body:is(.DesktopUI) {
+    /* Buttons */
+    & :is(.DialogButton):is([role="button"], [role="link"]) {
+        --button-background-color: var(--md-sys-color-primary);
+        --button-foreground-color: var(--md-sys-color-on-primary);
+        --button-corner-radius: var(--corner-radius-full);
+        background: var(--button-background-color);
+        color: var(--button-foreground-color);
+        border-radius: var(--button-corner-radius);
+        transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                    background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+        &::before {
+            display: none;
+        }
+        & :is(span, svg) {
+            color: inherit;
+            fill: currentColor;
+        }
+        &:not(.Disabled, :disabled):is(:hover) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+            color: var(--button-foreground-color);
+        }
+        &:not(.Disabled, :disabled):is(:active, :focus-visible) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+            color: var(--button-foreground-color);
+        };
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 4px;
+        }
+        &:not(.Disabled, :disabled) {
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+        }
+        &.KbOXXb3oaVo- {
+            --button-corner-radius: var(--corner-radius-small);
+        }
+        &.Primary {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+        }
+        &.Secondary {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+            &.KbOXXb3oaVo- {
+                --button-background-color: var(--md-sys-color-secondary);
+                --button-foreground-color: var(--md-sys-color-on-secondary);
+            }
+        }
+        &:is(.Disabled, :disabled) {
+            &, &:hover, &:active {
+                color: var(--md-sys-color-outline);
+                background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-disabled));
+            }
+        }
+        
+        /* Card Button */
+        &.FatButton {
+            --button-corner-radius: var(--corner-radius-large);
+            & :is(.Label, .Details) {
+                color: inherit;
+            }
+        }
+    }
+    & :is(.DialogDropDown)[role="combobox"],
+    & :is(.ControlBox)[role="combobox"] {
+        --button-background-color: var(--md-sys-color-primary);
+        --button-foreground-color: var(--md-sys-color-on-primary);
+        --button-corner-radius: var(--corner-radius-small);
+        background: var(--button-background-color);
+        color: var(--button-foreground-color);
+        border-radius: var(--button-corner-radius);
+        transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                    background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+        &::before {
+            display: none;
+        }
+        & :is(span, svg),
+        & :is(.DialogDropDown_CurrentDisplay, .DialogDropDown_Arrow) {
+            color: inherit;
+            fill: currentColor;
+            transition: color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                        rotate var(--animation-duration-medium3) var(--animation-expressive-fast-spatial);
+        }
+        & :is(.DropDownLabelDescription) {
+            color: color-mix(in srgb, var(--button-foreground-color), transparent var(--layer-action-hover));
+        }
+        &:not(.Disabled, :disabled):is(:hover) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+            color: var(--button-foreground-color);
+            box-shadow: var(--button-box-shadow, none);
+        }
+        &:not(.Disabled, :disabled):is(:active, :focus-visible, [aria-expanded="true"]) {
+            background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+            color: var(--button-foreground-color);
+            box-shadow: var(--button-box-shadow, none);
+        };
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 4px;
+        }
+        &:not(.Disabled, :disabled) {
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+        }
+        &.Primary {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+        }
+        &.Secondary {
+            --button-background-color: var(--md-sys-color-secondary-container);
+            --button-foreground-color: var(--md-sys-color-on-secondary-container);
+        }
+        &:is(.Disabled, :disabled) {
+            &, &:hover, &:active {
+                color: var(--md-sys-color-outline);
+                background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-disabled));
+            }
+        }
+        &[aria-expanded="true"] {
+            & svg {
+                rotate: 180deg;
+            }
+        }
+    }
+    /* Button Groups */
+    & .ActionSection,
+    & .MillenniumButtonsSection:not(.MillenniumLogsSection) {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        & > .DialogButton {
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+            margin: 0;
+            padding-inline: 0;
+            white-space: nowrap;
+            transition: flex-grow var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                        border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                        background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+            &:is(:hover, :focus-visible) {
+                flex-grow: 1.15;
+            }
+
+            &:active {
+                flex-grow: 1.2;
+            }
+        }
+    }
+    /* Radio Buttons */
+    & :is(.Shared_Radio_Group)[role="radiogroup"] {
+        border: none;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+        background: none;
+        box-shadow: none;
+        gap: 4px;
+        & div[role="radio"] {
+            margin-right: 0px;
+            font-size: var(--font-body-medium-size);
+            font-weight: var(--font-body-medium-weight);
+            background: var(--button-background-color);
+            color: var(--button-foreground-color);
+            text-shadow: none;
+            transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                        background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+            &:not([aria-checked="true"], [aria-selected="true"]):is(:hover) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
+                color: var(--button-foreground-color);
+            }
+            &:not([aria-checked="true"], [aria-selected="true"]):is(:active, :focus-visible) {
+                background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-active));
+                color: var(--button-foreground-color);
+            };
+            &:focus-visible {
+                outline: 2px solid var(--md-sys-color-primary);
+                outline-offset: 4px;
+            }
+            &:not(:is([aria-checked="true"], [aria-selected="true"])) {
+                --button-background-color: var(--md-sys-color-surface-container);
+                --button-foreground-color: var(--md-sys-color-on-surface-variant);
+                border-radius: var(--corner-radius-full);
+                &:first-child:not(:last-child) {
+                    border-top-left-radius: var(--corner-radius-full);
+                    border-bottom-left-radius: var(--corner-radius-full);
+                    border-top-right-radius: var(--corner-radius-medium);
+                    border-bottom-right-radius: var(--corner-radius-medium);
+                }
+                &:not(:first-child):not(:last-child) {
+                    border-top-left-radius: var(--corner-radius-extra-small);
+                    border-bottom-left-radius: var(--corner-radius-extra-small);
+                    border-top-right-radius: var(--corner-radius-extra-small);
+                    border-bottom-right-radius: var(--corner-radius-extra-small);
+                }
+                &:last-child:not(:first-child) {
+                    border-top-left-radius: var(--corner-radius-medium);
+                    border-bottom-left-radius: var(--corner-radius-medium);
+                    border-top-right-radius: var(--corner-radius-full);
+                    border-bottom-right-radius: var(--corner-radius-full);
+                }
+                .Field.Background & {
+                    --button-background-color: var(--md-sys-color-surface-container-high);
+                }
+            }
+            &:is([aria-checked="true"], [aria-selected="true"]) {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                border-radius: var(--corner-radius-full);
+            }
+            &::before {
+                display: none;
+            }
+        }
+    }
+
+    /* Input */
+    & :is(.DialogInput)[type="text"],
+    & textarea[role="button"] {
+        --input-background-color: var(--md-sys-color-surface-container);
+        --input-foreground-color: var(--md-sys-color-on-surface);
+        --input-border-radius: var(--corner-radius-medium);
+        background-color: var(--input-background-color);
+        color: var(--input-foreground-color);
+        border: var(--input-border, none);
+        border-radius: var(--input-border-radius);
+        caret-color: var(--md-sys-color-primary);
+        outline-style: none;
+        box-shadow: none;
+        .Field.Background &,
+        .DialogContent &,
+        .ContextMenuPosition & {
+            --input-background-color: var(--md-sys-color-surface-container-high);
+        }
+        .SearchBar & {
+            --input-background-color: var(--md-sys-color-surface-container-high);
+            --input-border-radius: var(--corner-radius-full);
+        }
+        &::placeholder {
+            color: var(--md-sys-color-outline);
+        }
+        &:not(.Disabled, :disabled):is(:hover, :focus-within) {
+            background-color: color-mix(in srgb, var(--input-background-color), var(--input-foreground-color) var(--layer-action-hover));
+            color: var(--input-foreground-color);
+            box-shadow: none;
+        }
+        &:is(:focus-within) {
+            border: var(--input-border, none);
+            border-color: var(--md-sys-color-outline-variant);
+        }
+        &:is(:focus-within, :focus) {
+            /* padding-inline-start: 10px; */
+            box-shadow: none;
+            outline: none;
+        }
+        & ~ .DialogInput_ClearAction {
+            color: var(--md-sys-color-on-surface-variant);
+            & svg line {
+                stroke: currentColor;
+            }
+            &:hover {
+                color: var(--md-sys-color-on-surface);
+            }
+        }
+        &.Capturing {
+            outline: none;
+            animation-name: inputCapturingAnimationFix;
+            /* animation: inputCapturingAnimationFix 1s linear infinite; */
+        }
+    }
+    & .DialogInput_Wrapper + [role="button"] {
+        color: var(--md-sys-color-on-surface-variant);
+        & svg line {
+            stroke: currentColor;
+        }
+        &:hover {
+            color: var(--md-sys-color-on-surface);
+        }
+    }
+
+    /* Search Bar */
+    & .SearchBar {
+        background: none;
+        border-style: none;
+        box-shadow: none;
+    }
+
+    /* Switch */
+    & :is(.Toggle)[role="checkbox"] {
+        --switch-background-color: var(--md-sys-color-surface-container-highest);
+        --switch-foreground-color: var(--md-sys-color-outline);
+        background: none;
+        outline-color: transparent;
+        border-radius: var(--corner-radius-full);
+        transition: box-shadow var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+        &:not(.Disabled, :disabled):hover {
+            & :is(.ToggleRail) {
+                &, &::before {
+                    background: color-mix(in srgb, var(--switch-background-color), var(--switch-foreground-color) var(--layer-action-hover));
+                }
+            }
+        }
+        &:not(.Disabled, :disabled):is(:active, :focus-visible) {
+            & :is(.ToggleRail) {
+                &, &::before {
+                    background: color-mix(in srgb, var(--switch-background-color), var(--switch-foreground-color) var(--layer-action-hover));
+                }
+            }
+        }
+        &:focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 4px;
+        }
+        &:is(.Disabled, :disabled):is([aria-checked]) {
+            &, &:is(:hover, :active) {
+                background: color-mix(in srgb, transparent, var(--switch-background-color) var(--layer-action-disabled));
+            }
+            & .ToggleSwitch {
+                background: color-mix(in srgb, transparent, var(--switch-foreground-color) var(--layer-action-disabled));
+                &::before {
+                    opacity: 0.5;
+                }
+            }
+        }
+        & .ToggleRail {
+            background: var(--switch-background-color);
+            &::before {
+                --switch-background-color: var(--md-sys-color-primary);
+                background: var(--switch-background-color);
+                transform: translateX(0px);
+                opacity: 0;
+                transition: opacity var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+            }
+        }
+        & .ToggleSwitch {
+            background: var(--switch-foreground-color);
+            top: 5px;
+            bottom: 5px;
+            left: 6px;
+            width: 12px;
+            box-shadow: none;
+            transition: background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                        transform var(--animation-duration-medium3) var(--animation-expressive-fast-spatial);
+        }
+        &:is([aria-checked="true"], .kYWJ-fTvdPQ-) {
+            --switch-foreground-color: var(--md-sys-color-on-primary);
+            & .ToggleRail::before {
+                transform: translateX(0px);
+                opacity: 1;
+            }
+            & .ToggleSwitch {
+                background: var(--switch-foreground-color);
+                top: 3px;
+                bottom: 3px;
+                left: 1.5px;
+                width: 16px;
+            }
+        }
+    }
+    & :is(.d-BLqkeCLbk-)[role="switch"] {
+        --switch-background-color: var(--md-sys-color-surface-container-highest);
+        --switch-foreground-color: var(--md-sys-color-outline);
+        --switch-handle-margin: 10px;
+        border-radius: var(--corner-radius-full);
+        transition: box-shadow var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+        /* Track */
+        & .Ehgs1xAPJUY- {
+            background: var(--switch-background-color);
+            border-radius: var(--corner-radius-full);
+            &::before {
+                --switch-background-color: var(--md-sys-color-primary);
+                background: var(--switch-background-color);
+                opacity: 0;
+                transform: none;
+                transition: opacity var(--animation-duration-short3) var(--animation-expressive-fast-spatial);
+            }
+        }
+        /* Handle */
+        & .Handle {
+            background: var(--switch-foreground-color);
+            width: calc(var(--track-height) - var(--switch-handle-margin));
+            height: calc(var(--track-height) - var(--switch-handle-margin));
+            transform: translate(calc(var(--switch-handle-margin) / 2), calc(var(--switch-handle-margin) / 2));
+            transition: transform var(--animation-duration-medium3) var(--animation-expressive-fast-effects);
+        }
+        &:is([aria-checked="true"]) {
+            --switch-handle-margin: 4px;
+            --switch-foreground-color: var(--md-sys-color-on-primary);
+            & .Ehgs1xAPJUY-::before {
+                opacity: 1;
+                transform: none;
+            }
+            & .Handle {
+                transform: translate(calc(var(--track-width) - var(--track-height)), calc(var(--switch-handle-margin) / 2));
+            }
+        }
+    }
+    
+    /* Progress Bars */
+    & div[role="progressbar"],
+    & .BarDownloading {
+        --bar-inactive-color: var(--md-sys-color-secondary-container);
+        --bar-active-color: var(--md-sys-color-primary);
+        display: flex;
+        gap: 4px;
+        border-radius: var(--corner-radius-full);
+        background: var(--bar-inactive-color);
+        background: transparent;
+        transition: width var(--animation-duration-long2) var(--animation-easing-linear);
+        & > div {
+            flex-shrink: 0;
+            border-radius: var(--corner-radius-full);
+            background: var(--bar-active-color);
+            transition: inherit;
+            &[style*="background:"] {
+                background: var(--bar-active-color) !important;
+            }
+            &[style^="width: 0%"] {
+                display: none;
+            }
+        }
+        &::after {
+            content: "";
+            flex: 1;
+            min-width: 0;
+            border-radius: var(--corner-radius-full);
+            background-color: var(--bar-inactive-color);
+            transition: inherit;
+        }
+        &:is([aria-valuenow="0"]) > div {
+            display: none;
+        }
+
+
+        /* Downloads */
+        /* Data */
+        &.Network {
+            background: transparent;
+            & > div {
+                background: var(--bar-active-color);
+            }
+            &::after {
+                background: var(--bar-inactive-color);
+            }
+        }
+        /* Files */
+        &.Disk {
+            --bar-inactive-color: var(--md-sys-color-tertiary-container);
+            --bar-active-color: var(--md-sys-color-tertiary);
+            background: transparent;
+            & > div {
+                background: var(--bar-active-color);
+            }
+            &::after {
+                background: var(--bar-inactive-color);
+            }
+        }
+        /* Paused */
+        &.NotActive {
+            --bar-active-color: var(--md-sys-color-primary-container);
+            background: transparent;
+            & > div {
+                background: var(--bar-active-color);
+            }
+            &::after {
+                background: var(--bar-inactive-color);
+            }
+        }
+    }
+    /* Achievements */
+    & .Radius-lg {
+        background: none;
+        border-radius: var(--corner-radius-full);
+        gap: 4px;
+        & > div.xtBr-L5Owus- {
+            background: var(--md-sys-color-secondary-container);
+            border-radius: var(--corner-radius-full);
+            &.tfw018uk03s- {
+                background: var(--md-sys-color-primary);
+                border-radius: var(--corner-radius-full);
+                &.i15sc-RqjpY- {
+                    background: var(--md-sys-color-primary-container);
+                }
+            }
+        }
+        &[style*="--grid-columns: 0fr"] {
+            gap: 0px;
+        }
+    }
+    /* Bottom Bar */
+    & .ProgressBarWrapper .ProgressBar {
+        border-radius: var(--corner-radius-full);
+        --color-progress-bar-foreground: var(--md-sys-color-primary);
+        --color-progress-bar-background: var(--md-sys-color-secondary-container);
+        --progress-gap: 4px;
+        display: flex;
+        column-gap: min(var(--progress-gap), 100% * var(--percent));
+        width: 100%;
+        background: transparent;
+        overflow: hidden;
+        transition: width var(--animation-duration-long2) var(--animation-easing-linear);
+        &::after {
+            content: "";
+            flex-shrink: 0;
+            width: calc(100% * var(--percent));
+            height: 100%;
+            background-color: var(--color-progress-bar-foreground);
+            border-radius: var(--corner-radius-full);
+            transition: inherit;
+        }
+        &::before {
+            content: "";
+            order: 1;
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            background-color: var(--color-progress-bar-background);
+            border-radius: var(--corner-radius-full);
+            transition: inherit;
+        }
+    }
+    /* Storage */
+    & .DriveUsageIndicator,
+    & .DriveUsageDot.DriveUsageFreeSpace {
+        background: var(--md-sys-color-secondary-container);
+    }
+    /* Modal */
+    & .XveldNPuZGM- {
+        border-radius: var(--corner-radius-full);
+        background: var(--md-sys-color-secondary-container);
+        background: transparent;
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        transition: width var(--animation-duration-long2) var(--animation-easing-linear);
+        & .qzezjOQxGDQ- {
+            border-radius: var(--corner-radius-full);
+            background: var(--md-sys-color-primary);
+            transition: inherit;
+        }
+        &::after {
+            border-radius: var(--corner-radius-full);
+            background: var(--md-sys-color-secondary-container);
+            flex: 1;
+            transition: inherit;
+        }
+    }
+
+    /* Sliders */
+    & div[role="slider"] {
+        & .SliderControl {
+            --slider-handle-width: 6px;
+            min-height: 8px;
+            &:active {
+                --slider-handle-width: 4px;
+            }
+            &:is(:hover, :active) .SliderHandle::before {
+                opacity: 1;
+            }
+        }
+        & .SliderTrack {
+            background: none;
+            border-radius: var(--corner-radius-full);
+            min-height: 10px;
+            --slider-offset: 8px;
+            --left-track-color: var(--md-sys-color-primary);
+            &::before {
+                width: calc(var(--normalized-width-handle) - var(--slider-offset));
+                border-radius: var(--corner-radius-full) var(--corner-radius-none) var(--corner-radius-none) var(--corner-radius-full);
+            }
+            &::after {
+                content: "";
+                --normalized-fill-end: calc((100% - var(--slider-extra-notch-padding) * 2) * max(var(--normalized-slider-value), var(--normalized-slider-origin)) + var(--slider-extra-notch-padding));
+                inset-inline-start: auto;
+                inset-inline-end: 0;
+                width: max(0px, calc(100% - var(--normalized-fill-end) - var(--slider-offset)));
+                background-color: var(--md-sys-color-secondary-container);
+                border-radius: var(--corner-radius-none) var(--corner-radius-full) var(--corner-radius-full) var(--corner-radius-none);
+                position: absolute;
+                top: 0;
+                bottom: 0;
+            }
+        }
+        & .SliderHandle {
+            background: var(--md-sys-color-primary);
+            border-radius: var(--corner-radius-full);
+            height: 42px;
+            width: var(--slider-handle-width);
+            margin-top: -8.8px;
+            box-shadow: unset;
+            &::before {
+                counter-reset: slider-value calc(var(--normalized-slider-value) * 100);
+                content: counter(slider-value);
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                margin-bottom: 6px;
+                white-space: nowrap;
+                background: var(--md-sys-color-inverse-surface);
+                color: var(--md-sys-color-inverse-on-surface);
+                border-radius: var(--corner-radius-full);
+                padding-inline: 8px;
+                opacity: 0;
+                transition: opacity 150ms var(--animation-expressive-fast-effects);
+            }
+        }
+    }
+}
+
+html.client_chat_frame body, html.web_chat_frame body {
+    background: transparent;
+}
+
+html:is(.friendsui-container),
+body:is(.DesktopUI, .miniProfileHover) {
+    & .miniProfile {
+        border-radius: var(--corner-radius-small);
+        box-shadow: var(--elevation-level4);
+        & .miniProfileVideoBackgroundContainer {
+            background: var(--md-sys-color-surface-container-high);
+        }
+        & .miniProfileHeader ~ div {
+            background: color-mix(in srgb, transparent, var(--md-sys-color-surface-container) 70%);
+            backdrop-filter: blur(4px);
+            &:nth-child(3) {
+                border-top-left-radius: var(--corner-radius-small);
+                border-top-right-radius: var(--corner-radius-small);
+            }
+        }
+        & .miniProfileFeaturedContainer {
+            padding-inline-start: 2px;
+        }
+        & .friendPlayerLevel .friendPlayerLevelNum {
+            color: var(--md-sys-color-on-surface);
+        }
+        & .featuredLabels {
+            & .featuredTitle {
+                color: var(--md-sys-color-on-surface);
+            }
+            & .featuredSubTitle {
+                color: var(--md-sys-color-outline);
+            }
+        }
+        & .GameLogo,
+        & .gameLogo {
+            box-shadow: none;
+            border-radius: var(--corner-radius-small);
+        }
+        & .PlaytimeContent {
+            color: var(--md-sys-color-on-surface-variant);
+            & .TimePlayed {
+                color: var(--md-sys-color-primary);
+            }
+        }
+    }
+}
+body:is(.DesktopUI) .HoverPositionOuter {
+    & .AppDetailsHover {
+        background: var(--md-sys-color-surface-container-high);
+        border-radius: var(--corner-radius-medium);
+        box-shadow: var(--elevation-level2);
+        & .Background {
+            background: inherit;
+            border-radius: inherit;
+        }
+        & .Name {
+            color: var(--md-sys-color-on-surface);
+        }
+        & .Desc {
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        & .Unlocked {
+            border-radius: inherit;
+            color: var(--md-sys-color-on-surface-variant);
+            background: var(--md-sys-color-surface-container-low);
+            /* & .RareLabel {
+                color: var(--md-sys-color-primary);
+            } */
+        }
+    }
+    & .AchievementTooltip {
+        filter: none;
+        border-radius: var(--corner-radius-medium);
+        box-shadow: var(--elevation-level2);
+        --color-text-body-title: var(--md-sys-color-on-surface);
+        --color-text-body-description: var(--md-sys-color-on-surface-variant);
+        --color-text-body-subtitle: var(--md-sys-color-outline);
+        /* --color-amber-9: var(--md-sys-color-primary); */
+        & .AchievementTooltipBody {
+            border-radius: inherit;
+            background: var(--md-sys-color-surface-container-high);
+            &[style*="--background: var(--color-dull-8)"] {
+                --color-dull-8: var(--md-sys-color-surface-container-high);
+            }
+            & .AchievementIconBackground {
+                background: none;
+            }
+            & .Icon[src*="/achievements/"] {
+                border-radius: var(--md-settings-achievements-icon-radius);
+                &::after {
+                    background: var(--md-sys-color-surface-container-lowest);
+                }
+            }
+            & .UnlockInfo {
+                border-radius: var(--corner-radius-medium);
+                background: var(--md-sys-color-surface-container-low);
+            }
+        }
+    }
+}
+
+body .PopupFullWindow :is(.DialogButton)[role="button"].Secondary {
+    --button-background-color: var(--md-sys-color-primary);
+    --button-foreground-color: var(--md-sys-color-on-primary);
+}

@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.6.4",
+    "version": "1.6.5",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -458,11 +458,16 @@
             }
         },
         "What's New": {
-            "description": "Show/Compact/Hide \"What's New\" section.",
+            "description": "Default/Alternative/Compact/Hide \"What's New\" section.",
             "default": "Compact",
             "tab": "Library",
             "values": {
-                "Show": {},
+                "Default": {},
+                "Alternative": {
+                    "TargetCss": {
+                        "affects": ["^Steam$"], "src": "css/options/library/whatsNew/alternative.css"
+                    }
+                },
                 "Compact": {
                     "TargetCss": {
                         "affects": ["^Steam$"], "src": "css/options/library/whatsNew/compact.css"
@@ -527,8 +532,8 @@
                 }
             }
         },
-        "Game Card Hover Animation": {
-            "description": "Change animation on game card hover.",
+        "Vertical Card Hover Animation": {
+            "description": "Change animation for vertical card hover.",
             "default": "Default",
             "tab": "Library",
             "values": {
@@ -575,8 +580,8 @@
                 }
             }
         },
-        "Big Game Card Hover Animation": {
-            "description": "Change animation on big game card hover.",
+        "Landscape Card Hover Animation": {
+            "description": "Change animation for landscape card hover.",
             "default": "Default",
             "tab": "Library",
             "values": {
@@ -1013,11 +1018,15 @@
             }
         },
         "Animations": {
-            "description": "Choose type of animations.",
+            "description": "Enable/Disable animations for elements.",
             "default": "Enabled",
             "tab": "Performance",
             "values": {
-                "Disabled": {},
+                "Disabled": {
+                    "TargetCss": {
+                        "affects": [".*"], "src": "css/options/performance/animations/disable.css"
+                    }
+                },
                 "Enabled": {
                     "TargetCss": {
                         "affects": [".*"], "src": "css/options/performance/animations/enable.css"
@@ -1026,8 +1035,8 @@
             }
         },
         "Blur": {
-            "description": "Enable/Disable blur effects in some places.",
-            "default": "Disabled",
+            "description": "Enable/Disable blur effects for elements.",
+            "default": "Enabled",
             "tab": "Performance",
             "values": {
                 "Disabled": {
@@ -1043,6 +1052,29 @@
                 "Extended": {
                     "TargetCss": {
                         "affects": [".*"], "src": "css/options/performance/blur/extended.css"
+                    }
+                }
+            }
+        },
+        "Mask Images": {
+            "description": "Enable/Disable mask images effects for elements.",
+            "default": "Disabled",
+            "tab": "Performance",
+            "values": {
+                "Disabled": {
+                    "TargetCss": {
+                        "affects": [".*"], "src": "css/options/performance/mask/disable.css"
+                    }
+                },
+                "Enabled": {
+                    "TargetCss": {
+                        "affects": [".*"], "src": "css/options/performance/mask/enable.css"
+                    }
+                }
+                ,
+                "Extended": {
+                    "TargetCss": {
+                        "affects": [".*"], "src": "css/options/performance/mask/extended.css"
                     }
                 }
             }

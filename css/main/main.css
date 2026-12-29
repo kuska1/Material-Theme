@@ -59,13 +59,13 @@
     --animation-standart-default-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00); /* 200ms */
     --animation-standart-slow-effects: cubic-bezier(0.34, 0.88, 0.34, 1.00); /* 300ms */
 
-    --animation-easing-emphasized: var(--animation-easing-standart);
+    --animation-easing-emphasized: var(--animation-easing-standard);
     --animation-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
     --animation-easing-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
 
-    --animation-easing-standart: cubic-bezier(0.2, 0.0, 0, 1.0);
-    --animation-easing-standart-decelerate: cubic-bezier(0, 0, 0, 1);
-    --animation-easing-standart-accelerate: cubic-bezier(0.3, 0, 1, 1);
+    --animation-easing-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+    --animation-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+    --animation-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
 
     --animation-easing-linear: linear;
 
@@ -175,8 +175,8 @@
 
 /* .git Pre-Commit Hook Data */
 :root {
-  --hook-last-commit-hash: "f29f217+";
-  --hook-current-commit-date: "18.12.2026 00:57";
+  --hook-last-commit-hash: "af43add+";
+  --hook-current-commit-date: "27.12.2026 21:10";
 }
 
 /* Scrollbar */

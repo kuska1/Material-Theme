@@ -1,3 +1,35 @@
+body:is(.DesktopUI) .Wrapper {
+    & .TopSection {
+        & :is(.DialogButton).Secondary {
+            --button-background-color: var(--md-sys-color-primary);
+            --button-foreground-color: var(--md-sys-color-on-primary);
+            &.ExitGameBtn {
+                --button-background-color: var(--md-sys-color-error);
+                --button-foreground-color: var(--md-sys-color-on-error);
+            }
+        }
+    }
+    & .ToolbarContainer  {
+        & :is(.DialogButton).Secondary {
+            --button-background-color: var(--md-sys-color-surface-container);
+            --button-foreground-color: var(--md-sys-color-on-surface-variant);
+            transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                        color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                        background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
+            &:not(.Disabled, :disabled):active {
+                --button-corner-radius: var(--corner-radius-small)
+            }
+            &.KbOXXb3oaVo- {
+                --button-background-color: var(--md-sys-color-primary);
+                --button-foreground-color: var(--md-sys-color-on-primary);
+                    &:not(.Disabled, :disabled):active {
+                    --button-corner-radius: var(--corner-radius-large)
+                }
+            }
+        }
+    }
+}
+
 .C9tvuqqEXGcrkcAtHrQ_R {
     border-radius: var(--corner-radius-small);
 }
@@ -50,6 +82,7 @@
 ._27m9Qbg4ShilOgwvYZWV8l ._1vG-vFfwpDeNStVbyo1Qy6 ._2wBK7MqJSrj6QCxf3357yL {
     border-radius: var(--corner-radius-small);
 }
+
 
 /* Notes */
 ._3LLH_F43MTu6UtG4Z3kudv, ._1cWmu5TUWFAVHlv1EVaF8e,

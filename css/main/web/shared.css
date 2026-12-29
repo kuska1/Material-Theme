@@ -224,12 +224,35 @@ body :is(.miniprofile_hover) {
         & > .miniprofile_gamesection .game_logo {
             border-radius: var(--corner-radius-extra-small);
         }
-        & > .miniprofile_backdropblur {
+        & > .miniprofile_backdropblur,
+        & > .miniprofile_playtimesection {
             backdrop-filter: blur(4px);
+            background: color-mix(in srgb, transparent, var(--md-sys-color-surface-container) 70%);
         }
         & > div:nth-child(1 of .miniprofile_backdrop) {
             border-top-left-radius: var(--corner-radius-small);
             border-top-right-radius: var(--corner-radius-small);
+        }
+        & > .miniprofile_playtimesection {
+            & img {
+                box-shadow: none;
+                border-radius: var(--corner-radius-small);
+            }
+            & .playtimecontent {
+                color: var(--md-sys-color-on-surface-variant);
+                & .timeplayed {
+                    color: var(--md-sys-color-primary);
+                }
+            }
+        }
+        & .friendPlayerLevel .friendPlayerLevelNum {
+            color: var(--md-sys-color-on-surface);
+        }
+        & .name {
+            color: var(--md-sys-color-on-surface-variant)
+        }
+        & .xp {
+            color: var(--md-sys-color-outline);
         }
     }
 }
@@ -244,6 +267,9 @@ body :is(a, button, span, div)[class*="btnv6_"] {
     background: var(--button-background-color);
     color: var(--button-foreground-color) !important;
     border-radius: var(--button-corner-radius);
+    transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
     & > span {
         color: inherit;
         & > i {
@@ -307,6 +333,9 @@ body :is(a, button, span, div)[class*="btn_"][class*="_steamui"] {
     color: var(--button-foreground-color);
     border-radius: var(--button-corner-radius);
     text-shadow: none;
+    transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
     & > span {
         color: inherit;
         background: transparent;
@@ -354,6 +383,9 @@ body button:is(.DialogButton, .DialogDropDown):is(:not([role="option"])) {
     background: var(--button-background-color);
     color: var(--button-foreground-color);
     border-radius: var(--button-corner-radius);
+    transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
     &::before {
         display: none;
     }
@@ -455,6 +487,9 @@ body select:is(.gray_bevel) { /* Styling restricted due current Steam's CEF vers
     border-radius: var(--button-corner-radius);
     padding-left: 10px;
     color-scheme: var(--scheme);
+    transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
+                color var(--animation-duration-short3) var(--animation-expressive-fast-effects),
+                background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
     &:is(:hover) {
         background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
         color: var(--button-foreground-color);

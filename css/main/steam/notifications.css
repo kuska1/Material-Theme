@@ -1,46 +1,82 @@
-/* Background */
-/* ._1OOQPJx0nCNP9ME9toCmV7 {
-    border-radius: ;
-} */
+body #popup_target .CXb21c2ZXTU- {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface-variant);
+    &:hover {
+        background: color-mix(in srgb, var(--md-sys-color-surface), var(--md-sys-color-on-surface) var(--layer-action-hover));
+    }
+    border-radius: var(--corner-radius-extra-small);
+    &._5jXgcWi-xuQ- {
+        border-top-left-radius: var(--corner-radius-medium);
+        border-top-right-radius: var(--corner-radius-medium);
+    }
+    &.PC8Qs-o-wb4- {
+        border-bottom-left-radius: var(--corner-radius-medium);
+        border-bottom-right-radius: var(--corner-radius-medium);
+    }
 
+    &::before {
+        background: none;
+    }
 
-/* Top */
-._1OOQPJx0nCNP9ME9toCmV7._2oeq2krreQD6wfDR7WIVT4 {
-    border-top-left-radius: var(--corner-radius-medium);
-    border-top-right-radius: var(--corner-radius-medium);
-    border-bottom-left-radius: var(--corner-radius-extra-small);
-    border-bottom-right-radius: var(--corner-radius-extra-small);
-}
+    /* Steam Icon */
+    &:is(._5jXgcWi-xuQ-, .JLa-cYppoN0-, .PC8Qs-o-wb4-) {
+        & .FVX0fiKw0DU- {
+            color: var(--md-sys-color-on-surface);
+        }
+        &:hover .FVX0fiKw0DU- {
+            color: var(--md-sys-color-primary)
+        }
+    }
 
-/* Middle */
-._1OOQPJx0nCNP9ME9toCmV7._2Rof8JJgVaPehWzOAxOJBw {
-    border-top-left-radius: var(--corner-radius-extra-small);
-    border-top-right-radius: var(--corner-radius-extra-small);
-    border-bottom-left-radius: var(--corner-radius-extra-small);
-    border-bottom-right-radius: var(--corner-radius-extra-small);
-}
+    /* Title */
+    & .g8jFtJeCsLM- .vrYocdQ3Vas-,
+    & :is(._3GiOMfMgSIk-, .rnSSdvjnnIY-, .PqHuV1F7Sv8-, .YR06jcjcqq0-, .N-3dV6EGIb0-) :is(.uxNRiRH0W-8-) {
+        color: var(--md-sys-color-on-surface);
+    }
+    /* Description */
+    & .g8jFtJeCsLM- .ZgqLrqmkqtg-,
+    & :is(._3GiOMfMgSIk-, .rnSSdvjnnIY-, .PqHuV1F7Sv8-, .YR06jcjcqq0-, .N-3dV6EGIb0-) :is(.X7vR4UwyQ10-, .YhW9H-T-Hto-, .ts49d7c2wyQ-) {
+        color: var(--md-sys-color-outline);
+        fill: currentColor;
+        & > svg {
+            color: inherit;
+            fill: currentColor;
+            & path[fill="#FFC82C"] {
+                fill: var(--md-sys-color-error) !important;
+            }
+        }
+    }
 
-/* Bottom */
-._1OOQPJx0nCNP9ME9toCmV7:not(._2oeq2krreQD6wfDR7WIVT4):not(._2Rof8JJgVaPehWzOAxOJBw) {
-    border-top-left-radius: var(--corner-radius-extra-small);
-    border-top-right-radius: var(--corner-radius-extra-small);
-    border-bottom-left-radius: var(--corner-radius-medium);
-    border-bottom-right-radius: var(--corner-radius-medium);
-}
+    /* Imgs */
+    & img[src] {
+        &[src*="/clientassets/achievements/"] {
+            border-radius: var(--md-settings-achievements-icon-radius, var(--corner-radius-small));
+        }
+        &[src*="/clientassets/avatars/"] {
+            border-radius: var(--md-settings-profile-icon-radius, var(--corner-radius-small));
+        }
+        &::after {
+            display: none;
+        }
+    }
 
-/* Game Icon */
-.DesktopToastContainer .AppLogo > div:last-child {
-    width: 44px;
-    height: 44px;
-}
-
-/* Idk */
-._3-H47wPl1Ng3lh7xGZOPIg:hover, ._3V6804k2yutEiF6IWg8axH:hover,
-._1OOQPJx0nCNP9ME9toCmV7::before {
-    background: transparent !important;
-}
-
-/* Footer */
-._3yiWpBXwEmDLlaIupVXjUt {
-    background: transparent !important;
+    /* App Logo */
+    & :is(._3GiOMfMgSIk-, .rnSSdvjnnIY-, .PqHuV1F7Sv8-, .YR06jcjcqq0-, .N-3dV6EGIb0-) .XA47jRZ-kl4- {
+        & .kal6cxIxT80- {
+            border-radius: var(--md-settings-game-icon-radius);
+            & .pkvzFzigwfA- {
+                width: 100%;
+                height: 100%;
+                &.akSBflrW75s- {
+                    display: none;
+                }
+            }
+        }
+    }
+    
+    /* Press Shift + Tab */
+    & .tli3sQrQsCs- {
+        background: none;
+        color: var(--md-sys-color-on-surface);
+    }
 }

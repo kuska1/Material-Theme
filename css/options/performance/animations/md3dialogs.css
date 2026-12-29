@@ -10,18 +10,18 @@
 
 .DialogContent._DialogLayout:not(.CFTLX2wIKOK3hNV-fS7_V),
 div.ModalPosition_Dismiss {
-    animation: opacity var(--animation-duration-short2) ease, openDialog var(--animation-duration-long1) var(--animation-easing-standart-decelerate);
+    animation: opacity var(--animation-duration-short2) ease, openDialog var(--animation-duration-long1) var(--animation-easing-standard-decelerate);
     transform-origin: top;
 }
 .DialogContent._DialogLayout:not(.CFTLX2wIKOK3hNV-fS7_V) .DialogHeader {
-    animation: opacity var(--animation-duration-short2) ease, openDialogHeader var(--animation-duration-long1) var(--animation-easing-standart-decelerate);
+    animation: opacity var(--animation-duration-short2) ease, openDialogHeader var(--animation-duration-long1) var(--animation-easing-standard-decelerate);
 }
 .DialogContent._DialogLayout:not(.CFTLX2wIKOK3hNV-fS7_V) .DialogBodyText {
-    animation: opacity var(--animation-duration-short2) ease, openDialogContent var(--animation-duration-long1) var(--animation-easing-standart-decelerate);
+    animation: opacity var(--animation-duration-short2) ease, openDialogContent var(--animation-duration-long1) var(--animation-easing-standard-decelerate);
     transform-origin: top;
 }
 .DialogContent._DialogLayout:not(.CFTLX2wIKOK3hNV-fS7_V) .DialogFooter {
-    animation: opacity var(--animation-duration-short2) ease, openDialogHeader var(--animation-duration-long1) var(--animation-easing-standart-decelerate);
+    animation: opacity var(--animation-duration-short2) ease, openDialogHeader var(--animation-duration-long1) var(--animation-easing-standard-decelerate);
 }
 
 @keyframes openDialog {

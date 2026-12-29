@@ -8,6 +8,8 @@
 }
 
 html body {
+    &:is(.DesktopUI) .elUsDdX4Q6k- .tD7OLdyQtjY-, /* What's New Menu Button */
+
     &:is(.app, .sub) :is(.btnv6_blue_hoverfade.queue_btn_active, .btnv6_white_transparent) > span:has( > img[src$="ico_selected.png"]),
     &:is(.app, .sub) :is(.queue_menu_arrow) > span:has( > img[src$="btn_arrow_down_padded.png"]),
     &:is(.app, .sub) :is(.btnv6_blue_hoverfade) .ico16:is(.arrow_next, .reportv6),
@@ -19,8 +21,8 @@ html body {
     &.profile_page .profile_customization_editlink .profile_customization_edit_icon,
     &.profile_page .friendBlock .friendBlockStatusIcon,
     &.profile_edit_page .J4WPFftrUDc- > .zP-WPH7p35M- .vTcFSSwtmjE-, /* update from profile.css */
-    & .commentthread_comment_actions .actionlink,
-    & .commentthread_comment_friendindicator {
+    &.responsive_page .commentthread_comment_actions .actionlink,
+    &.responsive_page .commentthread_comment_friendindicator {
         &::before {
             font-family: 'Material Symbols Rounded';
             font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -49,6 +51,16 @@ html body {
             white-space: nowrap;
             word-wrap: normal;
             direction: ltr;
+        }
+    }
+
+    /* Library What's New Menu Button */
+    &:is(.DesktopUI) .elUsDdX4Q6k- .tD7OLdyQtjY- {
+        background-image: none;
+        &::before {
+            content: "arrow_drop_down";
+            font-size: 15px;
+            vertical-align: super;
         }
     }
 
