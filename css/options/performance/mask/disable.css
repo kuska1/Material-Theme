@@ -1,5 +1,5 @@
 * {
-    &:not(.RareAchievementIconGlowContainerRoot, .RareAchievementIconGlowContainer) {
+    &:not(.RareAchievementIconGlowContainerRoot, .RareAchievementIconGlowContainer, .achievement_glow_container_root, .achievement_glow_container) {
         -webkit-mask-image: none !important;
         mask-image: none !important;
     }

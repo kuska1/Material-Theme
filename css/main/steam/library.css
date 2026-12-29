@@ -354,6 +354,22 @@ body:is(.DesktopUI) .LibraryItemBox {
             }
         }
     }
+    /* Badge */
+    & ~ .AppPortraitBannerContainer {
+        top: -10px;
+        & .AppPortraitBanner {
+            box-shadow: var(--elevation-level0);
+            border-radius: var(--corner-radius-small);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+    }
+    & ~ .LibraryItemBoxSubscript {
+        box-shadow: var(--elevation-level0);
+        border-radius: var(--corner-radius-small);
+        background: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+    }
 }
 
 /* App Page Header Play Bar */
@@ -1112,12 +1128,12 @@ body:is(.DesktopUI) .BottomBarContainer {
 }
 
 /* Downloads Manager */
-body:is(.DesktopUI) .OnJ8dHEJeWk- .QYmNDIL-cJk- .DialogButton[role="button"] {
+body:is(.DesktopUI) .DownloadsPage .SettingsButton .DialogButton[role="button"] {
     --button-background-color: var(--md-sys-color-primary);
     --button-foreground-color: var(--md-sys-color-on-primary);
     border-radius: var(--button-corner-radius);
 }
-body:is(.DesktopUI) .SectionItemColumn.ActiveItemRightColumn {
+body:is(.DesktopUI) .DownloadsPage .SectionItemColumn.ActiveItemRightColumn {
     /* Bottom */
     & ._4Chf5ZRJxlM- {
         & .DialogButton[role="button"]:enabled {
@@ -1146,47 +1162,42 @@ body:is(.DesktopUI) .SectionItemColumn.ActiveItemRightColumn {
         }
     }
 }
-body:is(.DesktopUI) .ItemLists .qydqUDB15Ng- {
+body:is(.DesktopUI) .DownloadsPage .ItemLists .Section {
     & > h3 {
         color: var(--md-sys-color-on-surface);
-        /* Title */
-        & .E-VA5n4h1iQ- {
+        & .Title {
             color: var(--md-sys-color-on-surface);
         }
-        /* Count */
-        & ._5WsGYqGq2Qk- {
+        & .Count {
             color: var(--md-sys-color-outline);
         }
-        /* Rule / Divider */
-        & .pGpKExu33WQ- {
+        & .Rule {
             color: var(--md-sys-color-outline-variant);
         }
-    }
-    &.Completed {
-        /* Button */
         & .DialogButton[role="button"] {
             --button-background-color: var(--md-sys-color-secondary-container);
             --button-foreground-color: var(--md-sys-color-on-secondary-container);
             border-radius: var(--button-corner-radius);
         }
     }
-
     & .SectionItem {
-        & ._288O7XZ3Sxw- {
+        & .Buttons {
             margin-right: 8px;
             gap: 4px;
-            & .KdVXoRuMVqo- {
+            & .PlayButton {
                 --button-background-color: var(--md-sys-color-primary);
                 --button-foreground-color: var(--md-sys-color-on-primary);
                 background: var(--button-background-color);
                 color: var(--button-foreground-color);
                 border-radius: var(--corner-radius-full);
+                font-weight: var(--font-label-large-weight);
                 transition: border-radius var(--animation-duration-medium3) var(--animation-expressive-fast-spatial),
                             background-color var(--animation-duration-short3) var(--animation-expressive-fast-effects);
                 & :is(div, svg),
                 &:hover :is(div, svg) {
                     color: inherit;
                     fill: currentColor;
+                    font-weight: inherit;
                 }
                 &:is(:hover) {
                     background: color-mix(in srgb, var(--button-background-color), var(--button-foreground-color) var(--layer-action-hover));
@@ -1204,7 +1215,8 @@ body:is(.DesktopUI) .ItemLists .qydqUDB15Ng- {
             & .DialogButton.Secondary {
                 --button-background-color: var(--md-sys-color-primary);
                 --button-foreground-color: var(--md-sys-color-on-primary);
-                padding-inline: 12px;
+                border-radius: var(--corner-radius-full);
+                padding-inline: 10px;
                 .SectionItem:hover & {
                     background: var(--button-background-color);
                     color: var(--button-foreground-color);

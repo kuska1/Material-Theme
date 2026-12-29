@@ -1,4 +1,6 @@
 * {
-    transition: none !important;
+    &:not([data-rfd-draggable-context-id]) {
+        transition: none !important;
+    }
     animation: none !important;
 }

@@ -1,0 +1,16 @@
+/* Images with broken resolution (1000x1, etc.) */
+/* Steam sets height as "width / data-desired-aspect", so broken ones always get less than 1px */
+.imageWallRow a.profile_media_item[style*="height: 0."] {
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    /* Full-width item, the only one with a real <img> */
+    &.auto_height .imgWallItem {
+        position: absolute;
+        height: auto !important;
+        margin: 0;
+        & > img {
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+}

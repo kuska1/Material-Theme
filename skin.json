@@ -3,7 +3,7 @@
     "author": "kuska1",
     "description": "Theme based on Google's Material 3 Design.",
     "tags": ["Material", "Material You", "Material 3", "Material Design", "Monet", "Dynamic", "Accent", "Light", "Dark", "WIP"],
-    "version": "1.6.5",
+    "version": "1.6.6",
     "header_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
     "splash_image": "https://raw.githubusercontent.com/kuska1/Material-Theme/refs/heads/main/.github/banner.jpg",
 
@@ -1058,7 +1058,7 @@
         },
         "Mask Images": {
             "description": "Enable/Disable mask images effects for elements.",
-            "default": "Disabled",
+            "default": "Enabled",
             "tab": "Performance",
             "values": {
                 "Disabled": {
@@ -1330,6 +1330,10 @@
         {
 			"MatchRegexString": "^https:\/\/steamcommunity\\.com\/(id|profiles)\/[^\/?#]+\/?([?#].*)?$",
 			"TargetCss": "css/main/web/profile.css"
+		},
+        {
+			"MatchRegexString": "^https:\/\/steamcommunity\\.com\/(id|profiles)\/[^\/?#]+\/(screenshots|images|videos|myworkshopfiles)\/?([?#&].*)?$",
+			"TargetCss": "css/main/web/profileMedia.css"
 		},
         {
 			"MatchRegexString": "^https:\/\/steamcommunity\\.com\/(id|profiles)\/[^\/?#]+\/edit\/(info|avatar|background|miniprofile|theme|goldenprofile|favoritebadge|favoritegroup|showcases|settings)\/?$",
