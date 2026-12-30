@@ -103,20 +103,20 @@ body:is(.DesktopUI) .ContentFrame {
             & .PartnerEventRowCapsule_Container {
                 /* Event Badge */
                 & .EventTimeSpan {
-                    container-type: size;
+                    /* container-type: size; */
                     border-radius: var(--corner-radius-full);
                     background: var(--md-sys-color-primary-container);
                     color: var(--md-sys-color-on-primary-container);
                     bottom: 2px;
                     right: 2px;
                     pointer-events: none;
-                    max-width: 80%;
+                    max-width: 90%;
                     text-align: right;
                     filter: var(--news-row-image-filter, none);
                     transition: filter .24s ease-out;
-                    @container (height > 30px) {
+                    /* @container (height > 30px) {
                         span { color: red; }
-                    }
+                    } */
                 }
                 /* Overlay */
                 & .EventSummaryContainer {
@@ -394,7 +394,7 @@ body:is(.DesktopUI) .Aq5NYlWgszU- {
                 &:first-child {
                     border-top-left-radius: var(--button-corner-radius);
                     border-bottom-left-radius: var(--button-corner-radius);
-                    &:not(.Disabled, :disabled):is(:active, :focus-visible) {
+                    &:not(.NoAction, .Disabled, :disabled):is(:active, :focus-visible) {
                         border-top-right-radius: var(--corner-radius-medium);
                         border-bottom-right-radius: var(--corner-radius-medium);
                     }
@@ -402,7 +402,7 @@ body:is(.DesktopUI) .Aq5NYlWgszU- {
                 &:last-child {
                     border-top-right-radius: var(--button-corner-radius);
                     border-bottom-right-radius: var(--button-corner-radius);
-                    &:not(.Disabled, :disabled):is(:active, :focus-visible) {
+                    &:not(.NoAction, .Disabled, :disabled):is(:active, :focus-visible) {
                         border-top-left-radius: var(--corner-radius-medium);
                         border-bottom-left-radius: var(--corner-radius-medium);
                     }
@@ -434,7 +434,7 @@ body:is(.DesktopUI) .Aq5NYlWgszU- {
                     outline: 2px solid var(--md-sys-color-primary);
                     outline-offset: 4px;
                 }
-                &:is(.Disabled, :disabled) {
+                &:is(.NoAction, .Disabled, :disabled) {
                     &, &:is(:hover, :active, :focus-visible) {
                         color: var(--md-sys-color-outline);
                         background: color-mix(in srgb, transparent, var(--md-sys-color-on-surface) var(--layer-action-disabled));
