@@ -54,9 +54,53 @@
 * Loading style
 * Hide scrollbar
 
+### Desktop background
+Open **Theme Settings → Material → Style → Background** to choose a local file.
+**Select** opens a single file picker. The field displays the absolute path
+when available, or the filename when the browser only exposes the file.
+Select **Apply wallpaper** to apply the selected media. Select **Fill**, **Fit**, or **Stretch**
+to control sizing. Videos loop silently. Local files are stored in the Steam
+window's IndexedDB and persist across restarts.
+
+Select **Matugen** under Color to generate a palette from the background image
+or the video's first decoded frame.
+
+The wallpaper is rendered in the Steam desktop window. Store and Community
+pages receive transparent background styling where the Steam browser compositor
+supports it. Restart Steam after changing the Background enable toggle, as with
+other Millennium theme conditions.
+
+The implementation takes inspiration from
+[QQNT Liuli](https://github.com/LilycleHeart/qqnt-liuli-theme) and
+[Steam Leimu](https://github.com/yufengOvO/steam-leimu/).
+
 ## TODO:
 ### UI
 * Store, Community restyles, etc...
+
+## Settings localization
+
+Material reads the Steam interface language through `SteamClient.Settings.GetCurrentLanguage()`.
+The settings panel uses bundled translations for 29 Steam languages and falls back
+to English for unsupported languages. Restart Steam after changing its language
+or updating the theme.
+
+The original names and values in `skin.json` remain the identifiers used by
+Millennium to save settings. The localization script translates the displayed
+labels, descriptions, tabs, section headings and dropdown choices. It targets
+Millennium's desktop sidebar theme editor and depends on its React component
+structure, which may change in future Millennium releases.
+
+Translations are machine-generated and welcome corrections. To check the
+bundled strings and option mapping, run `node --test tests/localization.test.cjs`.
+After editing settings in `skin.json`, run
+`python tools/generate-localization.py` to regenerate translations. This optional
+development command requires `requests` and sends the theme's UI strings to
+Google Translate. The installed theme makes no translation service requests.
+
+To verify in Steam, open Millennium's Material theme settings, change a dropdown
+and a toggle, restart Steam, and confirm the selected settings persist. Repeat
+with a different Steam interface language.
 
 ## Credits:
 ### Developer

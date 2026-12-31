@@ -1,0 +1,192 @@
+/* Only applied to the Steam desktop document when Background is enabled. */
+html[data-material-wallpaper],
+html[data-material-wallpaper] :is(
+    body, .DesktopUI, ._3mz8wQ6Q44B8P7pzPP4Iyw,
+    ._1ENHEsrSLcTRtPQFl1F-wL, ._3pXasCUulX4jjqO79s4q_F
+) {
+    background-color: transparent !important;
+}
+
+html[data-material-wallpaper] body {
+    isolation: isolate;
+    background-image: none !important;
+}
+
+html[data-material-wallpaper] {
+    background-image: none !important;
+}
+
+html[data-material-wallpaper] body > #root {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+html[data-material-wallpaper] :is(._3mz8wQ6Q44B8P7pzPP4Iyw, .DesktopUI) {
+    background-image: none !important;
+}
+
+/* Let the desktop library surface show the layer while retaining readable cards. */
+html[data-material-wallpaper] :is(._2Dd4T78PcCTUVgOtDGFY5j, ._2g5K_hJWc7jVo81zuejhk2) {
+    background-color: color-mix(in srgb, var(--md-sys-color-surface, #15171a) 30%, transparent) !important;
+}
+html[data-material-wallpaper] :is(._2gSXCB6PbOlMxslr8hm6dm, ._4jbG0oe2QO4-, ._17uEBe5Ri8TMsnfELvs8-N) {
+    background-color: transparent !important;
+}
+
+/* Steam's library and navigation wrappers can paint over the desktop layer. */
+html[data-material-wallpaper] :is(
+    .d6lC1DgobB8-, ._3Z7VQ1IMk4E3HsHvrkLNgo, .UkR3sY319PuaUNuUWks2K,
+    ._3vCzSrrXZzZjVJFZNg9SGu, ._--1xTZwIX4E-, .f7KGyeBH-8k-, .vkanknXlxnc-,
+    ._2gPq-s1mOX4-, .OnJ8dHEJeWk-, ._20QAC4WMXm8qFE8waUT5oo,
+    .jMO7czlJARs-, .OMX-rn-oGME-, ._3x1HklzyDs4TEjACrRO2tB
+) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+#material-wallpaper-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--md-sys-color-surface, #15171a);
+}
+
+#material-wallpaper-layer > :is(img, video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    object-fit: cover;
+}
+
+#material-wallpaper-layer[data-fit="fit"] > :is(img, video) { object-fit: contain; }
+#material-wallpaper-layer[data-fit="stretch"] > :is(img, video) { object-fit: fill; }
+
+.MaterialWallpaperCard {
+    margin: 4px 0 12px;
+    border-radius: var(--corner-radius-extra-large, 28px);
+    background: var(--md-sys-color-surface-container-high, #292c30);
+    color: var(--md-sys-color-on-surface, #eee);
+}
+.MaterialWallpaperCard > .Field {
+    margin: 0 !important;
+    padding: 16px 24px !important;
+    border: 0 !important;
+    border-radius: var(--corner-radius-extra-large, 28px) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.MaterialWallpaperCard > .Field::after { display: none !important; }
+.MaterialWallpaperCard .FieldLabel { color: var(--md-sys-color-on-surface); }
+.MaterialWallpaperCard .FieldDescription {
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.4;
+}
+.MaterialWallpaperControls {
+    display: grid;
+    gap: 16px;
+    padding: 0 24px 20px;
+}
+.MaterialWallpaperField {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+.MaterialWallpaperRow, .MaterialWallpaperInputRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+.MaterialWallpaperInputRow .MaterialWallpaperField { flex: 1; }
+.MaterialWallpaperInputRow .MaterialWallpaperSelectButton { align-self: flex-end; }
+.MaterialWallpaperSelect {
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 88px;
+    max-width: 55%;
+}
+.MaterialWallpaperSelect :is(.DialogDropDown, select) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+.MaterialWallpaperSelect select {
+    min-height: 40px;
+    padding: 0 16px;
+    font: inherit;
+    color: var(--md-sys-color-on-secondary-container, #dbe2f9);
+    background: var(--md-sys-color-secondary-container, #414b60);
+    border: 0;
+    border-radius: var(--corner-radius-medium, 12px);
+}
+.MaterialWallpaperField input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-highest, #34383c);
+    border: 1px solid var(--md-sys-color-outline, #888);
+    border-radius: var(--corner-radius-extra-small, 4px);
+}
+.MaterialWallpaperField input:focus-visible, .MaterialWallpaperSelect select:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #a9c7ff);
+    outline-offset: -2px;
+}
+.MaterialWallpaperSelectButton, .MaterialWallpaperButtonGroup button {
+    box-sizing: border-box;
+    font: inherit;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--corner-radius-full, 999px);
+    color: var(--md-sys-color-on-secondary-container, #dbe2f9);
+    background: var(--md-sys-color-secondary-container, #414b60);
+    cursor: pointer;
+}
+.MaterialWallpaperButtonGroup {
+    display: flex;
+    width: 100%;
+    gap: 2px;
+    justify-content: center;
+}
+.MaterialWallpaperButtonGroup button {
+    flex: 1 1 0;
+    text-align: center;
+    border-radius: var(--corner-radius-extra-small, 4px);
+}
+.MaterialWallpaperButtonGroup button:first-child {
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+}
+.MaterialWallpaperButtonGroup button:last-child {
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+}
+.MaterialWallpaperButtonGroup .MaterialWallpaperApply {
+    color: var(--md-sys-color-on-primary, #102d54);
+    background: var(--md-sys-color-primary, #a9c7ff);
+}
+.MaterialWallpaperSelectButton:hover:not(:disabled), .MaterialWallpaperButtonGroup button:hover:not(:disabled) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
+}
+.MaterialWallpaperSelectButton:active:not(:disabled), .MaterialWallpaperButtonGroup button:active:not(:disabled) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 20%, transparent), color-mix(in srgb, currentColor 20%, transparent));
+}
+.MaterialWallpaperSelectButton:focus-visible, .MaterialWallpaperButtonGroup button:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #a9c7ff);
+    outline-offset: 2px;
+}
+.MaterialWallpaperSelectButton:disabled, .MaterialWallpaperButtonGroup button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+.MaterialWallpaperControls input[hidden] { display: none !important; }
+.MaterialWallpaperControls small { color: var(--md-sys-color-on-surface-variant, #ccc); }

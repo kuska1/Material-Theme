@@ -1,0 +1,205 @@
+{
+  "arabic": [
+    "مسار الملف",
+    "اختيار",
+    "تطبيق الخلفية",
+    "مسح الخلفية",
+    "لا يوفر هذا المتصفح مسارات الملفات المطلقة."
+  ],
+  "bulgarian": [
+    "Път до файла",
+    "Избор",
+    "Прилагане на тапета",
+    "Изчистване на тапета",
+    "Този браузър не предоставя абсолютни пътища до файлове."
+  ],
+  "schinese": [
+    "文件路径",
+    "选择",
+    "应用壁纸",
+    "清除壁纸",
+    "此浏览器不提供文件的绝对路径。"
+  ],
+  "tchinese": [
+    "檔案路徑",
+    "選擇",
+    "套用桌布",
+    "清除桌布",
+    "此瀏覽器不提供檔案的絕對路徑。"
+  ],
+  "czech": [
+    "Cesta k souboru",
+    "Vybrat",
+    "Použít tapetu",
+    "Odstranit tapetu",
+    "Tento prohlížeč neposkytuje absolutní cesty k souborům."
+  ],
+  "danish": [
+    "Filsti",
+    "Vælg",
+    "Anvend baggrund",
+    "Ryd baggrund",
+    "Denne browser viser ikke absolutte filstier."
+  ],
+  "dutch": [
+    "Bestandspad",
+    "Selecteren",
+    "Achtergrond toepassen",
+    "Achtergrond wissen",
+    "Deze browser geeft geen absolute bestandspaden door."
+  ],
+  "finnish": [
+    "Tiedostopolku",
+    "Valitse",
+    "Käytä taustaa",
+    "Poista tausta",
+    "Tämä selain ei anna tiedostojen absoluuttisia polkuja."
+  ],
+  "french": [
+    "Chemin du fichier",
+    "Choisir",
+    "Appliquer le fond",
+    "Effacer le fond",
+    "Ce navigateur ne fournit pas les chemins absolus des fichiers."
+  ],
+  "german": [
+    "Dateipfad",
+    "Auswählen",
+    "Hintergrund anwenden",
+    "Hintergrund löschen",
+    "Dieser Browser stellt keine absoluten Dateipfade bereit."
+  ],
+  "greek": [
+    "Διαδρομή αρχείου",
+    "Επιλογή",
+    "Εφαρμογή φόντου",
+    "Εκκαθάριση φόντου",
+    "Αυτό το πρόγραμμα περιήγησης δεν παρέχει απόλυτες διαδρομές αρχείων."
+  ],
+  "hungarian": [
+    "Fájlútvonal",
+    "Kiválasztás",
+    "Háttér alkalmazása",
+    "Háttér törlése",
+    "Ez a böngésző nem adja meg a fájlok abszolút elérési útját."
+  ],
+  "indonesian": [
+    "Jalur berkas",
+    "Pilih",
+    "Terapkan wallpaper",
+    "Hapus wallpaper",
+    "Browser ini tidak menyediakan jalur berkas absolut."
+  ],
+  "italian": [
+    "Percorso file",
+    "Seleziona",
+    "Applica sfondo",
+    "Cancella sfondo",
+    "Questo browser non fornisce i percorsi assoluti dei file."
+  ],
+  "japanese": [
+    "ファイルパス",
+    "選択",
+    "壁紙を適用",
+    "壁紙をクリア",
+    "このブラウザーはファイルの絶対パスを提供しません。"
+  ],
+  "koreana": [
+    "파일 경로",
+    "선택",
+    "배경화면 적용",
+    "배경화면 지우기",
+    "이 브라우저는 파일의 절대 경로를 제공하지 않습니다."
+  ],
+  "norwegian": [
+    "Filbane",
+    "Velg",
+    "Bruk bakgrunn",
+    "Fjern bakgrunn",
+    "Denne nettleseren oppgir ikke absolutte filbaner."
+  ],
+  "polish": [
+    "Ścieżka pliku",
+    "Wybierz",
+    "Zastosuj tapetę",
+    "Usuń tapetę",
+    "Ta przeglądarka nie udostępnia bezwzględnych ścieżek plików."
+  ],
+  "portuguese": [
+    "Caminho do ficheiro",
+    "Selecionar",
+    "Aplicar fundo",
+    "Limpar fundo",
+    "Este navegador não fornece caminhos absolutos de ficheiros."
+  ],
+  "brazilian": [
+    "Caminho do arquivo",
+    "Selecionar",
+    "Aplicar fundo",
+    "Limpar fundo",
+    "Este navegador não fornece caminhos absolutos de arquivos."
+  ],
+  "romanian": [
+    "Calea fișierului",
+    "Selectează",
+    "Aplică fundalul",
+    "Șterge fundalul",
+    "Acest browser nu oferă căi absolute pentru fișiere."
+  ],
+  "russian": [
+    "Путь к файлу",
+    "Выбрать",
+    "Применить обои",
+    "Удалить обои",
+    "Этот браузер не предоставляет абсолютные пути к файлам."
+  ],
+  "spanish": [
+    "Ruta del archivo",
+    "Seleccionar",
+    "Aplicar fondo",
+    "Quitar fondo",
+    "Este navegador no proporciona rutas absolutas de archivos."
+  ],
+  "latam": [
+    "Ruta del archivo",
+    "Seleccionar",
+    "Aplicar fondo",
+    "Quitar fondo",
+    "Este navegador no proporciona rutas absolutas de archivos."
+  ],
+  "swedish": [
+    "Filsökväg",
+    "Välj",
+    "Använd bakgrund",
+    "Ta bort bakgrund",
+    "Den här webbläsaren anger inte absoluta filsökvägar."
+  ],
+  "thai": [
+    "พาธไฟล์",
+    "เลือก",
+    "ใช้วอลเปเปอร์",
+    "ล้างวอลเปเปอร์",
+    "เบราว์เซอร์นี้ไม่ให้พาธสัมบูรณ์ของไฟล์"
+  ],
+  "turkish": [
+    "Dosya yolu",
+    "Seç",
+    "Duvar kâğıdını uygula",
+    "Duvar kâğıdını temizle",
+    "Bu tarayıcı mutlak dosya yollarını sağlamaz."
+  ],
+  "ukrainian": [
+    "Шлях до файлу",
+    "Вибрати",
+    "Застосувати шпалери",
+    "Очистити шпалери",
+    "Цей браузер не надає абсолютних шляхів до файлів."
+  ],
+  "vietnamese": [
+    "Đường dẫn tệp",
+    "Chọn",
+    "Áp dụng hình nền",
+    "Xóa hình nền",
+    "Trình duyệt này không cung cấp đường dẫn tuyệt đối của tệp."
+  ]
+}

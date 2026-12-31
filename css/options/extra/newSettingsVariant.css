@@ -48,7 +48,7 @@
         background: transparent;
 
         & > div:first-child::after {
-            content: "Alt Settings";
+            content: var(--mts-alt-settings-label, "Alt Settings");
             border-radius: var(--corner-radius-extra-small);
             background: var(--md-sys-color-secondary-container);
             color: var(--md-sys-color-on-secondary-container);

@@ -83,11 +83,32 @@ const isDarkMode = () =>
 
 let lastSource = null;
 let lastCss = null;
+let refreshVersion = 0;
+let fetching = 0;
+
+function wallpaperAccent() {
+  try {
+    const hex = window.__materialWallpaper?.accent || localStorage.getItem('material-wallpaper-accent');
+    return /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : null;
+  } catch { return null; }
+}
 
 async function refresh(styleTag) {
+  const version = ++refreshVersion;
   const isDark = isDarkMode();
+  const accent = wallpaperAccent();
+  if (accent) {
+    const css = schemeCssFromAccent(accent, isDark);
+    if (css !== lastCss) { styleTag.textContent = css; lastCss = css; }
+    lastSource = 'wallpaper';
+    return;
+  }
   for (const url of SOURCES) {
-    const text = await fetchText(url);
+    fetching++;
+    let text;
+    try { text = await fetchText(url); }
+    finally { fetching--; }
+    if (version !== refreshVersion) return;
     const css = text === null ? null : cssFromMatugenOutput(text, isDark);
     if (css === null) {
       continue;
@@ -115,5 +136,14 @@ if (typeof document !== 'undefined') {
   document.head.appendChild(styleTag);
 
   refresh(styleTag);
-  setInterval(() => refresh(styleTag), REFRESH_MS);
+  const timer = setInterval(() => { if (!fetching) refresh(styleTag); }, REFRESH_MS);
+  const onAccent = () => refresh(styleTag);
+  const onStorage = event => { if (event.key === 'material-wallpaper-accent') onAccent(); };
+  window.addEventListener('material-wallpaper-accent', onAccent);
+  window.addEventListener('storage', onStorage);
+  window.addEventListener('pagehide', () => {
+    clearInterval(timer);
+    window.removeEventListener('material-wallpaper-accent', onAccent);
+    window.removeEventListener('storage', onStorage);
+  }, { once: true });
 }
